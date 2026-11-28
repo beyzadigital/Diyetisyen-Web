@@ -7,6 +7,8 @@ Son güncelleme: 2026-11-27 (kullanıcı düzeltmeleri işlendi). Güvenilir olm
 
 > **GÜNCEL BOYUT KURALI (2026-11-28, kullanıcı kararı; aşağıdaki 4:5 kuralının yerine geçer):** Profil ızgarasında 4:5 görseller 3:4 görsellere göre kısa kalıp hoş durmadığı için **bundan sonraki yeni gönderilerin hepsi 3:4 (1744×2336 px) üretilir** (Higgsfield `aspect_ratio: "3:4"`, `resolution: "2k"`). **Mevcut gönderiler (1–6) şimdilik yeniden üretilmeyecek**, olduğu gibi kalır; kullanıcı istemedikçe boyut düzeltmesi yapılmaz. Aşağıda "her zaman 4:5" yazan yerler bu kuralla geçersizdir. Yeni gönderi üretirken panel yazı betiklerindeki ayırıcı/konum oranları (H'nin yüzdeleri) 3:4 görsele göre kontrol edilmelidir.
 
+> **METİN KURALI (2026-11-28, kullanıcı kararı):** Çift panelli kaydırmalı sayfalarda her panelin metni **tek satır** olmalı (altın etiket ayrı satır olarak kalabilir; cümle tek satır). Metin tek satıra **normal punto ile sığmıyorsa fontu KÜÇÜLTME**, kullanıcıyı uyar ve cümleyi kısaltmak için öneri sun ("çok uzun, sığdırmak için küçültmem gerekir"). **Yalnızca son CTA slaytının metni uzun olabilir** (çok satırlı). Sebep: üstte ve altta çok satırlı yazılar gönderileri boğucu gösteriyor. Mevcut gönderiler yeniden üretilmeyecek; kural bir sonraki ve sonraki gönderiler için geçerli.
+
 ## 0. Hızlı Özet
 
 - Proje: Instagram için **kaydırmalı (carousel) gönderiler**. Para/işletme/kariyer konularında "gizli düzenleri" anlatan, çizgi film (2D illüstrasyon) tarzında görsel serisi.
