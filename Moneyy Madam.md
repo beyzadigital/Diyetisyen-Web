@@ -90,20 +90,13 @@ Her sayfa iki panel: üst = patron (sert patron kadın), alt = lider (şapkalı 
 ## 4. Onaylanan Görsel Stil ve Standartlar
 
 - **Stil:** 2D çizgi film/anime illüstrasyon (kalın kontur, sıcak boyama). Referans hesaptakiyle aynı mantık.
-- **Renk paleti:** Sıcak **amber / altın-turuncu gün batımı** tonları (kullanıcının "sayfa rengimiz"). Referanslardaki koyu lacivert/gri gece görünümü **kullanılmaz**.
-  - Gönderi 1, 2, 4: **karartma yok**, mekânlar aydınlık amber.
-  - Gönderi 3: kullanıcı özellikle **mekânı ve diğer insanları karartıp**, kırmızılı kadını ve şapkalı kadını parlak bırakmamızı istedi (referanstaki gibi). Bu karartma **yalnızca Gönderi 3 için** geçerli. Gönderi 4 için kullanıcı açıkça "karartmayı unut" dedi.
+- **GÖRSEL RENK KURALI (2026-11-28, kullanıcı kararı; eski tüm palet/karartma kurallarının YERİNE GEÇER):** Bütün görsellerin rengi **parlak, ışıklı sıcak amber turuncu / altın-bal tonları**dır (referans: onaylı kapak `e3237b9a-0856-430c-bfbc-705029be1805` ve amber sürüm `b3fb1e23-acdc-4938-a4ff-0937f2b646fb`). **Mekân ve çevredeki insanlar karartılmaz**; koyu lacivert/gri/soluk kahve gece görünümü ve koyu vinyet **kullanılmaz**. Higgsfield isteminde palet için amber referans görsel verilir ve "NOT dark navy/grey, no dark vignette, whole scene lit in amber orange" yazılır. (Önceden yalnızca Gönderi 3'te uygulanan "mekânı karart" notu geçersiz; Gönderi 3 sayfaları gerekirse amber olarak yeniden üretilir.)
 - **Boyut KURALI (kullanıcı kararı): her gönderi, Dark Money referans sayfasının gönderi oranında yapılır.** Referans ekran görüntüleri yaklaşık 1290×1600 px, yani **4:5**. Yeni her görsel **4:5 (1792×2240 px)** üretilir.
   - Gönderi 3 ve 4: 4:5 (doğru).
   - **Gönderi 1 ve 2: 3:4 (1744×2336 px) üretildi** (başta referans oranını kontrol etmeden seçildi). **Kullanıcı kararı (son): bu iki gönderinin boyutu DÜZELTİLMEYECEK, olduğu gibi kalacak.** Kural yalnızca bundan sonraki yeni üretimler için geçerli: referans sayfanın post boyutu (4:5).
 - **Her görselde:** Her kadının tam **iki eli** olacak (fazla el/yanlış anatomi sorun çıkardı, düzeltildi).
 - **Görselin içinde yazılar:** Referanstaki İngilizce yazılar silinir. Gerekli sahne yazıları (etiket, ekran düğmesi, tabela) Türkçe ve kısa tutulur; sorun çıkarsa boş bırakılıp koda eklenir.
-- **Yazı kuralları (koddan eklenen):**
-  - Yazı tipi: **Inter ExtraBold** (`/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf`).
-  - Gönderi 1 ve 2: **konuşma balonları** içinde, koyu mürekkep rengi (28,18,10), balona sığacak şekilde otomatik boyut.
-  - Gönderi 3: panel altlarında **büyük harfli**, krem renkli (255,247,232) alt yazı, koyu gölge + panel altı karartma. Büyük harf Türkçe kurala göre: `i→İ`, `ı→I`.
-  - Gönderi 4: panel altlarında altın renkli etiket (`PATRON:` / `LİDER:`) + krem renkli büyük harfli tırnak içi cümle. Son sayfa: ilk satır normal harf, ikinci kısım büyük harf, `@moneyymadam` altın renkte biraz büyük.
-  - Hesap adı rengi: altın (240,196,104); balon içinde krem zeminde okunsun diye koyu altın (176,104,12).
+- **Yazı kuralı:** Güncel ve tek geçerli yazı stili dosyanın en üstündeki **"YAZI STİLİ KURALI"** notudur (Baloo 2 ExtraBold, saf beyaz, cümle başı büyük harf, yalnızca yazının altında gradyan; hazır betik `dark-money/tools/yazi_ekle.py`). Eski yazı tipi/biçimleri (Inter ExtraBold, büyük harfli krem yazı, balon içi yazı vb.) artık kullanılmaz. Hesap adı rengi altın (240,196,104).
 
 ---
 
@@ -133,7 +126,7 @@ Sahne içi yazılar (görselde, yapay zekâdan gelen): fiyat etiketleri `100$ �
 
 Sahne notları: 2. sayfada **jilet yok**, yerine ağda kutusu, rolon ve pembe bantlar. 3. sayfada **oyun kumandası ve fazla el kaldırıldı**, laptopta kadın avatarlı mor kıyafet oyunu ekranı. 4. sayfada pembe topuklu ayakkabı reklamı, telefon yandan görünür, ekranda **"Sponsorlu"** yazısı büyük (ekranda küçük bir saat "19:24" çıkmış, kaldırılmadı).
 
-### Gönderi 3 (4:5, iki panel, alt yazılı, **mekan karartmalı**) — sayfalar 1,2,3,4,5,7 (6. sayfa bilerek yok)
+### Gönderi 3 (4:5, iki panel, alt yazılı; eski sürüm koyu, istenirse amber yeniden üretilir) — sayfalar 1,2,3,4,5,7 (6. sayfa bilerek yok)
 | Sayfa | Üst yazı | Alt yazı | Sahne notu |
 |---|---|---|---|
 | 1 | 48 YAŞINDA YOKSULLUK, | 23 YAŞINDA BAŞLAR. | Yağmurlu sokak, mor omuz çantası (sırt çantası değil). Alt: barda gülen kadın |
@@ -146,7 +139,7 @@ Sahne notları: 2. sayfada **jilet yok**, yerine ağda kutusu, rolon ve pembe ba
 
 Üst yazıların sonunda virgül, alt yazıların sonunda nokta var (referanstaki cümle iki panel boyunca devam eder). Kullanıcı nokta yazmıştı; ben virgül/nokta düzeni koydum. İtiraz gelmedi.
 
-### Gönderi 4 (4:5, iki panel, diyalog alt yazılı, **karartma yok**) — 6 sayfa
+### Gönderi 4 (4:5, iki panel, diyalog alt yazılı) — 6 sayfa
 | Sayfa | Üst panel (Patron) | Alt panel (Lider) |
 |---|---|---|
 | 1 | “Raporunu getir, sonra konuşalım.” | “Sen sağlığına bak, biz hallederiz.” |
@@ -250,7 +243,6 @@ Hepsi Python 3 + Pillow, `python3 -I betik.py` ile çalışır. Yazısız görse
 - Metinde "dolar" kelimesi ve `$100` biçimi → artık `100$`.
 - Hesap adı yer tutucuları ("[HESAP ADI]", boş balon) → artık **@moneyymadam**.
 - Sepete Ekle düğmesi 6. sayfada → mor **"En Çok Satanlar"** düğmesi, alt ortada.
-- 4. gönderide karartma → **uygulanmaz**.
 - Oyun konsolu/oyun kolu: G2 s3'te elinden silindi. G3 s2 alt panelde istenen şey TV **kumandası** (oyun konsolu değil).
 
 ## 13. Bundan Sonraki Yapılacak İşler
