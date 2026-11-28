@@ -5,12 +5,14 @@ Son güncelleme: 2026-11-27 (kullanıcı düzeltmeleri işlendi). Güvenilir olm
 
 ---
 
+> **GÜNCEL BOYUT KURALI (2026-11-28, kullanıcı kararı; aşağıdaki 4:5 kuralının yerine geçer):** Profil ızgarasında 4:5 görseller 3:4 görsellere göre kısa kalıp hoş durmadığı için **bundan sonraki yeni gönderilerin hepsi 3:4 (1744×2336 px) üretilir** (Higgsfield `aspect_ratio: "3:4"`, `resolution: "2k"`). **Mevcut gönderiler (1–6) şimdilik yeniden üretilmeyecek**, olduğu gibi kalır; kullanıcı istemedikçe boyut düzeltmesi yapılmaz. Aşağıda "her zaman 4:5" yazan yerler bu kuralla geçersizdir. Yeni gönderi üretirken panel yazı betiklerindeki ayırıcı/konum oranları (H'nin yüzdeleri) 3:4 görsele göre kontrol edilmelidir.
+
 ## 0. Hızlı Özet
 
 - Proje: Instagram için **kaydırmalı (carousel) gönderiler**. Para/işletme/kariyer konularında "gizli düzenleri" anlatan, çizgi film (2D illüstrasyon) tarzında görsel serisi.
 - Hesap adı: **@moneyymadam** (sayfa adı "Moneyy Madam"). Karar verildi, görsellere eklendi.
 - Referans (esinlendiğimiz) hesap: **@darkmoneyfilesai**. Aynı format, **kadın karakterlerle**, **Türkçe** metinle, **kendi amber renk paletimizle**.
-- Şimdiye kadar **4 gönderi** üretildi (toplam 24 görsel). Hepsi yazılı ve yazısız hâlleriyle depoda duruyor. **Oran kuralı: her zaman 4:5** (Gönderi 1–2 3:4 kaldı, düzeltilmeyecek).
+- Şimdiye kadar **4 gönderi** üretildi (toplam 24 görsel). Hepsi yazılı ve yazısız hâlleriyle depoda duruyor. **Oran kuralı: yeni gönderilerde 3:4 (güncel kural, yukarıdaki not); eski gönderiler olduğu gibi kalır.**
 - Görsel üretim aracı: **Higgsfield** (model `gpt_image_2_6`). Yazılar yapay zekâyla değil, **Python/Pillow ile koda** eklenir (Türkçe harfler hatasız olsun diye).
 - Her görselin sırası: **önce sahne (yazısız, boş balonlu/boş alt kısımlı) üretilir → onaylanır → yazı en son eklenir.**
 
@@ -249,7 +251,7 @@ Hepsi Python 3 + Pillow, `python3 -I betik.py` ile çalışır. Yazısız görse
 
 ## 13. Bundan Sonraki Yapılacak İşler
 
-1. **Yeni gönderi referansları** geldikçe (kullanıcı gönderecek) Bölüm 8 iş akışını uygula. **Her zaman 4:5 üret.**
+1. **Yeni gönderi referansları** geldikçe (kullanıcı gönderecek) Bölüm 8 iş akışını uygula. **Her zaman 3:4 (1744×2336) üret (güncel kural).**
 2. Gönderi 1 ve 2'nin boyutuna dokunma (3:4 kalacak).
 3. Kullanıcı isterse: PR açma (**açıkça istemedikçe açma**), caption yazımı.
 4. Yapılmayacaklar: Gönderi 3'ün 6. sayfası, Gönderi 1'in yeni karakterle yeniden üretimi, Gönderi 1–2 boyut düzeltmesi, hashtag/takvim/büyüme analizi (kullanıcı elle yapıyor).
@@ -257,7 +259,7 @@ Hepsi Python 3 + Pillow, `python3 -I betik.py` ile çalışır. Yazısız görse
 ## 14. Çalışma Kuralları (kullanıcı tercihleri)
 
 - **Önce sahne, yazı en son.** Yazıyı kullanıcıyla birlikte çevirip değiştirdikten sonra ekle.
-- **Oranı varsayma:** Her görsel Dark Money referans gönderisinin oranında (4:5) üretilir. Referansın oranını kontrol et.
+- **Oranı varsayma:** Yeni görseller 3:4 (1744×2336) üretilir (kullanıcı kararı, 2026-11-28). Referansın oranı 4:5 olsa da 3:4 kullan.
 - Üretim öncesi gerekli belirsizlik varsa kısa sor; kullanıcı "üret/başla" demeden pahalı toplu üretim yapma.
 - Her görseli üretince **indirip kontrol et** ve ne gördüğünü dürüstçe söyle; doğrulayamadığını doğrulanmış gibi sunma.
 - Kullanıcıya her görseli **buradan (sohbetten)** gönder; ayrıca depoya kaydet ve push et.
