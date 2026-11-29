@@ -1,7 +1,10 @@
 """Onaylı yazı stili (2026-11-29): Baloo 2 ExtraBold, saf beyaz, cümle başı büyük (gerisi küçük),
 yazının çevresinde çok yumuşak koyu hale + harflerin etrafında ~9 px siyah çerçeve (gradyan şeridi YOK).
 Çift panelli 4:5 görsel için.
-Kullanım: python3 -I yazi_ekle.py <yazisiz.jpg> <cikti.jpg> "Üst metin" "Alt metin"
+Kullanım (çift panel): python3 -I yazi_ekle.py <yazisiz.jpg> <cikti.jpg> "Üst metin" "Alt metin"
+Kullanım (SON CTA slaytı): python3 -I yazi_ekle.py cta <yazisiz.jpg> <cikti.jpg> "Paragraf 1" "Paragraf 2" ...
+  Altın vurgu için kelimeyi *yıldız* içine al, örn. "*@moneyymadam*’ı takip et ve yoruma *KARAKTER* yaz."
+  CTA metni uzun olabilir: font, metin sığana kadar OTOMATİK KÜÇÜLÜR (yalnızca CTA slaytında geçerli).
 """
 import sys, numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -36,6 +39,64 @@ def put(im,text,bottom,size):
     x=x0
     for c,a in zip(text,adv): d.text((x,y),c,font=pick(size,c),fill=(255,255,255)); x+=a
     return w/W
+
+GOLD=(240,196,104)
+def _tok(par):
+    # "*altın* normal" -> kelime listesi; her kelime [(parça, altın_mı), ...]
+    words=[]; cur=[]; gold=False; buf=""
+    def flush():
+        nonlocal buf
+        if buf: cur.append((buf,gold)); buf=""
+    for ch in par:
+        if ch=="*": flush(); gold=not gold
+        elif ch==" ":
+            flush()
+            if cur: words.append(cur); cur=[]
+        else: buf+=ch
+    flush()
+    if cur: words.append(cur)
+    return words
+def _wlen(word,size,gscale):
+    return sum(width(t,int(size*(gscale if g else 1))) for t,g in word)
+def cta(src,out,paragraphs,max_block=0.26,gscale=1.12,start=118,stop=44):
+    """Son CTA slaytı: aynı stil (Baloo 2, beyaz, siyah çerçeve, hale), altın vurgu, çok satır, otomatik sığdırma."""
+    im=Image.open(src).convert("RGB"); W,H=im.size; maxw=W*0.88; gap=0.55
+    for size in range(start,stop,-2):
+        sp=width(" ",size); pars=[]; ok=True
+        for par in paragraphs:
+            lines=[]; cur=[]; cw=0
+            for w in _tok(par):
+                ww=_wlen(w,size,gscale)
+                if ww>maxw: ok=False
+                add=ww+(sp if cur else 0)
+                if cur and cw+add>maxw: lines.append((cur,cw)); cur=[]; cw=0; add=ww
+                cur.append(w); cw+=add
+            if cur: lines.append((cur,cw))
+            pars.append(lines)
+        lh=size*1.22; nl=sum(len(l) for l in pars); hgt=nl*lh+(len(pars)-1)*size*gap
+        if ok and hgt<=H*max_block: break
+    print("CTA punto",size,"/",start,"| satır",nl,"| blok yüksekliği %",round(hgt/H*100,1))
+    bottom=H-int(H*BOTTOM_PAD); y=bottom-hgt; sw=max(3,int(size*STROKE)); sp=width(" ",size); items=[]
+    for lines in pars:
+        for words,cw in lines:
+            x=(W-cw)/2
+            for wi,w in enumerate(words):
+                for t,g in w:
+                    sz=int(size*(gscale if g else 1)); tw=width(t,sz)
+                    items.append((x,y+(size-sz)*0.0,t,sz,g)); x+=tw
+                x+=sp
+            tot=cw; im=halo(im,W/2,y+lh*0.5,tot+size*1.1,lh*1.55,0.55,size*0.95); y+=lh
+        y+=size*gap
+    d=ImageDraw.Draw(im)
+    for x,yy,t,sz,g in items:                       # siyah çerçeve
+        cx=x
+        for c in t:
+            f=pick(sz,c); d.text((cx,yy),c,font=f,fill=(0,0,0),stroke_width=sw,stroke_fill=(0,0,0)); cx+=d.textlength(c,font=f)
+    for x,yy,t,sz,g in items:                       # beyaz / altın harf
+        cx=x
+        for c in t:
+            f=pick(sz,c); d.text((cx,yy),c,font=f,fill=GOLD if g else (255,255,255)); cx+=d.textlength(c,font=f)
+    im.save(out,quality=92)
 def run(src,out,t1,t2):
     im=Image.open(src).convert("RGB"); W,H=im.size
     size=int(100*(REF_W*W)/width("If you want freedom",100))
@@ -47,4 +108,6 @@ def run(src,out,t1,t2):
     for w,t in ((w1,t1),(w2,t2)):
         if w>0.88: print(f"UYARI: '{t}' görsel genişliğinin %{round(w*100)}'i; en fazla %88 olmalı. Fontu küçültme, cümleyi kısalt.")
     im.save(out,quality=92); print("punto",size,"genişlik %",round(w1*100),round(w2*100))
-if __name__=="__main__": run(*sys.argv[1:5])
+if __name__=="__main__":
+    if sys.argv[1]=="cta": cta(sys.argv[2],sys.argv[3],sys.argv[4:])
+    else: run(*sys.argv[1:5])
