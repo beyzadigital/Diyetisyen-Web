@@ -6,7 +6,8 @@ Kullanım (SON CTA slaytı): python3 -I yazi_ekle.py cta <yazisiz.jpg> <cikti.jp
   Altın vurgu için kelimeyi *yıldız* içine al, örn. "*@moneyymadam*’ı takip et ve yoruma *KARAKTER* yaz."
   CTA metni uzun olabilir: font, metin sığana kadar OTOMATİK KÜÇÜLÜR (yalnızca CTA slaytında geçerli).
 """
-import sys, numpy as np
+import sys, os, numpy as np
+SPACE=float(os.environ.get("YAZI_BOSLUK","1.0"))   # kelime boşluğu çarpanı (varsayılan 1.0 = eski davranış)
 from PIL import Image, ImageDraw, ImageFont
 D="/home/user/Diyetisyen-Web/dark-money/tools/fonts/"
 LAT=D+"baloo-2-latin-800-normal.woff"; EXT=D+"baloo-2-latin-ext-800-normal.woff"
@@ -21,7 +22,7 @@ def has(f,c):
 def pick(s,c):
     f=F(LAT,s); return f if (c==" " or has(f,c)) else F(EXT,s)
 def width(t,s):
-    d=ImageDraw.Draw(Image.new("L",(1,1))); return sum(d.textlength(c,font=pick(s,c)) for c in t)
+    d=ImageDraw.Draw(Image.new("L",(1,1))); return sum(d.textlength(c,font=pick(s,c))*(SPACE if c==" " else 1) for c in t)
 def divider(im):
     a=np.asarray(im.convert("L"),dtype=float); H=a.shape[0]; lo,hi=int(H*.45),int(H*.55); return lo+int(a[lo:hi].std(axis=1).argmin())
 def halo(im,cx,cy,w,h,strength=0.55,sigma=1.0):
@@ -33,7 +34,7 @@ def halo(im,cx,cy,w,h,strength=0.55,sigma=1.0):
     return Image.fromarray(a.clip(0,255).astype("uint8"))
 STROKE=0.075          # siyah çerçeve kalınlığı / punto
 def put(im,text,bottom,size):
-    W=im.size[0]; d=ImageDraw.Draw(im); adv=[d.textlength(c,font=pick(size,c)) for c in text]; w=sum(adv)
+    W=im.size[0]; d=ImageDraw.Draw(im); adv=[d.textlength(c,font=pick(size,c))*(SPACE if c==" " else 1) for c in text]; w=sum(adv)
     x0=(W-w)/2; y=bottom-size*1.10; sw=max(3,int(size*STROKE)); x=x0
     for c,a in zip(text,adv): d.text((x,y),c,font=pick(size,c),fill=(0,0,0),stroke_width=sw,stroke_fill=(0,0,0)); x+=a
     x=x0
@@ -99,7 +100,7 @@ def cta(src,out,paragraphs,max_block=0.26,gscale=1.12,start=118,stop=44):
     im.save(out,quality=92)
 def run(src,out,t1,t2):
     im=Image.open(src).convert("RGB"); W,H=im.size
-    size=int(100*(REF_W*W)/width("If you want freedom",100))
+    global SPACE; _sp=SPACE; SPACE=1.0; size=int(100*(REF_W*W)/width("If you want freedom",100)); SPACE=_sp
     dv=divider(im); m=int(H*BOTTOM_PAD)
     lines=((t1,dv-4-m),(t2,H-m))
     for text,bottom in lines:                      # 1) yazı çevresinde çok yumuşak hale
