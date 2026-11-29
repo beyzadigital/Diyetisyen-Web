@@ -181,6 +181,12 @@ def slide7():
     im=Y.halo(im,W/2,fy-30,Y.width("İlk yüzsüz sayfan için kaydet.",64)+120,130,0.5,60); d=ImageDraw.Draw(im)
     put(d,MX,fy,"İlk yüzsüz sayfan için kaydet.",64)
     icons(d,W,fy)
+    # kutu ile alt satır arasına aşağı ok (amber, koyu kenarlıklı)
+    ax=W/2; top=by0+bh+55; bot=fy-ts*0+(-100); 
+    top=by0+bh+60; bot=fy-110; hw=70; lw=22
+    for col,k in (((0,0,0),12),(AMBER,0)):
+        d.line([(ax,top),(ax,bot-10)],fill=col,width=lw+k)
+        d.polygon([(ax-hw-k,bot-hw*0.9-k*0.4),(ax+hw+k,bot-hw*0.9-k*0.4),(ax,bot+k)],fill=col)
     im.save(ROOT+"yazili/sayfa7.jpg",quality=92)
 
 if __name__=="__main__":
