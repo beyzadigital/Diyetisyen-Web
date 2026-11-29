@@ -8,7 +8,7 @@ import yazi_ekle as Y
 WHITE=(255,255,255); AMBER=(255,176,48); GOLD=(240,196,104)
 # satır = [(metin, renk, boyut_çarpanı)] ; "TAÇ" özel öğe
 LINES=[
- ("mid",[("Güzel bir karakter başlangıçtır.",WHITE,1)]),
+ ("mid2",[("Güzel bir karakter başlangıçtır.",WHITE,1)]),
  ("gap",None),
  ("big",[("ONA BİR YOL ÇİZ. ",WHITE,1),("TAÇ",GOLD,1)]),
  ("gap",None),
@@ -43,7 +43,7 @@ def main(src,out):
         if maxrow<=W*0.88 and hgt<=H*0.32: break
         k-=0.02
     print("ölçek",round(k,2),"| blok %",round(hgt/H*100,1),"| en geniş satır %",round(maxrow/W*100,1))
-    bottom=H-int(H*Y.BOTTOM_PAD); y=bottom-hgt
+    bottom=H-int(H*0.135); y=bottom-hgt
     # hale
     yy=y
     for kind,items,w,lh in rows:
