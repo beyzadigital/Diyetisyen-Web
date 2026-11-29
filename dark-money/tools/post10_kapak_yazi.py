@@ -5,7 +5,7 @@ sys.path.insert(0,"/home/user/Diyetisyen-Web/dark-money/tools")
 from PIL import Image, ImageDraw
 import yazi_ekle as Y
 AMBER=(255,176,48); WHITE=(255,255,255)
-TITLE=["İKİNCİ BİR","İŞE GİRME"]; SUB="Yüzsüz bir sayfa dene"
+TITLE=["EK İŞ ARAMAK","YERİNE","BUNU YAP"]; SUB="Yüzsüz bir sayfa dene"
 def spaced_w(t,s,sp): return sum(Y.width(c,s) for c in t)+sp*(len(t)-1)
 def main(src,out):
     im=Image.open(src).convert("RGB"); W,H=im.size
