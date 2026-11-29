@@ -1,0 +1,47 @@
+"""Gönderi 10 (tek panel, 8 slayt) kapağı: altta kocaman başlık + aralıklı harfli alt başlık + amber alt çizgi.
+Stil: Baloo 2, beyaz harf, siyah çerçeve, yumuşak hale (yazi_ekle.py ile aynı). Kullanım: python3 -I post10_kapak_yazi.py <yazisiz.jpg> <cikti.jpg>"""
+import sys
+sys.path.insert(0,"/home/user/Diyetisyen-Web/dark-money/tools")
+from PIL import Image, ImageDraw
+import yazi_ekle as Y
+AMBER=(255,176,48); WHITE=(255,255,255)
+TITLE=["İKİNCİ BİR","İŞE GİRME"]; SUB="Yüzsüz bir sayfa dene"
+def spaced_w(t,s,sp): return sum(Y.width(c,s) for c in t)+sp*(len(t)-1)
+def main(src,out):
+    im=Image.open(src).convert("RGB"); W,H=im.size
+    ts=250
+    while max(Y.width(l,ts) for l in TITLE)>W*0.86: ts-=2
+    ss=int(ts*0.30); sp=ss*0.32
+    while spaced_w(SUB,ss,sp)>W*0.80: ss-=1; sp=ss*0.32
+    tl=int(ts*1.12); gap=int(ts*0.12); ul=max(8,int(ts*0.045))
+    hgt=tl*len(TITLE)+gap+int(ss*1.3)+int(ss*0.5)+ul
+    bottom=H-int(H*0.065); y0=bottom-hgt
+    print("başlık punto",ts,"alt başlık",ss,"blok %",round(hgt/H*100,1),"en geniş satır %",round(max(Y.width(l,ts) for l in TITLE)/W*100))
+    y=y0
+    for l in TITLE:
+        im=Y.halo(im,W/2,y+tl*0.5,Y.width(l,ts)+ts*0.9,tl*1.5,0.55,tl*0.8); y+=tl
+    sy=y+gap
+    im=Y.halo(im,W/2,sy+ss*0.7,spaced_w(SUB,ss,sp)+ss*1.5,ss*2.2,0.55,ss*1.2)
+    d=ImageDraw.Draw(im)
+    sw=max(3,int(ts*Y.STROKE)); y=y0
+    for l in TITLE:
+        x=(W-Y.width(l,ts))/2; base=y+tl*0.86
+        for ch in l:
+            f=Y.pick(ts,ch); d.text((x,base),ch,font=f,fill=(0,0,0),stroke_width=sw,stroke_fill=(0,0,0),anchor="ls"); x+=d.textlength(ch,font=f)
+        x=(W-Y.width(l,ts))/2
+        for ch in l:
+            f=Y.pick(ts,ch); d.text((x,base),ch,font=f,fill=WHITE,anchor="ls"); x+=d.textlength(ch,font=f)
+        y+=tl
+    sw2=max(3,int(ss*Y.STROKE)); x0=(W-spaced_w(SUB,ss,sp))/2; base=sy+ss*1.0
+    for fill,st in (((0,0,0),sw2),(WHITE,0)):
+        x=x0
+        for ch in SUB:
+            f=Y.pick(ss,ch)
+            if st: d.text((x,base),ch,font=f,fill=fill,stroke_width=st,stroke_fill=fill,anchor="ls")
+            else: d.text((x,base),ch,font=f,fill=fill,anchor="ls")
+            x+=d.textlength(ch,font=f)+sp
+    uy=base+ss*0.55; uw=spaced_w(SUB,ss,sp)*0.78
+    d.rounded_rectangle([W/2-uw/2-sw2,uy-sw2,W/2+uw/2+sw2,uy+ul+sw2],radius=ul,fill=(0,0,0))
+    d.rounded_rectangle([W/2-uw/2,uy,W/2+uw/2,uy+ul],radius=ul//2,fill=AMBER)
+    im.save(out,quality=92)
+if __name__=="__main__": main(sys.argv[1],sys.argv[2])
