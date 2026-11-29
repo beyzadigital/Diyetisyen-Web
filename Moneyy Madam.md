@@ -1,7 +1,35 @@
 # Moneyy Madam — Proje Devam Notu
 
 Bu dosya, yeni bir Claude Code sohbetinde kaldığımız yerden devam etmek için yazıldı.
-Son güncelleme: 2026-11-27 (kullanıcı düzeltmeleri işlendi). Güvenilir olmayan ya da teyit edilmemiş bilgiler **[BELİRSİZ]** ile işaretlidir.
+Son güncelleme: 2026-11-29 (yeni sohbete devam notu eklendi; EN ÜSTTEKİ "YENİ SOHBET İÇİN DEVAM NOTU" ve onu izleyen güncel kurallar eski bölümlerle çelişirse GEÇERLİDİR). Güvenilir olmayan ya da teyit edilmemiş bilgiler **[BELİRSİZ]** ile işaretlidir.
+
+---
+
+## >>> YENİ SOHBET İÇİN DEVAM NOTU (2026-11-29) — ÖNCE BUNU OKU <<<
+
+**Çalışma dalı:** `ccr-b9ba2115-35vh38` (depo `beyzadigital/Diyetisyen-Web`). PR açma, kullanıcı istemedikçe. Commit mesajlarının sonuna oturumun attribution satırları eklenir. Her üretimden sonra dosya depoya kaydedilip push edilir; kullanıcıya görseller sohbetten de gönderilir.
+
+**Geçerli kurallar (hepsi dosyanın başındaki notlarda ayrıntılı; özet):**
+1. **Boyut:** Her yeni görsel **4:5, 1792×2240** ("48 yaşında yoksulluk" gönderisi gibi). Çift panel ve son CTA slaytı da 4:5.
+2. **Renk:** **Karartmalı amber.** Mekân, arka plan, diğer insanlar koyu amber-kahve gölgede; ana karakterler (gözlüklü kadın, şapkalı kadın, varsa patron) parlak amber ışıkta. Higgsfield'da stil referansı: `3c98e87f-f19d-4d21-ab5d-e8d48b029403` (karartmalı 48 yaş görseli). Soğuk lacivert/gri yok.
+3. **Karakterler:** Karakter haritası `4fdbe9fa-14f0-48cb-88d3-0ca1dd0117f0` her üretimde referans. Gözlüklü kıvırcık saçlı kadın üst panel (influencer / ana karakter), şapkalı paltolu yüzü görünmeyen kadın alt panel (sayfa sahibi / "Madam").
+4. **Önce sahne, yazı en son.** Sahnede yazı, balon, karartma şeridi, alt boşluk YOK; görsel kenardan kenara dolu.
+5. **Yazı stili:** Baloo 2, beyaz harf + ~9 px siyah çerçeve + yazı çevresinde çok yumuşak hale, gradyan şeridi YOK, cümle başı büyük (gerisi küçük), 122 punto, alt/üst pay %6, **çift panelde her cümle tek satır** (≈ en fazla 26–27 karakter; sığmazsa FONTU KÜÇÜLTME, kullanıcıyı uyar ve kısa alternatif öner). Yalnızca son CTA slaytı uzun/çok satırlı olabilir (hesap adı ve vurgu kelime altın renkte, CTA blok alt kenara yapıştırılmaz). **Yazıyı ekleyen hazır araç:** `python3 -I dark-money/tools/yazi_ekle.py <yazisiz.jpg> <cikti.jpg> "Üst metin" "Alt metin"` (fontlar `dark-money/tools/fonts/`). CTA için `post6_yazi.py` içindeki `draw_rich` mantığı örnek alınabilir, ama stili yukarıdaki kurala (Baloo 2 + çerçeve + hale) uyarlanmalı.
+6. **Hesap:** @moneyymadam. Referans hesap: @darkmoneyfilesai. Hashtag, paylaşım takvimi, büyüme analizi yapılmaz (kullanıcı elle yapıyor). Para yazımı `100$`.
+7. **Üretim:** Higgsfield `gpt_image_2_6`, `quality: high`, `resolution: 2k`, `aspect_ratio: 4:5`, görsel başı 2 kredi (bakiye son bilinen ≈ 330; `balance` ile kontrol et). Aynı anda en fazla 4 iş. Referans yükleme: `media_upload` → `curl -X PUT -H "Content-Type: image/jpeg" -H "If-None-Match: *" --data-binary @dosya '<upload_url>'` (412 dönerse dosya zaten yüklenmiş demektir) → `media_confirm`. Sonuç indirme hostu: `d8j0ntlcm91z4.cloudfront.net` (bu ortamda erişilebilir). `d2ol7oe51mr4n9.cloudfront.net` (yüklenen medya URL'leri) ortamda ENGELLİ olabilir; karakter haritası gibi dosyaları kullanıcıdan yeniden istemek gerekirse iste. Higgsfield medya ID'leri süre sonunda silinebilir.
+8. **Kullanıcıyla çalışma:** Türkçe, kısa ve net cevap. Üretilen her görseli indirip BAKARAK kontrol et, gördüğünü dürüstçe söyle; ölçülebilen şeyi (boyut, parlaklık, genişlik) tahmin etme, ölç. Büyük toplu üretimden önce maliyeti söyle. İstenmeyen yeniden üretim yapma ("yeniden üretme" denmişse yapma).
+
+**Depodaki durum (hepsi push edildi):**
+- `post1`–`post4`: eski gönderiler (post1–2: 3:4, post3–4: 4:5), dokunulmaz.
+- `post5` (7 sayfa, "emek / para nereye gidiyor" serisi): yazısız + yazılı, 4:5, eski stil yazılarıyla.
+- `post6` (influencer / yüzsüz sayfa serisi, 5 sayfa: dosya adları 1, 2, 3, 5, 6; sayfa 4 iptal edildi): yazısız + yazılı. **post6 yazılıları ESKİ stille (Inter ExtraBold, altın etiket, gradyan)** yazıldı; yeni stile geçirilmedi. Sayfa 1 ve 3'te laptop ekranı yapay olarak çizilmiş (betikler: `post6_laptop_instagram_ekrani.py`, `post6_sayfa3_laptop.py`).
+- `dark-money/tools/`: `yazi_ekle.py` (GÜNCEL yazı aracı), `post1..post6_*.py` (eski yazı betikleri).
+
+**Bekleyen / yarım işler (kullanıcıya sor):**
+- **Gönderi 4 kapak denemesi** (patron/lider sayfa 4, karartmalı amber, "Bugün bitir bunu" / "Takılırsan bana sor", yeni yazı stili) üretildi ve kullanıcı beğendi ama **depoya KAYDEDİLMEDİ** (oturumun geçici dizininde kaldı). Gerekirse aynı sahne Higgsfield'da referans `d90b73a1-8e26-4942-951c-f46c62d0dc8a` (aydınlık hâli) + karartma referansı ile yeniden üretilebilir.
+- **Amber (aydınlık) 48 yaş denemesi** de depoda yok; kullanıcı sonradan karartmalı amber istedi (kural 2).
+- post6 sayfa 1: gözlüklü kadının pozu (yanağı elinde) için kullanıcı karar vermedi; post6 sayfa 3'te göz altı moru sağ gözde net, sol gözde az belli. Mahremiyet slaytında (post6 sayfa 5) yazı çantayı kısmen örtüyor.
+- İstenirse eski gönderilerin yeni boyut/renk/yazı stiliyle yeniden üretimi (kullanıcı açıkça istemedikçe yapma).
 
 ---
 
