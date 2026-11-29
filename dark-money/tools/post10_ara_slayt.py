@@ -130,6 +130,34 @@ def main(n):
     lab,rest=c["ex"]; put(d,MX,ey,lab,es,AMBER); put(d,MX+Y.width(lab,es),ey,rest,es)
     im.save(ROOT+f"yazili/sayfa{n}.jpg",quality=92)
 
+def icons(d,W,fy):
+    """Alt sağda: beğen (kalp), yorum, paylaş (kâğıt uçak), kaydet (işaret, dolu amber)."""
+    import math
+    cy=fy-24; S=34; xs=[W-MX-3*170-S, W-MX-2*170-S, W-MX-170-S, W-MX-S]
+    def outline_poly(pts,fill,ol=(0,0,0),w=7):
+        d.polygon(pts,fill=fill,outline=ol,width=w) if fill else d.line(pts+[pts[0]],fill=ol,width=w)
+    # kalp
+    cx=xs[0]; r=S*0.55
+    for col,k in (((0,0,0),1.28),(AMBER,1.0)):
+        rr=r*k
+        d.ellipse([cx-S*k*0.98,cy-S*k*0.88,cx-S*k*0.98+2*rr*1.0,cy-S*k*0.88+2*rr],fill=col)
+        d.ellipse([cx+S*k*0.98-2*rr,cy-S*k*0.88,cx+S*k*0.98,cy-S*k*0.88+2*rr],fill=col)
+        d.polygon([(cx-S*k*1.0,cy-S*k*0.12),(cx+S*k*1.0,cy-S*k*0.12),(cx,cy+S*k*1.0)],fill=col)
+    # yorum balonu
+    cx=xs[1]
+    for col,k in (((0,0,0),1.22),(AMBER,1.0)):
+        d.rounded_rectangle([cx-S*k*1.1,cy-S*k*0.9,cx+S*k*1.1,cy+S*k*0.65],radius=int(S*0.5*k),fill=col)
+        d.polygon([(cx-S*k*0.5,cy+S*k*0.5),(cx-S*k*0.9,cy+S*k*1.15),(cx+S*k*0.05,cy+S*k*0.55)],fill=col)
+    # paylaş (kağıt uçak)
+    cx=xs[2]
+    for col,k in (((0,0,0),1.25),(AMBER,1.0)):
+        d.polygon([(cx-S*k*1.15,cy-S*k*0.2),(cx+S*k*1.15,cy-S*k*0.95),(cx+S*k*0.25,cy+S*k*1.0),(cx-S*k*0.1,cy+S*k*0.2)],fill=col)
+    d.line([(cx-S*0.1,cy+S*0.2),(cx+S*1.15,cy-S*0.95)],fill=(60,30,10),width=5)
+    # kaydet (işaret) — vurgulu
+    cx=xs[3]
+    for col,k in (((0,0,0),1.25),(AMBER,1.0)):
+        d.polygon([(cx-S*k*0.8,cy-S*k*1.05),(cx+S*k*0.8,cy-S*k*1.05),(cx+S*k*0.8,cy+S*k*1.1),(cx,cy+S*k*0.45),(cx-S*k*0.8,cy+S*k*1.1)],fill=col)
+
 def slide7():
     n=7; im=Image.open(ROOT+"yazisiz/sayfa7.jpg").convert("RGB"); W,H=im.size
     colw=930; ts=200
@@ -152,6 +180,7 @@ def slide7():
     put(d,MX+50,by0+125,"Bugün bunu yap:",76); put(d,MX+50,by0+250,"Yardım edebileceğin bir sorunu yaz.",58)
     im=Y.halo(im,W/2,fy-30,Y.width("İlk yüzsüz sayfan için kaydet.",64)+120,130,0.5,60); d=ImageDraw.Draw(im)
     put(d,MX,fy,"İlk yüzsüz sayfan için kaydet.",64)
+    icons(d,W,fy)
     im.save(ROOT+"yazili/sayfa7.jpg",quality=92)
 
 if __name__=="__main__":
