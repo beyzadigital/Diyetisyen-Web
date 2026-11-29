@@ -1,7 +1,8 @@
 """Onaylı yazı stili (2026-11-29): Baloo 2 ExtraBold, saf beyaz, cümle başı büyük (gerisi küçük),
 yazının çevresinde çok yumuşak koyu hale + harflerin etrafında ~9 px siyah çerçeve (gradyan şeridi YOK).
 Çift panelli 4:5 görsel için.
-Kullanım (çift panel): python3 -I yazi_ekle.py <yazisiz.jpg> <cikti.jpg> "Üst metin" "Alt metin"
+Kullanım (çift panel): python3 -I yazi_ekle.py <yazisiz.jpg> <cikti.jpg> "Üst metin" "Alt metin" ["Başlık"]  (başlık üst metnin bir tık üstüne, aynı stille)
+  Kelime boşluğu çarpanı: ortam değişkeni YAZI_BOSLUK (varsayılan 1.0)
 Kullanım (SON CTA slaytı): python3 -I yazi_ekle.py cta <yazisiz.jpg> <cikti.jpg> "Paragraf 1" "Paragraf 2" ...
   Altın vurgu için kelimeyi *yıldız* içine al, örn. "*@moneyymadam*’ı takip et ve yoruma *KARAKTER* yaz."
   CTA metni uzun olabilir: font, metin sığana kadar OTOMATİK KÜÇÜLÜR (yalnızca CTA slaytında geçerli).
@@ -98,17 +99,21 @@ def cta(src,out,paragraphs,max_block=0.26,gscale=1.12,start=118,stop=44):
         for c in t:
             f=pick(sz,c); d.text((cx,yy),c,font=f,fill=GOLD if g else (255,255,255)); cx+=d.textlength(c,font=f)
     im.save(out,quality=92)
-def run(src,out,t1,t2):
+def run(src,out,t1,t2,title=None):
     im=Image.open(src).convert("RGB"); W,H=im.size
     global SPACE; _sp=SPACE; SPACE=1.0; size=int(100*(REF_W*W)/width("If you want freedom",100)); SPACE=_sp
     dv=divider(im); m=int(H*BOTTOM_PAD)
-    lines=((t1,dv-4-m),(t2,H-m))
+    lines=[(t1,dv-4-m),(t2,H-m)]
+    if title: lines.append((title,dv-4-m-int(size*1.22)))   # Başlık: üst metnin bir tık üstü
     for text,bottom in lines:                      # 1) yazı çevresinde çok yumuşak hale
         tw=width(text,size); im=halo(im,W/2,bottom-size*0.55,tw+size*1.1,size*1.9,0.55,size*0.95)
     w1=put(im,t1,dv-4-m,size); w2=put(im,t2,H-m,size)   # 2) siyah çerçeve + beyaz harf
+    if title:
+        wt=put(im,title,dv-4-m-int(size*1.22),size)
+        if wt>0.88: print(f"UYARI: başlık '{title}' %{round(wt*100)}")
     for w,t in ((w1,t1),(w2,t2)):
         if w>0.88: print(f"UYARI: '{t}' görsel genişliğinin %{round(w*100)}'i; en fazla %88 olmalı. Fontu küçültme, cümleyi kısalt.")
     im.save(out,quality=92); print("punto",size,"genişlik %",round(w1*100),round(w2*100))
 if __name__=="__main__":
     if sys.argv[1]=="cta": cta(sys.argv[2],sys.argv[3],sys.argv[4:])
-    else: run(*sys.argv[1:5])
+    else: run(*sys.argv[1:6])
