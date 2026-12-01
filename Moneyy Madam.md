@@ -299,3 +299,28 @@ Hepsi Python 3 + Pillow, `python3 -I betik.py` ile çalışır. Yazısız görse
 - Kullanıcıya her görseli **buradan (sohbetten)** gönder; ayrıca depoya kaydet ve push et.
 - Cevapları kısa, Türkçe ve net tut. Kullanıcı büyük harfle ve hızlı yazıyor; niyeti anla, gerekirse "şunu mu kastettin" diye işaretle.
 - Aktif proje dosyalarını silme; yalnızca ekle/değiştir.
+
+## 15. YAZI STİLİ, RENK, KARAKTER, SES — ÖZET (2026-12-01, yeni sohbete devir)
+
+**Hesap:** @moneyymadam (Instagram, Türkçe, yüzsüz AI karakter, finans/içerik üretici sayfası). Gönderiler 4:5 (1792×2240); Reels/hikâye slaytları 9:16 (1080×1920).
+
+**Renk / görsel dil:** "karartmalı amber" — koyu kahve/amber gökyüzü, turuncu ışıklı şehir, sıcak lamba ışığı. Reels/hikâye sahnelerinde karartma yok, amber arka plan korunur.
+
+**Karakterler:**
+- *Madam:* yüzsüz, geniş kenarlı koyu kahve fötr şapka gözleri örter, sadece kırmızı ruj + çene görünür, uzun dalgalı kestane saç, koyu kahve uzun palto + siyah boğazlı kazak. Şapka her karede kesilmeden görünmeli.
+- *Gözlüklü influencer kadın:* çift panelli gönderilerde yalnızca üst panelde.
+- Alt panel: Madam (veya ikisi). Tek panelli gönderi/sahnelerde yalnızca Madam.
+- Gerçek marka logosu YOK (sahte logolar). Laptopta elma logosu çıkarsa kullanıcı karar verir, kendiliğinden yeniden üretme.
+
+**Yazı stili (kod: `dark-money/tools/yazi_ekle.py`, font: `dark-money/tools/fonts/` Baloo 2 ExtraBold):**
+- Beyaz dolgu, ≈%7,5 punto kalınlığında siyah çerçeve, yazı arkasında yumuşak koyu hale (elips), vurgu rengi altın (240,196,104).
+- Çift panel/gönderi: tek satır metin, alta hizalı, genişlik ≤ %88; fontu küçültme, cümleyi kısalt.
+- Hikâye/kapak slaytları (post 11): metin boş alana (üst veya alt), uzun metin otomatik küçülür (`dark-money/tools/post11_yazi.py`), yüz/şapka açıkta.
+- Yazım: soru işaretinden önce boşluk ("mı ?"), cümlelerde tırnak yok (yalnızca post 9 başlıkları “…”), para biçimi `100$`, hashtag/takvim yok.
+- Önce sahneler, yazı en son. Her görseli üretince/yazınca bakarak kontrol et. İstenmeden yeniden üretme.
+
+**Madam'ın sesi (Reels):** kullanıcının kendi ElevenLabs sesi, dosya `dark-money/ses/madam_ses_v3.mov` (+ `madam_ses_v3.wav`). Modelin ürettiği ses kullanılmaz; dudak senkronu Higgsfield `sync_so` ile (≈3,6 kredi/sn), Seedance/Kling sesleri Türkçe değil. Gemini Omni Flash yerel Türkçe konuşur ama kullanıcının sesi tercih edildi. Reels sahneleri: 01, 08, 10 dudak senkronlu; kalan sahneler ffmpeg ile birleşti, altyazısız. Birleştirme betiği: `dark-money/reels1/uretim/build_nosub.py`. Reels kapağı: `dark-money/images/reels1/reels_kapak_final.jpg` (başlık "BU KADIN GERÇEK DEĞİL AMA HİKAYESİ GERÇEK").
+
+**Otomasyon:** ChatPlace "KARAKTER" yorumu → takip kontrolü → 5 ücretsiz adım DM'i; Reels'e bağlı, aktif (ID 01a2309d-4528-722b-a532-dd4b2b5f95d2).
+
+**Gönderi 11 (hikâye carousel, 9 slayt):** `dark-money/images/post11/{yazisiz,yazili}`. Metinler: 1 kapak "Yüzünü göstermeden de kendi hikâyeni anlatabilirsin."; 2 "…mesleğimde yaşadığım iş stresi, mobbing ve karşılığını bulmayan emeklerim beni zamanla oradan uzaklaştırdı."; 3–9 kullanıcı metinleri (betikte). Kapak görseli düşük çözünürlüklü (941×1672); upscale (2 kredi) kullanıcı isterse.
