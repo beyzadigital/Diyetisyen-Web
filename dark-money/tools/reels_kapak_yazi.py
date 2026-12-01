@@ -6,6 +6,9 @@ from PIL import Image, ImageDraw
 import yazi_ekle as Y
 AMBER=(255,176,48); WHITE=(255,255,255)
 TITLE=["BU KADIN GERÇEK","DEĞİL, AMA","HİKÂYESİ GERÇEK"]; SUB="Yüzünü hiç göstermeden"
+import os
+if os.environ.get("KAPAK_SATIRLAR"): TITLE=os.environ["KAPAK_SATIRLAR"].split("|")
+if os.environ.get("KAPAK_ALT"): SUB=os.environ["KAPAK_ALT"]
 def spaced_w(t,s,sp): return sum(Y.width(c,s) for c in t)+sp*(len(t)-1)
 def main(src,out):
     im=Image.open(src).convert("RGB"); im=im.crop((4,6,im.size[0]-4,im.size[1]-10)); sc=1920/im.size[1]; im=im.resize((int(round(im.size[0]*sc)),1920),Image.LANCZOS); xo=(im.size[0]-1080)//2; im=im.crop((xo,0,xo+1080,1920)); W,H=im.size
