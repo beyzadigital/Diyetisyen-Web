@@ -15,7 +15,23 @@ def wrap(t,size,maxw):
         if cur and cw+sp+ww>maxw: L.append(cur); cur=[w]; cw=ww
         else: cw+=(sp if cur else 0)+ww; cur.append(w)
     L.append(cur); return [" ".join(l) for l in L]
-src=Image.open(SRC).convert("RGB").resize((W,H),Image.LANCZOS); src.save(OUT+"yazisiz.png")
+from PIL import ImageFilter
+base=Image.open(SRC).convert("RGB").resize((W,H),Image.LANCZOS)
+D=int(sys.argv[2]) if len(sys.argv)>2 else 400      # görseli aşağı kaydır, üstü aynalı+bulanık dolgu
+canvas=Image.new("RGB",(W,H)); canvas.paste(base.crop((0,0,W,H-D)),(0,D))
+K=170   # yalnızca saçsız üst şerit (0..170) aynalanarak tekrarlanır
+strip=base.crop((0,0,W,K)); fill=Image.new("RGB",(W,D+K)); y=D+K; flip=False
+while y>0:
+    st=strip.transpose(Image.FLIP_TOP_BOTTOM) if flip else strip
+    y-=K; fill.paste(st,(0,y)); flip=not flip
+fill=fill.filter(ImageFilter.GaussianBlur(16)).crop((0,0,W,D))
+import numpy as np
+m=np.zeros((D,1,1)); m[D-70:]=np.linspace(0,1,70)[:,None,None]   # alt kenarda yumuşak geçiş
+canvas.paste(fill,(0,0))
+a_=np.asarray(canvas).astype(float); f_=np.asarray(fill).astype(float)
+seg=a_[D-70:D]; a_[D-70:D]=f_[D-70:D]*(1-m[D-70:]) + seg*m[D-70:]
+canvas=Image.fromarray(a_.clip(0,255).astype("uint8"))
+src=canvas; src.save(OUT+"yazisiz.png")
 maxw=W*0.86
 size=112
 lines=wrap(T,size,maxw)
