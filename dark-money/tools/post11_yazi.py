@@ -8,7 +8,7 @@ OUT="/home/user/Diyetisyen-Web/dark-money/images/post11/"
 W,H=1080,1920
 # (dosya, ad, metin, bölge 'top'/'bottom', kenar boşluğu y, max blok yüksekliği, başlangıç punto)
 S=[("2d49e096-image.jpg","01_kapak","Yüzünü göstermeden de kendi hikâyeni anlatabilirsin.","bottom",150,0.22,104),
-("67f11f00-image.png","02_bilgisayar","Büyük hevesle başladığım meslekte yaşadığım iş stresi, mobbing ve karşılığını bulmayan emeklerim beni zamanla uzaklaştırdı.","top",70,0.22,80),
+("67f11f00-image.png","02_bilgisayar","Büyük hevesle başladığım mesleğimde yaşadığım iş stresi, mobbing ve karşılığını bulmayan emeklerim beni zamanla ondan uzaklaştırdı.","top",70,0.22,80),
 ("c9a10739-image.png","03_pencere","İki yılın sonunda kendimi ait hissetmediğim yerden ayrıldım.","bottom",120,0.20,92),
 ("81b5aab5-image.png","04_kahve","Daha özgür bir hayatım vardı artık ama kendi kazancımı oluşturma isteğim hiç kaybolmadı.","top",70,0.20,84),
 ("afdef674-image.png","05_telefon","Sonra yüzünü göstermeden kendi hikâyesini anlatan ve milyonlara ulaşan bir sayfayla karşılaştım.","bottom",110,0.20,84),
