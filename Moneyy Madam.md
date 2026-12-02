@@ -324,3 +324,11 @@ Hepsi Python 3 + Pillow, `python3 -I betik.py` ile çalışır. Yazısız görse
 **Otomasyon:** ChatPlace "KARAKTER" yorumu → takip kontrolü → 5 ücretsiz adım DM'i; Reels'e bağlı, aktif (ID 01a2309d-4528-722b-a532-dd4b2b5f95d2).
 
 **Gönderi 11 (hikâye carousel, 9 slayt):** `dark-money/images/post11/{yazisiz,yazili}`. Metinler: 1 kapak "Yüzünü göstermeden de kendi hikâyeni anlatabilirsin."; 2 "…mesleğimde yaşadığım iş stresi, mobbing ve karşılığını bulmayan emeklerim beni zamanla oradan uzaklaştırdı."; 3–9 kullanıcı metinleri (betikte). Kapak görseli düşük çözünürlüklü (941×1672); upscale (2 kredi) kullanıcı isterse.
+
+## 16. RENK KURALI — ARKA PLAN (2026-12-02, kullanıcı kararı; "karartmalı amber"in uygulanış biçimini DÜZELTİR)
+
+- Koyu kahve-amber tonu (referans: kullanıcının "Bugün bitir bunu / Takılırsan bana sor" gönderisi, Higgsfield medya `7db4ef78-ae57-425c-bf5f-6683e71105db`) **yalnızca ARKA PLANA/MEKÂNA** uygulanır: duvar, pencere, raf, uzak mobilya koyu, soluk kahve-amber gölgede kalır.
+- **Karakterler (Madam, gözlüklü kadın) ve ön plandaki NESNELER normal/doğal renklerinde** kalır: kırmızı araba, kırmızı çatılı krem ev, çelik gri zincir ve kilit, altın anahtar, beyaz zarf/defter, karakter sayfasındaki şapka/palto/saç renkleri. Üzerlerine turuncu/amber tonu ve ağır turuncu parıltı verilmez.
+- Aşırı turuncu, doygun gökyüzü/ışık kullanılmaz; ton referanstaki gibi koyu ve sakin.
+- Üretim istemine yazılacak cümle: "apply the dark brown-amber tone ONLY to the background/environment; main objects and character keep natural colours, not tinted amber/orange."
+- Sahnelerde ilgili nesneler (araba, ev, zarf, anahtar vb.) birbirinden uzak dağılmaz, **yakın ve toplu** (bir grup halinde) gösterilir.
