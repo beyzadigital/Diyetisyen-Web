@@ -332,3 +332,4 @@ Hepsi Python 3 + Pillow, `python3 -I betik.py` ile çalışır. Yazısız görse
 - Aşırı turuncu, doygun gökyüzü/ışık kullanılmaz; ton referanstaki gibi koyu ve sakin.
 - Üretim istemine yazılacak cümle: "apply the dark brown-amber tone ONLY to the background/environment; main objects and character keep natural colours, not tinted amber/orange."
 - Sahnelerde ilgili nesneler (araba, ev, zarf, anahtar vb.) birbirinden uzak dağılmaz, **yakın ve toplu** (bir grup halinde) gösterilir.
+- **Madam renkleri (karakter sayfasına sadık, 2026-12-02):** şapka SİYAH, uzun palto SİYAH, siyah boğazlı kazak, saç koyu çikolata kahvesi dalgalı, ruj kırmızı. Üretimde "kahverengi palto/şapka" çıkarsa yanlıştır; istemde "black, not brown" yazılır. Arka plan tonu "koyu, soluk, düşük doygunluk; yalnızca çok yumuşak amber ışıltı" diye açıkça belirtilir (aksi halde doygun turuncu çıkıyor).
