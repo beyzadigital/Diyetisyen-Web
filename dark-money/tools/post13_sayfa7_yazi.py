@@ -16,7 +16,7 @@ LINES=[
  ("gap",None),
  ("mid2",[("@moneyymadam",AMBER,1.0),("’ı takip et",WHITE,0.62)]),
  ("gap",None),
- ("mid",[("Parayı elinde tutmayı ve kendi işini kurmayı öğren",WHITE,1)]),
+ ("mid",[("Daha fazlasını elinde tutmayı ve kendi düzenini kurmayı öğren",WHITE,1)]),
 ]
 BASE={"mid":60,"mid2":96,"big":104}
 def crown(d,x,y,h,sw):
