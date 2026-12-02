@@ -339,7 +339,9 @@ Hepsi Python 3 + Pillow, `python3 -I betik.py` ile çalışır. Yazısız görse
 
 1. **Arka plan rengi:** Post 13'te onaylanan koyu, soluk, düşük doygunluklu **koyu kahve** ton (referans örnek: `dark-money/images/post13/yazisiz/01.png`, 02, 04, 07). Eski doygun/parlak turuncu amber YOK. Mavi/gri soğuk ton YOK.
 2. **Bu ton yalnızca arka plana/mekâna uygulanır.** Karakterlere (Madam: siyah şapka, siyah palto) ve nesnelere (araba, ev, zarf, kumbara, laptop vb.) uygulanmaz; onlar doğal renklerinde kalır.
-3. **Yazı arkası:** Yazının geleceği alt bölge sakin olur; çok karışık nesne/desen yok. Nesneler ve karakter panelin üst ~%65'inde toplanır, alt ~%30 sahnenin doğal devamı olan sade zemin/masa yüzeyi olur.
+3. **Yazı arkası:** Yazının geleceği alt bölgede çok karışık nesne/desen olmaz (yazı okunsun). Alt bölgenin illa sade zemin/masa yüzeyi olması ŞART DEĞİL; sahne doğal görünür, yalnızca yazıyı bozacak yoğun/karışık detay konmaz. Karakter ve ana nesneler mümkünse panelin üst ~%65'inde toplanır.
 4. **Görsel ASLA kesilmez, kırpılmaz, bulanıklaştırılmaz; düz bant/şerit, vinyet, yazı kutusu/şablonu eklenmez.** Yazı görünsün diye görsele müdahale yok; çözüm yalnızca üretim isteminde kompozisyonu doğru kurmaktır. Sonradan Python ile kaydırma/küçültme/blur yapılmaz; gerekirse sahne yeniden üretilir.
 5. Boyut her zaman 4:5 (1792×2240), çift panel; son slayt tek panel, sahne alta kadar doğal devam eder.
 6. Üretimde karakter sayfası (`4fdbe9fa-…`; yüklenen kopya `8507c76e-209e-424c-b8f3-1ed233b84875`) ve renk referansı (`7db4ef78-ae57-425c-bf5f-6683e71105db`) image_references olarak verilir; istemde "background only dark muted brown, objects/character natural colours, black hat and coat" yazılır.
+
+- **Post 13 sahne 2–6 olduğu gibi KALIR (kullanıcı kararı 2026-12-02), yeniden üretilmeyecek; kurallar bir sonraki gönderiler için.**
