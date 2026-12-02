@@ -358,3 +358,12 @@ Hepsi Python 3 + Pillow, `python3 -I betik.py` ile çalışır. Yazısız görse
 - Diğer kurallar aynen sürer: 4:5, görsel kesilmez/bulanıklaşmaz/bant yok, yazı arkası çok karışık olmaz.
 - Onaylı örnek: `dark-money/images/post13/yazisiz/01_kahve_madam_v2.png`.
 - **Not (2026-12-02):** Renk referansı = yalnızca renk. Üretim isteminde "copy only the COLOUR PALETTE and lighting mood of the reference; do NOT copy its objects, plants, leaves or windows; do NOT add windows, plants or leaves unless the scene needs them" yazılır. Onaylı örnek `01_kahve_madam_v2.png`'deki pencere/yaprak/lamba ayrıntıları kural DEĞİL, o sahneye özgüdür.
+
+## 19. RENK REFERANSI — KESİNLEŞTİ (2026-12-02, kullanıcı; Bölüm 16–18'deki renk maddelerinin YERİNE GEÇER)
+
+- **Baz görsel (renk referansı): `dark-money/images/post13/yazisiz/01_final.png`** (= `01_kahve_madam_v2.png`; Higgsfield job `e76bb7c4-af31-42ad-bce7-a0bd0320d700`). Sonraki tüm üretimlerde RENK bundan alınır.
+- **Nesneler:** doğal/normal renklerinde (zarf beyaz, araba kırmızı, ev beyaz+kırmızı çatı, zincir çelik gri, anahtar altın vb.).
+- **Mekân (arka plan) ve karakter (Madam):** bu görseldeki amber-kahve renk/ışık havası. Madam: kahve şapka, koyu çikolata-kahve palto, siyah üst, kızıl-kestane saç, kırmızı ruj, sıcak ışıklı ten.
+- **YALNIZCA RENK alınır.** Bu görseldeki öğeler (yaprak, bitki, pencere, lamba, kalemlik, ofis, koltuk) tüm görsellere eklenmez. Her sahnenin mekânı konuya göre YENİ tasarlanır (restoran, mutfak, market, mağaza…), yalnızca bu amber-kahve renk tonunda.
+- Amber kısma denemesi (v3) kullanıcı tarafından reddedildi; amber v2 seviyesinde kalır.
+- Bir sonraki gönderi: kullanıcı söyleyene kadar ÜRETME.
