@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');
 const tag='<div class=tag>Money Madam · AI Power Academy öğrencisi · #işbirliği</div>';
 const D={
- claude:'<div class=box>“Ben kod yazamam” demeyi bıraktım ❌ Artık <b>Claude Code</b> ile kendi fikirlerimi hayata geçirmeyi öğreniyorum 💻</div><img src=claude.png><div class=box>Eğitimde <b>A’dan Z’ye</b> dopdolu bir içerik var 🔥 Ben şu an <b>%30</b>’undayım, her gün biraz daha ilerliyorum 🚀</div>'+tag,
+ claude:'<div class=box>“Ben kod yazamam” demeyi bıraktım ❌ Artık <b>Claude Code</b> ile kendi fikirlerimi hayata geçirmeyi öğreniyorum 💻</div><img src=claude.png><div class=box>Çalışmalarımı <b>Claude’da sistemimi kurup</b> yapmayı öğrendim 🔥 Artık bu işleri ona veriyorum. Eğitimde <b>işini sisteme dökmeyi</b> de öğretiyorlar, merak etme 🚀</div>'+tag,
  canva:'<div class=box>“Edit yapamam, Reels hazırlamayı bilmiyorum” demeyi bıraktım ❌</div><img src=canva.png><div class=box>Sıfır bilgiyle başladım. <b>CapCut</b> ve <b>Canva</b>’yı adım adım öğreniyorum 💪 Evden, telefonla çalışabilecek bir iş için gereken beceriler tek yerde 🚀</div>'+tag,
  korkma:'<div class="box big">GÖZÜN KORKMASIN ✨</div><div class=box>“Ben hiçbir şey bilmiyorum” diye başlamaktan vazgeçme ❌</div><div style="height:330px"></div><div class=box>Ben de sıfırdan başladım. <b>Her gün biraz daha öğreniyorum</b>, biraz daha ilerliyorum 🙏</div><div class=box>Yüzümü göstermeden, adım adım 👑<br><b>İnanmayan, merak eden profilimdeki “Başarılar” öne çıkanına baksın 🔎</b></div>'+tag};
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
