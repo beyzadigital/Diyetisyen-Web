@@ -1,5 +1,5 @@
 const {chromium}=require('playwright');
-const tag='<div class=tag>Money Madam · AI Power Academy öğrencisi · #işbirliği</div>';
+const tag='';
 const D={
  claude:'<div class=box>“Ben kod yazamam” demeyi bıraktım ❌ Artık <b>Claude Code</b> ile kendi fikirlerimi hayata geçirmeyi öğreniyorum 💻</div><img src=claude.png><div class=box>Çalışmalarımı <b>Claude’da sistemimi kurup</b> yapmayı öğrendim 🔥 Artık bu işleri ona veriyorum. Eğitimde <b>işini sisteme dökmeyi</b> de öğretiyorlar, merak etme 🚀</div>'+tag,
  canva:'<div class=box>“Edit yapamam, Reels hazırlamayı bilmiyorum” demeyi bıraktım ❌</div><img src=canva.png><div class=box>Sıfır bilgiyle başladım. <b>CapCut</b> ve <b>Canva</b>’yı adım adım öğreniyorum 💪 Evden, telefonla çalışabilecek bir iş için gereken beceriler tek yerde 🚀</div>'+tag,
