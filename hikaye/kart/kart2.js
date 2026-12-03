@@ -2,7 +2,7 @@ const {chromium}=require('playwright');
 const tag='<div class=tag>Money Madam · AI Power Academy öğrencisi · #işbirliği</div>';
 const D={
  canva:'<div class=box>“Edit yapamam, Reels hazırlamayı bilmiyorum” demeyi bıraktım ❌</div><img src=canva.png><div class=box>Sıfır bilgiyle başladım. <b>CapCut</b> ve <b>Canva</b>’yı adım adım öğreniyorum 💪 Evden, telefonla çalışabilecek bir iş için gereken beceriler tek yerde 🚀</div>'+tag,
- korkma:'<div class="box big">GÖZÜN KORKMASIN ✨</div><div class=box>“Ben hiçbir şey bilmiyorum” diye başlamaktan vazgeçme ❌</div><div style="height:330px"></div><div class=box>Ben de sıfırdan başladım. <b>Her gün biraz daha öğreniyorum</b>, biraz daha ilerliyorum 🙏</div><div class=box>Yüzümü göstermeden, adım adım 👑<br><b>Ücretsiz seminer için bana “SEMİNER” yaz 💌</b></div>'+tag};
+ korkma:'<div class="box big">GÖZÜN KORKMASIN ✨</div><div class=box>“Ben hiçbir şey bilmiyorum” diye başlamaktan vazgeçme ❌</div><div style="height:330px"></div><div class=box>Ben de sıfırdan başladım. <b>Her gün biraz daha öğreniyorum</b>, biraz daha ilerliyorum 🙏</div><div class=box>Yüzümü göstermeden, adım adım 👑<br><b>İnanmayan, merak eden profilimdeki “Başarılar” öne çıkanına baksın 🔎</b></div>'+tag};
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
 for(const k in D){await p.goto('file://'+__dirname+'/kart2.html');
 await p.evaluate(h=>{document.getElementById('w').innerHTML=h;if(h.includes('big'))document.getElementById('w').style.justifyContent='flex-start',document.getElementById('w').style.paddingTop='110px'},D[k]);await p.waitForTimeout(500);
