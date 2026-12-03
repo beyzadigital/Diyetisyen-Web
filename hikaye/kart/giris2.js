@@ -9,4 +9,4 @@ const html=`<style>@font-face{font-family:B;src:url(baloo2.ttf);font-weight:800}
 <div class=t id=t style="top:100px;white-space:nowrap"><span>AKADEMİNİN</span><span>İÇİNDE</span><span>NELER VAR ?</span><span class=y style="margin-top:18px;font-size:104px">Ne öğreniyorsun ?</span></div>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
 await p.goto('file://'+__dirname+'/kart2.html');await p.evaluate(h=>{document.body.innerHTML=h},html);
-await p.waitForTimeout(800);await p.screenshot({path:'hikaye-giris-liste.png'});await p.evaluate(()=>document.querySelector('.box').remove());await p.screenshot({path:'hikaye-giris.png'});await b.close()})();
+await p.waitForTimeout(800);await p.screenshot({path:'hikaye-giris-liste.png'});await p.evaluate(()=>{document.querySelector('.box').remove();const t=document.getElementById('t');t.style.top=((1920-t.getBoundingClientRect().height)/2)+'px'});await p.screenshot({path:'hikaye-giris.png'});await b.close()})();
