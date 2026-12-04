@@ -63,6 +63,11 @@
   </div>
 
   <div class="links">
+    <!-- 0) CANLI SEMİNER: 4 Aralık 2026 23:30'dan sonra otomatik gizlenir -->
+    <a class="btn primary" id="canli" href="https://whatsapp.com/channel/0029Vb95YQZBVJlAHOQkw52a" target="_blank" rel="noopener">
+      <span class="ico">🔴</span><span>Canlı Seminer · 4 Aralık Cuma 21:00<small>Seminer linki WhatsApp kanalımda paylaşılacak</small></span><span class="badge">ÜCRETSİZ</span>
+    </a>
+
     <!-- 1) ÜCRETSİZ SEMİNER -->
     <a class="btn primary" href="https://drive.google.com/file/d/1_FNtf4orcBZQIjAn0csCHaoBwXCgP5h5/view?usp=drivesdk" target="_blank" rel="noopener">
       <span class="ico">🎁</span><span>Ücretsiz Seminer<small>Hemen izle, ücretsiz</small></span><span class="badge">ÜCRETSİZ</span>
@@ -80,5 +85,9 @@
     <p>Paylaşılan içerikler eğitim amaçlıdır, belirli bir kazanç garantisi içermez.</p>
   </footer>
 </main>
+<script>
+  // Canlı seminer kartı seminer bittikten sonra (4 Aralık 2026 23:30, TR saati) kendiliğinden kalkar
+  (function(){var c=document.getElementById("canli");if(c&&Date.now()>Date.parse("2026-12-04T23:30:00+03:00"))c.remove();})();
+</script>
 </body>
 </html>
