@@ -48,7 +48,7 @@ Uygulama: `reels/build.sh` (önce 1620x2880'e ölçekle, `zoompan` ile 1080x1920
 ## Kapak (referans stil: üst-orta, bölünmüş hook)
 - Kapak görseli videonun ilk sahnesidir. Görsel aşağı kaydırılır, üstte yazı için yer açılır. Yazı ÜST-ORTADA durur (y ≈ 280–640), alta yazı konmaz.
 - Hook kısa ve satırlara BÖLÜNÜR (düz metin gibi tek satır değil): büyük / küçük / büyük satır düzeni. TÜM HARFLER BÜYÜK.
-- Renk düzeni: 1. satır ve 3. satır BÜYÜK ve altın degrade (#FFD98A → #F5A030). 2. satır küçük ve düz açık amber (#FFD68C). Kalın siyah kontur + gölge.
+- Renk düzeni: 1. satır ve 3. satır BÜYÜK ve parlak turuncu-amber degrade (#FFA726 → #F57008, sarı OLMAMALI). 2. satır küçük ve düz açık amber (#FFD68C). Satır aralığı geniş (font boyutu x 1.26). Kalın siyah kontur + gölge.
 - Font: Oswald Bold (`reels/fonts/Oswald.ttf`, ağırlık 700), dar ve yüksek.
 - Önemli metin 3:4 profil kırpmasının (y 240–1680) içinde kalır.
 - Uygulama: `python3 reels/cover.py sahne.png cikti.png "BÜYÜK 1" "KÜÇÜK 2" "BÜYÜK 3"`
