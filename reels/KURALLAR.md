@@ -47,9 +47,9 @@ Uygulama: `reels/build.sh` (önce 1620x2880'e ölçekle, `zoompan` ile 1080x1920
 
 ## Kapak (referans stil: üst-orta, bölünmüş hook)
 - Kapak görseli videonun ilk sahnesidir. Görsel aşağı kaydırılır, üstte yazı için yer açılır. Yazı ÜST-ORTADA durur (y ≈ 280–640), alta yazı konmaz.
-- Hook kısa ve satırlara BÖLÜNÜR (düz metin gibi tek satır değil): 2 küçük satır + son satır en büyük. TÜM HARFLER BÜYÜK.
-- Küçük satırlar: açık krem (#FFF2D8), belirgin. Büyük satır: altın degrade (#FFD98A → #F5A030). Kalın siyah kontur + gölge.
+- Hook kısa ve satırlara BÖLÜNÜR (düz metin gibi tek satır değil): büyük / küçük / büyük satır düzeni. TÜM HARFLER BÜYÜK.
+- Renk düzeni: 1. satır ve 3. satır BÜYÜK ve altın degrade (#FFD98A → #F5A030). 2. satır küçük ve düz açık amber (#FFD68C). Kalın siyah kontur + gölge.
 - Font: Oswald Bold (`reels/fonts/Oswald.ttf`, ağırlık 700), dar ve yüksek.
 - Önemli metin 3:4 profil kırpmasının (y 240–1680) içinde kalır.
-- Uygulama: `python3 reels/cover.py sahne.png cikti.png "KÜÇÜK 1" "KÜÇÜK 2" "BÜYÜK SATIR"`
+- Uygulama: `python3 reels/cover.py sahne.png cikti.png "BÜYÜK 1" "KÜÇÜK 2" "BÜYÜK 3"`
 - Bu hikâyenin kapağı: "İKİSİ DE AYNI / İŞE BAŞLADI / BİRİ ZENGİN OLDU" → `reels/cover_final.png`

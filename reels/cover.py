@@ -6,6 +6,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 SRC, OUT, A, B, BIG = sys.argv[1:6]
 W, H = 1080, 1920; SHIFT = 300
 FONT = "fonts/Oswald.ttf"
+PALE = (255, 214, 140);  # 'ISE BASLADI' satiri: acik amber
 CREAM = (255, 242, 216); GOLD_TOP = (255, 217, 138); GOLD_BOT = (245, 160, 48)
 def font(size):
     f = ImageFont.truetype(FONT, size); f.set_variation_by_axes([700]); return f
@@ -24,8 +25,9 @@ cv = Image.alpha_composite(cv, gr)
 big = font(130)
 while big.getlength(BIG) > 980: big = font(big.size - 2)
 small = font(96)
-while max(small.getlength(A), small.getlength(B)) > 940: small = font(small.size - 2)
-lines = [(A, small, 0), (B, small, 1), (BIG, big, 2)]
+while small.getlength(B) > 940: small = font(small.size - 2)
+while big.getlength(A) > 980: big = font(big.size - 2)
+lines = [(A, big, 2), (B, small, 0), (BIG, big, 2)]   # satir 1 ve 3: buyuk altin degrade, satir 2: kucuk acik amber
 y = 280; shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); body = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 ds = ImageDraw.Draw(shadow); db = ImageDraw.Draw(body)
 for text, f, k in lines:
@@ -33,7 +35,7 @@ for text, f, k in lines:
     ds.text((x + 4, y + 8), text, font=f, fill=(0, 0, 0, 210), stroke_width=12, stroke_fill=(0, 0, 0, 210))
     db.text((x, y), text, font=f, fill=(0, 0, 0, 255), stroke_width=10, stroke_fill=(0, 0, 0, 255))   # kontur
     if k < 2:
-        db.text((x, y), text, font=f, fill=CREAM)
+        db.text((x, y), text, font=f, fill=PALE)
     else:  # buyuk satir: dikey altin degrade
         mask = Image.new("L", (W, H), 0); ImageDraw.Draw(mask).text((x, y), text, font=f, fill=255)
         g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
