@@ -20,6 +20,11 @@ ISTISNA: SON SAHNE her zaman karaktere belirgin yaklaşır (zoom-in, merkez, 1.0
 
 Uygulama: `reels/build.sh` (önce 1620x2880'e ölçekle, `zoompan` ile 1080x1920 çıkar, birleştir, sesi ekle).
 
+TİTREME SORUNU (bir sonraki videoda düzeltilecek): `zoompan` kamera konumunu tam piksele yuvarladığı için yavaş zoom-in sahnelerinde kamera titriyor gibi görünüyor. Bir sonraki videoda hareketler aynı kalacak ama titremesiz üretilecek:
+- Kareleri piksel altı (float) hassasiyetle hesapla, ör. her kare için affine dönüşüm (OpenCV `warpAffine`, bicubic; `pip install opencv-python-headless` gerekir) ve kareleri FFmpeg'e pipe et. Ya da kaynağı çok daha büyük ölçekle (ör. 4x) `zoompan`a ver.
+- Yeni videoda titreme kontrolü: zoom sahnelerinden 2–3 sn'lik klip çıkarıp izlet, sonra tüm videoyu birleştir.
+- Bu video (`reels_final_altyazili.mp4`) şimdilik olduğu gibi kalır.
+
 ## Görsel stil
 - Kalın koyu kontur, gouache benzeri dijital çizim. Referans: sahne 1.
 - Renk: sıcak amber/turuncu/altın tonlar. Sahneye mavi alacakaranlık tonu EKLEME.
