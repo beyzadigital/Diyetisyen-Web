@@ -1,0 +1,46 @@
+# Reels Üretim Kuralları
+
+Bu kurallar tüm hikâye reels videoları için geçerlidir. Onaylanmış, bozulmayacak.
+
+## Format
+- 9:16, 1080x1920, 30 fps. Her sahne görseli yaklaşık 3 sn.
+- Görseller önce üretilir, sonra FFmpeg ile hareketlendirilir. Video üretim kredisi harcanmaz.
+- Sesle görseller uyumlu olmalı: sahne sayısı ≈ ses süresi / 3. Son sahne, ses bitene kadar uzatılır.
+- Altyazı: aşağıdaki "Altyazı" kuralına göre eklenir.
+
+## Kamera hareketi (ONAYLANDI, değiştirme)
+Sahneler sırayla bu 5 hareketi döngüyle uygular (sahne n için `(n-1) % 5`):
+1. Yavaş zoom-in, merkez (1.0 → 1.18)
+2. Soldan sağa pan (zoom 1.18 sabit)
+3. Zoom-out (1.18 → 1.0)
+4. Zoom-in, üst kısma doğru (yüz/karakter odağı)
+5. Sağdan sola pan (zoom 1.18 sabit)
+
+ISTISNA: SON SAHNE her zaman karaktere belirgin yaklaşır (zoom-in, merkez, 1.0 → 1.30). Döngüdeki hareket son sahneye uygulanmaz.
+
+Uygulama: `reels/build.sh` (önce 1620x2880'e ölçekle, `zoompan` ile 1080x1920 çıkar, birleştir, sesi ekle).
+
+## Görsel stil
+- Kalın koyu kontur, gouache benzeri dijital çizim. Referans: sahne 1.
+- Renk: sıcak amber/turuncu/altın tonlar. Sahneye mavi alacakaranlık tonu EKLEME.
+- Görsellerde okunabilir yazı olmasın (modeller yazıyı bozuyor).
+- Karakter referans sayfası her üretimde birinci referans olarak verilir.
+
+## Karakterler
+- Gözlüklü kız (fakir karakter): kıvırcık kumral topuz, sarı röfle, yuvarlak siyah gözlük, bordo gömlek, bej pantolon, beyaz spor ayakkabı, yanağında ben.
+- Şapkalı kadın (zengin karakter): siyah geniş kenarlı şapka, uzun dalgalı koyu kahve saç, kırmızı ruj, uzun siyah palto.
+  - Yüzü GÖRÜNMEZ: şapka gölgesi gözleri ve burnu kapatır, sadece kırmızı dudak görünür.
+  - Fakirleşince kıyafetin rengi değişmez: aynı siyah palto ve şapka, sadece yırtık, delikli, püsküllü hâli.
+- Mekan görseli üretirken sahne stilini ve rengi onaylı bir önceki sahnelerden referans ver.
+
+## Üretim
+- Model: Higgsfield `nano_banana_2`, 9:16, 1k, karakter referans sayfası + stil/mekan referansı.
+- Maliyet: görsel başına yaklaşık 1,5 kredi.
+
+## Altyazı (ONAYLANDI)
+- Her kelime TEK TEK ekrana gelir, grup/cümle olarak değil. Kelime seste başladığı an girer (+0,06 sn), sonraki kelimeyle değişir.
+- Font: Poppins SemiBold (`reels/fonts/Poppins-SemiBold.ttf`), 44 px (1080x1920), beyaz, 3 px koyu kahve kontur (#2B180C), yumuşak gölge.
+- Konum: yatayda ortalı, dikeyde ekran yüksekliğinin %60'ı (ortanın biraz altı).
+- Yazım: hepsi küçük harf (Türkçe: I→ı, İ→i), nokta ve virgül yok, soru işareti kelimeden ayrı ("çekiyorum ?").
+- Kelime zamanları: faster-whisper (small) word_timestamps. Transkript kontrol edilmeden videoya yazılmaz.
+- Uygulama: `python3 reels/subs.py girdi.mp4 tokens.json cikti.mp4` (token dosyası örneği: `reels/subtitle_tokens.json`).
