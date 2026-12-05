@@ -44,3 +44,11 @@ Uygulama: `reels/build.sh` (önce 1620x2880'e ölçekle, `zoompan` ile 1080x1920
 - Yazım: hepsi küçük harf (Türkçe: I→ı, İ→i), nokta ve virgül yok, soru işareti kelimeden ayrı ("çekiyorum ?").
 - Kelime zamanları: faster-whisper (small) word_timestamps. Transkript kontrol edilmeden videoya yazılmaz.
 - Uygulama: `python3 reels/subs.py girdi.mp4 tokens.json cikti.mp4` (token dosyası örneği: `reels/subtitle_tokens.json`).
+
+## Kapak (ONAYLANDI)
+- Kapak görseli videonun ilk sahnesidir. Metin alt kısımda, karakterlerin yüzünü kapatmayacak şekilde (y ≈ %75–87). Alta yumuşak koyu geçiş eklenir.
+- Hook kısa, iki satır, TÜM HARFLER BÜYÜK. Satır 1 daha küçük (derin turuncu #FF8A1F), satır 2 daha büyük (açık amber #FFD68C).
+- Font: Baloo 2 ExtraBold (`reels/fonts/Baloo2.ttf`, ağırlık 800), kalın siyah kontur ve gölge.
+- Kapak 3:4 profil ızgarasında üstten/alttan kırpılır: önemli metin y 240–1680 arasında kalmalı.
+- Uygulama: `python3 reels/cover.py sahne.png cikti.png "SATIR 1" "SATIR 2" alt`
+- Bu hikâyenin kapağı: "İKİSİ DE AYNI İŞE BAŞLADI / BİRİ ZENGİN OLDU" → `reels/cover_final.png`
