@@ -60,4 +60,4 @@ KAMERA (TİTREMESİZ, ÇÖZÜLDÜ — Hikâye 2'den itibaren BU YÖNTEM KULLANIL
 - Uygulama: `python3 reels/cover.py sahne.png cikti.png "BÜYÜK 1" "KÜÇÜK 2" "BÜYÜK 3"`
 - Bu hikâyenin kapağı: "İKİSİ DE AYNI / İŞE BAŞLADI / BİRİ ZENGİN OLDU" → `reels/cover_final.png`
 - Hikâye 2 kapağı (s09, MAVİ GECE tonunda yeniden üretildi, kapak mekânı koyu lacivert olmalı ki turuncu yazı okunsun): "İNDİRİM SANDIN / AMA FİYAT HİÇ / DÜŞMEDİ" → `reels2/cover_final.png`
-- KURAL: kapak görseli yazı turuncu olduğu için ARKA PLAN koyu lacivert/gece tonunda olur (hikâye 1 kapağı gibi); KARAKTERLER ASLA maviye boyanmaz: cilt, kıyafet renkleri referans gibi sıcak kalır (sıcak turuncu ışık verilir). Video sahnesi sıcak amber kalır.
+- KURAL: kapak görseli: arka plan KOYU/KARANLIK (siyaha yakın) olur, TAMAMI MAVİ OLMAZ; mavi sadece sınırlı bir bölgede (cam/kapı/pencere ışığı, hikâye 1 kapağındaki pencere gibi). Sıcak turuncu lamba ışıkları kalır. KARAKTERLER ASLA maviye boyanmaz: cilt ve kıyafet renkleri referans gibi kalır. Video sahnesi sıcak amber kalır.
