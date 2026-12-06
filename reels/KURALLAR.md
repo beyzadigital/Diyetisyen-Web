@@ -59,4 +59,5 @@ KAMERA (TİTREMESİZ, ÇÖZÜLDÜ — Hikâye 2'den itibaren BU YÖNTEM KULLANIL
 - Önemli metin 3:4 profil kırpmasının (y 240–1680) içinde kalır.
 - Uygulama: `python3 reels/cover.py sahne.png cikti.png "BÜYÜK 1" "KÜÇÜK 2" "BÜYÜK 3"`
 - Bu hikâyenin kapağı: "İKİSİ DE AYNI / İŞE BAŞLADI / BİRİ ZENGİN OLDU" → `reels/cover_final.png`
-- Hikâye 2 kapağı (s09): "İNDİRİM SANDIN / AMA FİYAT HİÇ / DÜŞMEDİ" → `reels2/cover_final.png`
+- Hikâye 2 kapağı (s09, MAVİ GECE tonunda yeniden üretildi, kapak mekânı koyu lacivert olmalı ki turuncu yazı okunsun): "İNDİRİM SANDIN / AMA FİYAT HİÇ / DÜŞMEDİ" → `reels2/cover_final.png`
+- KURAL: kapak görseli yazı turuncu olduğu için KOYU LACİVERT/GECE tonunda olur (hikâye 1 kapağı gibi); video sahnesi sıcak amber kalır, sadece kapak için mavi ton üretilir.
