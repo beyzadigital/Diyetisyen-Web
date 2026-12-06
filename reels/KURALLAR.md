@@ -61,3 +61,4 @@ KAMERA (TİTREMESİZ, ÇÖZÜLDÜ — Hikâye 2'den itibaren BU YÖNTEM KULLANIL
 - Bu hikâyenin kapağı: "İKİSİ DE AYNI / İŞE BAŞLADI / BİRİ ZENGİN OLDU" → `reels/cover_final.png`
 - Hikâye 2 kapağı (s09, MAVİ GECE tonunda yeniden üretildi, kapak mekânı koyu lacivert olmalı ki turuncu yazı okunsun): "İNDİRİM SANDIN / AMA FİYAT HİÇ / DÜŞMEDİ" → `reels2/cover_final.png`
 - KURAL (kapak): ÜST yarı (başlık + bulut/ceket) koyu LACİVERT gece tonunda, ALT yarı (karakterlerin gövdesi/zemin) sıcak TURUNCU; ikisi arasında yumuşak (smoothstep) renk geçişi, keskin çizgi YOK. Karakterler ASLA boyanmaz, kendi renginde kalır. Yöntem: mavi ve turuncu kapak versiyonları y≈1000→1550 arası smoothstep ile harmanlanır.
+- Uygulama: `python3 reels/cover_blend.py mavi.png turuncu.png cikti.png` (iki kapak: lacivert gece sahnesi + orijinal sıcak sahne, ikisi de cover.py ile). Hikâye 2 örneği: `reels2/cover_final.png`. BU PALET ARTIK STANDART.
