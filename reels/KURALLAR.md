@@ -58,3 +58,4 @@ TİTREME SORUNU (bir sonraki videoda düzeltilecek): `zoompan` kamera konumunu t
 - Önemli metin 3:4 profil kırpmasının (y 240–1680) içinde kalır.
 - Uygulama: `python3 reels/cover.py sahne.png cikti.png "BÜYÜK 1" "KÜÇÜK 2" "BÜYÜK 3"`
 - Bu hikâyenin kapağı: "İKİSİ DE AYNI / İŞE BAŞLADI / BİRİ ZENGİN OLDU" → `reels/cover_final.png`
+- Hikâye 2 kapağı (s09): "İNDİRİM SANDIN / AMA FİYAT HİÇ / DÜŞMEDİ" → `reels2/cover_final.png`
