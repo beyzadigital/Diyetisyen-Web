@@ -20,10 +20,11 @@ ISTISNA: SON SAHNE her zaman karaktere belirgin yaklaşır (zoom-in, merkez, 1.0
 
 Uygulama: `reels/build.sh` (önce 1620x2880'e ölçekle, `zoompan` ile 1080x1920 çıkar, birleştir, sesi ekle).
 
-TİTREME SORUNU (bir sonraki videoda düzeltilecek): `zoompan` kamera konumunu tam piksele yuvarladığı için yavaş zoom-in sahnelerinde kamera titriyor gibi görünüyor. Bir sonraki videoda hareketler aynı kalacak ama titremesiz üretilecek:
-- Kareleri piksel altı (float) hassasiyetle hesapla, ör. her kare için affine dönüşüm (OpenCV `warpAffine`, bicubic; `pip install opencv-python-headless` gerekir) ve kareleri FFmpeg'e pipe et. Ya da kaynağı çok daha büyük ölçekle (ör. 4x) `zoompan`a ver.
-- Yeni videoda titreme kontrolü: zoom sahnelerinden 2–3 sn'lik klip çıkarıp izlet, sonra tüm videoyu birleştir.
-- Bu video (`reels_final_altyazili.mp4`) şimdilik olduğu gibi kalır.
+KAMERA (TİTREMESİZ, ÇÖZÜLDÜ — Hikâye 2'den itibaren BU YÖNTEM KULLANILIR): `reels2/build_cam.py` kullan, `reels/build.sh` (zoompan) KULLANMA.
+- Aynı 5'li hareket döngüsü, aynı süreler; kareler OpenCV `warpAffine` ile piksel altı (float) hassasiyette üretilir (INTER_CUBIC, BORDER_REPLICATE), ham bgr24 olarak FFmpeg libx264 crf18'e pipe edilir. Son sahne: ortalı zoom-in 1.0→1.30.
+- Ölçülen titreme: zoompan 0.416 px → OpenCV 0.005 px (yani yok).
+- Gereken: `pip install opencv-python-headless`.
+- Kullanım: `python3 reels2/build_cam.py ses.wav cikti.mp4` (sahneler `reels2/scenes/sNN.png`; yeni hikâyede klasörü kopyalayıp yolu uyarla).
 
 ## Görsel stil
 - Kalın koyu kontur, gouache benzeri dijital çizim. Referans: sahne 1.
