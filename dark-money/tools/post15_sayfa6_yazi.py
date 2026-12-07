@@ -10,12 +10,12 @@ WHITE=(255,255,255); AMBER=(255,176,48); GOLD=(240,196,104)
 LINES=[
  ("mid",[("Yüzünü göstermeden bir sayfa aç.",WHITE,1)]),
  ("mid",[("Takipçi kitlesi kur.",WHITE,1)]),
- ("mid",[("Kendine yeni bir kazanç yolu yarat.",WHITE,1)]),
+ ("mid",[("Kendi içeriğini üretmeyi öğren.",WHITE,1)]),
  ("gap",None),
  ("mid2",[("Takip et ",WHITE,0.62),("@moneyymadam",AMBER,1.0)]),
  ("mid",[("Paranın gerçekte nasıl işlediğini öğren.",WHITE,1)]),
 ]
-BASE={"mid":68,"mid2":92,"big":104}
+BASE={"mid":86,"mid2":132,"big":104}
 def crown(d,x,y,h,sw):
     w=h*1.15; pts=[(x,y+h),(x,y+h*0.30),(x+w*0.25,y+h*0.60),(x+w*0.5,y),(x+w*0.75,y+h*0.60),(x+w,y+h*0.30),(x+w,y+h)]
     for fill,s in (((0,0,0),sw),(GOLD,0)):
@@ -40,7 +40,7 @@ def main(src,out):
     k=1.0
     while True:
         im,rows,hgt,maxrow=build(src,out,k); W,H=im.size
-        if maxrow<=W*0.88 and hgt<=H*0.34: break
+        if maxrow<=W*0.88 and hgt<=H*0.40: break
         k-=0.02
     print("ölçek",round(k,2),"| blok %",round(hgt/H*100,1),"| en geniş satır %",round(maxrow/W*100,1))
     bottom=H-int(H*0.07); y=bottom-hgt
