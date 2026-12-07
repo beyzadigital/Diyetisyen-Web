@@ -367,3 +367,12 @@ Hepsi Python 3 + Pillow, `python3 -I betik.py` ile çalışır. Yazısız görse
 - **YALNIZCA RENK alınır.** Bu görseldeki öğeler (yaprak, bitki, pencere, lamba, kalemlik, ofis, koltuk) tüm görsellere eklenmez. Her sahnenin mekânı konuya göre YENİ tasarlanır (restoran, mutfak, market, mağaza…), yalnızca bu amber-kahve renk tonunda.
 - Amber kısma denemesi (v3) kullanıcı tarafından reddedildi; amber v2 seviyesinde kalır.
 - Bir sonraki gönderi: kullanıcı söyleyene kadar ÜRETME.
+
+## 20. KARAKTERLER — KESİN (2026-12-07, kullanıcı; Bölüm 16–19'daki "kahve Madam" notlarının YERİNE GEÇER)
+
+- **Karakter görünümü ve rengi YALNIZCA karakter sayfasından alınır: `dark-money/karakter/karakter_sayfasi.png`** (Higgsfield medya `8507c76e-209e-424c-b8f3-1ed233b84875`). Karakterler bu sayfadaki gibi KALIR, renkleri değişmez:
+  - **Madam:** SİYAH geniş kenarlı fötr şapka (siyah bant), SİYAH uzun palto, siyah boğazlı kazak, siyah pantolon/bot, uzun dalgalı KOYU ÇİKOLATA-KAHVE saç, kırmızı ruj. Şapka ve palto kahverengi/kızıl çıkmaz; sıcak ışıktan yalnızca çok ince kenar parlaması olabilir.
+  - **Gözlüklü kadın:** kıvırcık topuz saç (açık röfleli), yuvarlak koyu gözlük, yüzünde ben, bordo gömlek, bej pantolon, beyaz spor ayakkabı.
+- **Sahne/arka plan rengi ayrı:** amber-kahve mekân tonu (Bölüm 19), nesneler doğal renkte. Karakter rengi mekân ışığına göre değişmez.
+- İstemde karakter sayfası EN ÖNDE referans verilir, istemde "pure black hat and coat, NOT brown or reddish" yazılır. Kullanıcıdan her seferinde karakteri yeniden istemeyiz.
+- **Post 15 (referans: @darkmoneyfilesai "Beyond the Clock — Faceless Pages", 6 slayt):** üst panel gözlüklü kadın farklı mesleklerde (çağrı merkezi, otel resepsiyon, tekstil atölyesi, benzin istasyonu, çiçekçi), alt panel Madam + gözlüklü kadın "yüzsüz sayfa kurma" faaliyetinde (karakter eskizi, laptopta sayfa açma, laptopta gönderi ızgarası, takipçi grafiği, kutlama); 6. slayt tek panel liman iskelesinde Madam. Konsept: referansla birebir aynı olmaz, özgünleştirilir. Alt paneller resim/ressamlık gibi değil, laptop/sayfa kurma temalı.
