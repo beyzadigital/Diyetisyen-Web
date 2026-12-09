@@ -6,3 +6,4 @@
 16 ilk videoyu paylaşıyor | 17 ilk gün kimse fark etmedi (0 izlenme) | 18 vazgeçmiyor, 2. ve 3. video
 19 keşfete düştü (yüz binler) | 20 yüzlerce takipçi, mesajlar yağıyor | 21 gözlüklü kız hâlâ bekliyor
 22 ikisi aynı çizgide: biri bekliyor, biri yürüyor | 23 SON: şapkalı kadın izleyiciyi işaret ediyor (CTA, MADAM)
+# kullanilan sira (ses zamanina gore): 1-7:s01-s07 8:s10 9:s12 10:s13 11:s15 12:s17 13:s16 14:s19 15:s20 16:n1 17:s21 18:s22 19:n2 20:n3 21:n4 22:n5 23:s23 | kullanilmayan: s08 s09 s11 s14 s18
