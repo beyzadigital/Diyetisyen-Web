@@ -70,3 +70,11 @@ KAMERA (TİTREMESİZ, ÇÖZÜLDÜ — Hikâye 2'den itibaren BU YÖNTEM KULLANIL
 ## Kapak: üst siyah → akşam aydınlığı (Hikaye 3 onaylı yöntem)
 Başlık arka planı: en üst (başlık başlamadan önce) SİYAH; 2. ve 3. satırın arkasında siyahtan doğal akşam aydınlığına açılır. Düz mavi/lacivert üst YOK.
 `python3 cover_dusk.py sahne.png d.png 230 720 0.97 1.6` sonra `COVER_GRAD=0 COVER_STROKE=6 python3 cover.py d.png kapak.png "B1" "K2" "B3" 0`
+
+## ★ KAPAK ALTIN REFERANSI (kullanıcının "istediğim kapak buydu" dediği — tüm yeni kapaklar buna göre)
+Dosya: `reels/kapak_referans_onayli.png` (Hikaye 3 için kullanıcının verdiği hedef kapak). Yeni kapak üretirken önce bunu referans al.
+- **Metin arka planı:** en üst DÜZ siyah değil; çok koyu gece, ağaç/yapı siluetleri belli belirsiz görünür (siyaha yakın, hafif doku var). Başlığın 2.–3. satırında bu karanlık, sahnenin doğal sıcak akşam aydınlığına YUMUŞAK ve kademesiz geçer. Sert bant, düz mavi/lacivert blok, ağır siyah halo YOK.
+- **Renk:** sahne tamamen amber-turuncu/kahve; yol parlak turuncu ışıklı; çimen/çalılık da turuncu-kahve (yeşile boyama YOK, denendi, beğenilmedi).
+- **Kompozisyon:** oturan gözlüklü kız altta ortada, yanında gaz lambası (kızın solunda), şapkalı kadın arkada sağda ayakta, ortada merdivenler.
+- **Başlık:** Oswald Bold; 1. ve 3. satır büyük turuncu gradyan, 2. satır küçük açık amber; ince kontur + yumuşak gölge; başlık karakterlerin üstüne binmez (üst %20–35).
+- Üretimde sahneyi bu doğallıkta iste (karanlık üst + doğal geçiş); post-process ile yapay siyah/mavi bant ekleme — ihtiyaç olursa yalnızca çok yumuşak geçiş (`cover_dusk.py`) kullan.
