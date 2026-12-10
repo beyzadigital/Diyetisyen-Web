@@ -74,7 +74,15 @@ Başlık arka planı: en üst (başlık başlamadan önce) SİYAH; 2. ve 3. sat�
 ## ★ KAPAK ALTIN REFERANSI (kullanıcının "istediğim kapak buydu" dediği — tüm yeni kapaklar buna göre)
 Dosya: `reels/kapak_referans_onayli.png` (Hikaye 3 için kullanıcının verdiği hedef kapak). Yeni kapak üretirken önce bunu referans al.
 - **Metin arka planı:** en üst DÜZ siyah değil; çok koyu gece, ağaç/yapı siluetleri belli belirsiz görünür (siyaha yakın, hafif doku var). Başlığın 2.–3. satırında bu karanlık, sahnenin doğal sıcak akşam aydınlığına YUMUŞAK ve kademesiz geçer. Sert bant, düz mavi/lacivert blok, ağır siyah halo YOK.
-- **Renk:** sahne tamamen amber-turuncu/kahve; yol parlak turuncu ışıklı; çimen/çalılık da turuncu-kahve (yeşile boyama YOK, denendi, beğenilmedi).
+- **Renk (bkz. ★★ güncel referans aşağıda):** ön plan amber-turuncu; çimen/çalılık turuncu-kahve (yeşile boyama YOK, denendi, beğenilmedi).
 - **Kompozisyon:** oturan gözlüklü kız altta ortada, yanında gaz lambası (kızın solunda), şapkalı kadın arkada sağda ayakta, ortada merdivenler.
 - **Başlık:** Oswald Bold; 1. ve 3. satır büyük turuncu gradyan, 2. satır küçük açık amber; ince kontur + yumuşak gölge; başlık karakterlerin üstüne binmez (üst %20–35).
 - Üretimde sahneyi bu doğallıkta iste (karanlık üst + doğal geçiş); post-process ile yapay siyah/mavi bant ekleme — ihtiyaç olursa yalnızca çok yumuşak geçiş (`cover_dusk.py`) kullan.
+
+## ★★ KAPAK GÜNCEL ALTIN REFERANS (kullanıcı: "Böyle üreteceksin") — önceki referansın yerine bu esas
+Dosya: `reels/kapak_referans_onayli_2.png`. Kapakları bu kurala göre ÜRET (sahneyi bu görünümde iste, sonradan yapay bant/tint ekleme).
+- **Gökyüzü/üst:** koyu gece, siyaha yakın; ağaç ve yapı siluetleri seçilir.
+- **Arka plan (kayalar, ağaçlar, merdiven çevresi):** doğal koyu LACİVERT-mavi gece tonu. Başlığın 2.–3. satırı bu doğal mavi-gece zemin üzerinde durur; siyahtan maviye/akşama kademesiz geçiş.
+- **Turuncu yalnız ışıklı yerlerde:** parlak turuncu yol, merdiven basamakları, gaz lambası, ön plandaki çalılık/taşlar. Böylece mavi arka plan ile turuncu ışık kontrast verir.
+- Karakterler orijinal renklerinde (kız bordo gömlek/bej pantolon; şapkalı kadın siyah palto), gaz lambası kızın solunda, şapkalı kadın arkada sağda, ortada merdiven.
+- Başlık: Oswald Bold, 1.+3. satır büyük turuncu gradyan, 2. satır küçük açık amber, ince kontur + yumuşak gölge, karakterlere binmez.
