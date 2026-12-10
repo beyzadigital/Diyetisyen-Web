@@ -4,7 +4,7 @@ Gorsel asagi kaydirilir, ustte yazi icin yer acilir (profil 3:4 kirpmasi icin ya
 import sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 SRC, OUT, A, B, BIG = sys.argv[1:6]
-W, H = 1080, 1920; SHIFT = 300
+W, H = 1080, 1920; SHIFT = int(sys.argv[6]) if len(sys.argv) > 6 else 300   # 6. arguman: gorsel kaydirma (sahne ustu bossa 0)
 FONT = "fonts/Oswald.ttf"
 PALE = (255, 214, 140);  # 'ISE BASLADI' satiri: acik amber
 CREAM = (255, 242, 216); GOLD_TOP = (255, 167, 38); GOLD_BOT = (245, 112, 8)   # parlak turuncu-amber degrade
@@ -14,8 +14,9 @@ def font(size):
 im = Image.open(SRC).convert("RGB"); sc = W / im.width
 im = im.resize((W, int(im.height * sc)), Image.LANCZOS)
 canvas = Image.new("RGB", (W, H)); canvas.paste(im, (0, SHIFT))
-top = im.crop((0, 0, W, 30)).resize((W, SHIFT), Image.BICUBIC).filter(ImageFilter.GaussianBlur(40))
-canvas.paste(top, (0, 0)); canvas.paste(im.crop((0, 0, W, 60)), (0, SHIFT))
+if SHIFT > 0:
+    top = im.crop((0, 0, W, 30)).resize((W, SHIFT), Image.BICUBIC).filter(ImageFilter.GaussianBlur(40))
+    canvas.paste(top, (0, 0)); canvas.paste(im.crop((0, 0, W, 60)), (0, SHIFT))
 cv = canvas.convert("RGBA")
 gr = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(gr)
 for y in range(0, 760):   # yaziyi okutan yumusak koyu gecis
