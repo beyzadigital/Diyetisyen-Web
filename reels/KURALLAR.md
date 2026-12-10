@@ -70,3 +70,4 @@ KAMERA (TİTREMESİZ, ÇÖZÜLDÜ — Hikâye 2'den itibaren BU YÖNTEM KULLANIL
 ## Kapak: üst siyah → akşam aydınlığı (Hikaye 3 onaylı yöntem)
 Başlık arka planı: en üst (başlık başlamadan önce) SİYAH; 2. ve 3. satırın arkasında siyahtan doğal akşam aydınlığına açılır. Düz mavi/lacivert üst YOK.
 `python3 cover_dusk.py sahne.png d.png 230 720 0.97 1.6` sonra `COVER_GRAD=0 COVER_STROKE=6 python3 cover.py d.png kapak.png "B1" "K2" "B3" 0`
+Çalılık/çimen canlandırma + yol turuncusu azaltma (kapak): `python3 cover_grade.py d.png g.png 0.55 0.3` (elle çizilmiş bölgeler, Hikaye 3 sahnesine göre; çimen zeytin-yeşil, ham sahne 768 px genişlikte olsa da koordinatlar 1080'e göre ölçeklenir), sonra cover.py. Sıra: cover_dusk → cover_grade → cover.py (COVER_GRAD=0).
