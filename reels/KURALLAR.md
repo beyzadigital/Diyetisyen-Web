@@ -86,3 +86,6 @@ Dosya: `reels/kapak_referans_onayli_2.png`. Kapakları bu kurala göre ÜRET (sa
 - **Turuncu yalnız ışıklı yerlerde:** parlak turuncu yol, merdiven basamakları, gaz lambası, ön plandaki çalılık/taşlar. Böylece mavi arka plan ile turuncu ışık kontrast verir.
 - Karakterler orijinal renklerinde (kız bordo gömlek/bej pantolon; şapkalı kadın siyah palto), gaz lambası kızın solunda, şapkalı kadın arkada sağda, ortada merdiven.
 - Başlık: Oswald Bold, 1.+3. satır büyük turuncu gradyan, 2. satır küçük açık amber, ince kontur + yumuşak gölge, karakterlere binmez.
+
+## ★ Karakter kontrolü (kapak dahil HER görsel)
+Gözlüklü kızın YÜZÜNDE (yanağında) BEN (ben/mole) olmalı — karakter referansında var. Referans kapakta (`kapak_referans_onayli_2.png`) ben eksik; yeni kapakta mutlaka ekle. Her görselde üretimden sonra kontrol et: ben, yuvarlak siyah gözlük, kıvırcık kızıl topuz (sarı röfleli), bordo gömlek. Ben eksikse "Edit the first reference image keeping everything identical, add a small dark mole on the glasses girl's cheek" ile düzelt. Şapkalı kadın: gözler şapka gölgesinde, gözlük/eldiven yok.
