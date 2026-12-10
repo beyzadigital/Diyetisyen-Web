@@ -66,3 +66,7 @@ KAMERA (TİTREMESİZ, ÇÖZÜLDÜ — Hikâye 2'den itibaren BU YÖNTEM KULLANIL
 - Uygulama: `python3 reels/cover_blend.py mavi.png turuncu.png cikti.png` (iki kapak: lacivert gece sahnesi + orijinal sıcak sahne, ikisi de cover.py ile). Hikâye 2 örneği: `reels2/cover_final.png`. BU PALET ARTIK STANDART.
 - cover.py 6. argüman = görsel kaydırma (varsayılan 300; sahnenin üstü boş gökyüzüyse 0 ver, karakterler kesilmez). Küçük satır büyük satırdan hep küçük olmalı; uzun başlığı 3 satıra böl (büyük/küçük/büyük).
 - Hikâye 3 kapağı: "HAZIR OLMAYI / BEKLERSEN SONSUZA KADAR / BAŞLAYAMAZSIN" (cover.py ... 0) → `reels3/cover_final.png`, alternatif `reels3/cover_alt.png`.
+
+## Kapak: üst siyah → akşam aydınlığı (Hikaye 3 onaylı yöntem)
+Başlık arka planı: en üst (başlık başlamadan önce) SİYAH; 2. ve 3. satırın arkasında siyahtan doğal akşam aydınlığına açılır. Düz mavi/lacivert üst YOK.
+`python3 cover_dusk.py sahne.png d.png 230 720 0.97 1.6` sonra `COVER_GRAD=0 COVER_STROKE=6 python3 cover.py d.png kapak.png "B1" "K2" "B3" 0`
