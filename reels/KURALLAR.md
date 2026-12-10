@@ -60,7 +60,7 @@ KAMERA (TİTREMESİZ, ÇÖZÜLDÜ — Hikâye 2'den itibaren BU YÖNTEM KULLANIL
 - Uygulama: `python3 reels/cover.py sahne.png cikti.png "BÜYÜK 1" "KÜÇÜK 2" "BÜYÜK 3"`
 - Bu hikâyenin kapağı: "İKİSİ DE AYNI / İŞE BAŞLADI / BİRİ ZENGİN OLDU" → `reels/cover_final.png`
 - Hikâye 2 kapağı (s09, MAVİ GECE tonunda yeniden üretildi, kapak mekânı koyu lacivert olmalı ki turuncu yazı okunsun): "İNDİRİM SANDIN / AMA FİYAT HİÇ / DÜŞMEDİ" → `reels2/cover_final.png`
-- KURAL (kapak): ÜST yarı (başlık + bulut/ceket) koyu LACİVERT gece tonunda, ALT yarı (karakterlerin gövdesi/zemin) sıcak TURUNCU; ikisi arasında yumuşak (smoothstep) renk geçişi, keskin çizgi YOK. Karakterler ASLA boyanmaz, kendi renginde kalır. Yöntem: mavi ve turuncu kapak versiyonları y≈1000→1550 arası smoothstep ile harmanlanır.
+- KURAL (kapak, GÜNCEL): referans = hikâye 1 kapağının renk tonu: ARKA PLAN koyu siyaha yakın lacivert-kömür (aşırı mavi DEĞİL, sarı/altın yıkama YOK), sadece küçük sıcak lamba/fener ışıkları; karakterler doğal sıcak renkte. Üst %38 boş koyu alan başlık içindir; başlık karakterin şapkasına/başına OTURMAZ. Üretim: referans kapağın başlıksız alt kısmı ton referansı olarak verilir, mekân kopyalanmaz. Mavi→turuncu harman (cover_blend.py) artık kullanılmaz.
 - Uygulama: `python3 reels/cover_blend.py mavi.png turuncu.png cikti.png` (iki kapak: lacivert gece sahnesi + orijinal sıcak sahne, ikisi de cover.py ile). Hikâye 2 örneği: `reels2/cover_final.png`. BU PALET ARTIK STANDART.
 - cover.py 6. argüman = görsel kaydırma (varsayılan 300; sahnenin üstü boş gökyüzüyse 0 ver, karakterler kesilmez). Küçük satır büyük satırdan hep küçük olmalı; uzun başlığı 3 satıra böl (büyük/küçük/büyük).
-- Hikâye 3 kapağı: "HAZIR OLMAYI / BEKLERSEN SONSUZA KADAR / BAŞLAYAMAZSIN" → `reels3/cover_final.png` (cover.py ... 0, blend 850→1250).
+- Hikâye 3 kapağı: "HAZIR OLMAYI / BEKLERSEN SONSUZA KADAR / BAŞLAYAMAZSIN" (cover.py ... 0) → `reels3/cover_final.png`, alternatif `reels3/cover_alt.png`.
