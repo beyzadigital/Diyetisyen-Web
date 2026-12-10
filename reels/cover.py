@@ -4,6 +4,8 @@ Gorsel asagi kaydirilir, ustte yazi icin yer acilir (profil 3:4 kirpmasi icin ya
 import sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 SRC, OUT, A, B, BIG = sys.argv[1:6]
+import os
+GRAD_A = int(os.environ.get('COVER_GRAD', 190)); GRAD_L = int(os.environ.get('COVER_GRAD_LEN', 760)); STK = int(os.environ.get('COVER_STROKE', 10))
 W, H = 1080, 1920; SHIFT = int(sys.argv[6]) if len(sys.argv) > 6 else 300   # 6. arguman: gorsel kaydirma (sahne ustu bossa 0)
 FONT = "fonts/Oswald.ttf"
 PALE = (255, 214, 140);  # 'ISE BASLADI' satiri: acik amber
@@ -19,8 +21,8 @@ if SHIFT > 0:
     canvas.paste(top, (0, 0)); canvas.paste(im.crop((0, 0, W, 60)), (0, SHIFT))
 cv = canvas.convert("RGBA")
 gr = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(gr)
-for y in range(0, 760):   # yaziyi okutan yumusak koyu gecis
-    d.line([(0, y), (W, y)], fill=(10, 5, 3, int(190 * (1 - y / 760) ** 1.3)))
+for y in range(0, GRAD_L):   # yaziyi okutan yumusak koyu gecis (COVER_GRAD / COVER_GRAD_LEN ile azaltilabilir)
+    d.line([(0, y), (W, y)], fill=(10, 5, 3, int(GRAD_A * (1 - y / GRAD_L) ** 1.3)))
 cv = Image.alpha_composite(cv, gr)
 # metin
 big = font(130)
@@ -33,8 +35,8 @@ y = 255; shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); body = Image.new("RGB
 ds = ImageDraw.Draw(shadow); db = ImageDraw.Draw(body)
 for text, f, k in lines:
     x = (W - db.textlength(text, font=f)) / 2; h = int(f.size * 1.26)
-    ds.text((x + 4, y + 8), text, font=f, fill=(0, 0, 0, 210), stroke_width=12, stroke_fill=(0, 0, 0, 210))
-    db.text((x, y), text, font=f, fill=(0, 0, 0, 255), stroke_width=10, stroke_fill=(0, 0, 0, 255))   # kontur
+    ds.text((x + 4, y + 8), text, font=f, fill=(0, 0, 0, 210), stroke_width=STK + 2, stroke_fill=(0, 0, 0, 150))
+    db.text((x, y), text, font=f, fill=(0, 0, 0, 255), stroke_width=STK, stroke_fill=(0, 0, 0, 255))   # kontur
     if k < 2:
         db.text((x, y), text, font=f, fill=PALE)
     else:  # buyuk satir: dikey altin degrade
