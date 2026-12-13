@@ -89,3 +89,6 @@ Dosya: `reels/kapak_referans_onayli_2.png`. Kapakları bu kurala göre ÜRET (sa
 
 ## ★ Karakter kontrolü (kapak dahil HER görsel)
 Gözlüklü kızın YÜZÜNDE (yanağında) BEN (ben/mole) olmalı — karakter referansında var. Referans kapakta (`kapak_referans_onayli_2.png`) ben eksik; yeni kapakta mutlaka ekle. Her görselde üretimden sonra kontrol et: ben, yuvarlak siyah gözlük, kıvırcık kızıl topuz (sarı röfleli), bordo gömlek. Ben eksikse "Edit the first reference image keeping everything identical, add a small dark mole on the glasses girl's cheek" ile düzelt. Şapkalı kadın: gözler şapka gölgesinde, gözlük/eldiven yok.
+
+## Sadece altyazı katmanı (kullanıcının kendi videosu için)
+Video büyükse sadece mp3 iste. `python3 reels/subs_overlay.py tokens.json SURE_SN cikti` → `cikti.mov` (ProRes 4444 alfa, ~65 MB, CapCut/InShot'ta üst katman) + `cikti.webm` (VP9 alfa, küçük). Stil subs.py ile birebir aynı. Transkript: `reels4/transcribe.py ses.mp3` (Whisper small, tr) → words.json → tokens.json (küçük harf, noktasız, '?' ayrı, +0.06 sn gecikme). Metni kullanıcıya doğrulat.
