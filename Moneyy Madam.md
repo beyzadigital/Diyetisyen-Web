@@ -376,3 +376,13 @@ Hepsi Python 3 + Pillow, `python3 -I betik.py` ile çalışır. Yazısız görse
 - **Sahne/arka plan rengi ayrı:** amber-kahve mekân tonu (Bölüm 19), nesneler doğal renkte. Karakter rengi mekân ışığına göre değişmez.
 - İstemde karakter sayfası EN ÖNDE referans verilir, istemde "pure black hat and coat, NOT brown or reddish" yazılır. Kullanıcıdan her seferinde karakteri yeniden istemeyiz.
 - **Post 15 (referans: @darkmoneyfilesai "Beyond the Clock — Faceless Pages", 6 slayt):** üst panel gözlüklü kadın farklı mesleklerde (çağrı merkezi, otel resepsiyon, tekstil atölyesi, benzin istasyonu, çiçekçi), alt panel Madam + gözlüklü kadın "yüzsüz sayfa kurma" faaliyetinde (karakter eskizi, laptopta sayfa açma, laptopta gönderi ızgarası, takipçi grafiği, kutlama); 6. slayt tek panel liman iskelesinde Madam. Konsept: referansla birebir aynı olmaz, özgünleştirilir. Alt paneller resim/ressamlık gibi değil, laptop/sayfa kurma temalı.
+
+## 21. PANEL ÇİZGİSİ (BÖLÜCÜ) KURALI — KESİN (2026-12-14, kullanıcı; TÜM çift panelli üretimlerde)
+
+- Çift panelli her 4:5 (1792×2240) görselde panel ayırıcı çizgi **tam ortada** olur: **üst panel 1116 px | çizgi 8 px (1116–1124) | alt panel 1116 px.** Çizgi merkezi ≈ 1120 (%50,0). Kullanıcının profil ızgarasında gönderiler yan yana durduğu için çizgiler hizalı olmak zorunda.
+- Görsel üretim modeli paneli tam ortadan bölmeyi GARANTİ ETMEZ (ölçülen sapmalar: %45,3 – %51,3). Bu yüzden **her çift panelli sahne üretildikten sonra çizgi MUTLAKA ölçülür ve ortaya alınır**, sonra yazı eklenir. İstemde "equal height panels" yazmak yetmez.
+- Araç: `dark-money/tools/bolucu_duzelt.py <png...>` (yerinde günceller; zaten ortadaysa dokunmaz). Panelleri GERMEZ: küçük panel büyütülüp yanlardan kırpılır, büyük panel alttan kırpılır. Sonra yazı betikleri yeniden çalıştırılır (`post15_yazi.py`, `post16_yazi.py` gibi) çünkü yazı konumu çizgiye göre hesaplanır.
+- Sıra: (1) üret → (2) indir → (3) `bolucu_duzelt.py` → (4) kontrol et (görsele bak) → (5) yazıyı ekle. Yeni gönderilerde bu adımlar kullanıcı istemeden otomatik uygulanır.
+- Tek panelli slaytlarda (son CTA) çizgi yoktur, bu kural uygulanmaz.
+- Yayınlanmış gönderide Instagram görsel değiştirmeye izin vermez; eski gönderiler düzeltilecekse kullanıcı silip yeniden yükler.
+- Ölçüm durumu (2026-12-14): Post 3, 4, 7, 8, 9: %49,8–50,1 (sorun yok). Post 13, 15, 16: %50,0'a alındı. Post 13'ün yayınlı kapağı (kullanıcının verdiği görsel) %48,7'de kaldı; Post 15'in yayınlı kapağı %45,3'teydi, düzeltilmiş hali kullanıcıda.
