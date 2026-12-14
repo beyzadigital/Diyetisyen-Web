@@ -9,7 +9,6 @@ WHITE=(255,255,255); AMBER=(255,176,48); GOLD=(240,196,104)
 # satır = [(metin, renk, boyut_çarpanı)] ; "TAÇ" özel öğe
 LINES=[
  ("mid",[("Yüzünü göstermeden bir sayfa aç.",WHITE,1)]),
- ("mid",[("Takipçi kitlesi kur.",WHITE,1)]),
  ("mid",[("Kendi içeriğini üretmeyi öğren.",WHITE,1)]),
  ("gap",None),
  ("mid2",[("Takip et ",WHITE,0.62),("@moneyymadam",AMBER,1.0)]),
