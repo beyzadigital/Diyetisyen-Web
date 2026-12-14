@@ -8,17 +8,14 @@ import yazi_ekle as Y
 WHITE=(255,255,255); AMBER=(255,176,48); GOLD=(240,196,104)
 # satır = [(metin, renk, boyut_çarpanı)] ; "TAÇ" özel öğe
 LINES=[
- ("big",[("Para efsaneleri pahalıya patlar.",WHITE,1)]),
- ("big",[("Doğru kararlar burada başlar.",WHITE,1)]),
- ("gap",None),
- ("mid",[("Paraya dair inandıkların,",WHITE,1)]),
- ("mid",[("onunla ne yaptığını belirler.",WHITE,1)]),
+ ("big",[("Paraya dair inandıkların,",WHITE,1)]),
+ ("big",[("onunla ne yaptığını belirler.",WHITE,1)]),
  ("gap",None),
  ("mid",[("Daha fazla öğrenmek için",WHITE,1)]),
  ("mid2",[("@moneyymadam",AMBER,1.0),("’ı takip et",WHITE,0.6)]),
  ("mid",[("Kimsenin anlatmadığı para gerçeklerini keşfet.",WHITE,1)]),
 ]
-BASE={"mid":84,"mid2":120,"big":108}
+BASE={"mid":84,"mid2":120,"big":104}
 def crown(d,x,y,h,sw):
     w=h*1.15; pts=[(x,y+h),(x,y+h*0.30),(x+w*0.25,y+h*0.60),(x+w*0.5,y),(x+w*0.75,y+h*0.60),(x+w,y+h*0.30),(x+w,y+h)]
     for fill,s in (((0,0,0),sw),(GOLD,0)):
