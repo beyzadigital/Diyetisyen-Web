@@ -8,7 +8,7 @@ os.makedirs(B+"yazili",exist_ok=True)
 S=[("01","Efsane: Büyük paraya ihtiyacın var","Gerçek: Küçük başlayabilirsin"),
    ("02","Efsane: Biriktirmek seni zengin eder","Gerçek: Zengin olmak için yatırım yap"),
    ("03","Efsane: Zenginler asla başarısız olmaz","Gerçek: Zenginler hatalarından öğrenir"),
-   ("04","Efsane: Yüksek maaş zengin olmak demektir","Gerçek: Harcamak da önemlidir")]
+   ("04","Efsane: Çok kazanan zengin olur","Gerçek: Harcamayı da yönet")]
 MAXW=0.88; TAM=122
 for n,t1,t2 in S:
     im=Image.open(B+f"yazisiz/{n}.png").convert("RGB"); W,H=im.size
