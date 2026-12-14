@@ -92,3 +92,8 @@ Gözlüklü kızın YÜZÜNDE (yanağında) BEN (ben/mole) olmalı — karakter 
 
 ## Sadece altyazı katmanı (kullanıcının kendi videosu için)
 Video büyükse sadece mp3 iste. `python3 reels/subs_overlay.py tokens.json SURE_SN cikti` → `cikti.mov` (ProRes 4444 alfa, ~65 MB, CapCut/InShot'ta üst katman) + `cikti.webm` (VP9 alfa, küçük). Stil subs.py ile birebir aynı. Transkript: `reels4/transcribe.py ses.mp3` (Whisper small, tr) → words.json → tokens.json (küçük harf, noktasız, '?' ayrı, +0.06 sn gecikme). Metni kullanıcıya doğrulat.
+
+## ★ ÇİFT PANEL YASAK (kullanıcı, 14 Aralık)
+Her sahne TEK PANEL tam kadraj. Üstlü-altlı / bölünmüş (çift panel) görsel ASLA üretilmez (Hikâye 1 ve 3'te kaçmıştı; "iki durum karşılaştırması" gerekirse tek sahnede kurgula: yol ayrımı, iki ayrı sahne vb.). Prompt'a her zaman ekle: "single full-frame illustration, one panel only, no split screen, no panels, no borders".
+## ★ ÇİZİM STİLİ SABİT (kullanıcı vurguladı)
+Tüm hikâyelerde stil = Hikâye 1 sahne 1 (`reels/scenes/s01.png`): kalın koyu konturlu, guaj/gouache, sıcak amber. Üretimde s01 her zaman stil referansı olarak verilir; stil kaymasını her partide kontrol et (s01 yan yana).
