@@ -25,6 +25,7 @@ Kullanıcı Türkçe konuşur: **her zaman Türkçe yanıtla**, kısa ve net yaz
 - HTML/CSS + Playwright ile şeffaf PNG kareleri, ffmpeg ile bindirme. Kredi harcamaz.
 - Kutu: koyu kahve yarı saydam, altın ince kenar, yuvarlak. Yazı beyaz Inter 800; vurgulu kelime aynı font, altın (#FFC15E). **İtalik/serif yok**, hiçbir sahnede. Mor kullanma.
 - 2-4 kelimelik parçalar söylendiği anda yandan/aşağıdan uçarak gelir, yay efekti, sonra yukarı kaybolur. Zamanlama Whisper kelime zamanlarından.
+- **Yazı boyutu: tüm sahnelerde aynı, 58 px** ("25 Aralık" dahil hiçbir yazı büyük/küçük olmasın). Emoji 0,92em.
 - Konum: sahne 1'de alt (y≈1590), diğerlerinde alt-orta (y≈1225-1290). Dudak ve şapkaya değmesin, poster yazısını kapatmasın, ekrandan taşmasın.
 - Yazı sesleri sahneye göre farklı (düşük seviye, orijinal ses aynen kalır): açılış sahnesi **sessiz**, hediye sahnesi yalnızca önemli cümlelerde ("Hepsi bu kadar değil", "sürprizimiz de var") **parıltılı çan**, son sahne **vuş-pop**. "Ozan Sihay" kutusu beyaz (vurgusuz).
 - Orbit (masa) sahnesi (3,9-8,7 sn), onaylı: 4 kısa yazı **alt alta** uçarak yerleşir, başlarında emoji (Noto Color Emoji ile render): "Yapay zekâ ile" başında **✨**, diğer üçünün başında **🧡** (yeşil ✅ ve 🔥 beğenilmedi, kullanma), her biri **tık sesi**: "Yapay zekâ ile" (4,2) → "yeni fırsatlar" (5,2) → "görsel ve video üretimi" (6,2) → "dijital iş modelleri" (7,2); 8,35 sn'de kaybolur. Sesler: "Yapay zekâ ile" yazısı **parıltılı çan** ("Hepsi bu kadar değil" ile aynı), diğer 3 madde **tık**.
@@ -40,5 +41,5 @@ Kullanıcı Türkçe konuşur: **her zaman Türkçe yanıtla**, kısa ve net yaz
 
 ## 4) Proje durumu
 - Metin: "Ozan Sihay × AI Power Academy" semineri duyurusu. Ses: `71958a57-seminer_25aralik_final_duzeltilmis.mp3` (25,6 sn).
-- **Güncel tam video: `ana_video_final_v19.mp4`** (24,4 sn, 1080x1920): v4 + uçan yazılar (açılış, masa anahtar kelimeleri, hediye, son sahne) + Real-ESRGAN ile keskinleştirilmiş son sahne. `ana_video_final_v4.mp4` yazısız sürüm.
+- **Güncel tam video: `ana_video_final_v20.mp4`** (24,4 sn, 1080x1920): v4 + uçan yazılar (açılış, masa anahtar kelimeleri, hediye, son sahne) + Real-ESRGAN ile keskinleştirilmiş son sahne. `ana_video_final_v4.mp4` yazısız sürüm.
 - Higgsfield hesabı: beyzababayigit06 (Plus). Bağlantı oturum başında okunur.
