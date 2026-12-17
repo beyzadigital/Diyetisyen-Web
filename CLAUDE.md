@@ -27,7 +27,7 @@ Kullanıcı Türkçe konuşur: **her zaman Türkçe yanıtla**, kısa ve net yaz
 - 2-4 kelimelik parçalar söylendiği anda yandan/aşağıdan uçarak gelir, yay efekti, sonra yukarı kaybolur. Zamanlama Whisper kelime zamanlarından.
 - Konum: sahne 1'de alt (y≈1590), diğerlerinde alt-orta (y≈1225-1290). Dudak ve şapkaya değmesin, poster yazısını kapatmasın, ekrandan taşmasın.
 - Yazı sesleri sahneye göre farklı (düşük seviye, orijinal ses aynen kalır): açılış sahnesi **sessiz**, hediye sahnesi yalnızca önemli cümlelerde ("Hepsi bu kadar değil", "sürprizimiz de var") **parıltılı çan**, son sahne **vuş-pop**. "Ozan Sihay" kutusu beyaz (vurgusuz).
-- Orbit (masa) sahnesine yazı eklenmedi (kullanıcı istemedi/henüz istenmedi).
+- Orbit (masa) sahnesi (3,9-8,7 sn): onaylı 3 maddelik liste kartı ("Bu seminerde;" + 3 madde, sarı ✦ işaret), maddeler 4,2/5,8/7,3 sn'de alttan uçarak gelir, her biri **tık sesi**. Konuşma metniyle birebir eşleşmez (kullanıcı onayladı). Kart 8,35 sn'de kaybolur.
 
 ## 3) Çalışma kuralları
 - Kredi harcamadan önce **model + kredi maliyetini yaz, onay al**; onaylanan bütçeyi aşma. Sonra harcananı bildir.
@@ -38,5 +38,5 @@ Kullanıcı Türkçe konuşur: **her zaman Türkçe yanıtla**, kısa ve net yaz
 
 ## 4) Proje durumu
 - Metin: "Ozan Sihay × AI Power Academy" semineri duyurusu. Ses: `71958a57-seminer_25aralik_final_duzeltilmis.mp3` (25,6 sn).
-- **Güncel tam video: `ana_video_final_v8.mp4`** (24,4 sn, 1080x1920): v4 + uçan yazılar (açılış, hediye, son sahne) + Real-ESRGAN ile keskinleştirilmiş son sahne. `ana_video_final_v4.mp4` yazısız sürüm.
+- **Güncel tam video: `ana_video_final_v9.mp4`** (24,4 sn, 1080x1920): v4 + uçan yazılar (açılış, masa listesi, hediye, son sahne) + Real-ESRGAN ile keskinleştirilmiş son sahne. `ana_video_final_v4.mp4` yazısız sürüm.
 - Higgsfield hesabı: beyzababayigit06 (Plus). Bağlantı oturum başında okunur.
