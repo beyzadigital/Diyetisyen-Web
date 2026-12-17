@@ -2,7 +2,7 @@
 
 Bugün akademimize dahil olan öğrencilerimiz, yapay zekâyla görseller ve videolar üretiyor, içerikler hazırlıyor, kendi dijital projelerini geliştiriyor.
 
-Türkiye'nin tanınan isimlerinden Ozan Sihay, en büyük 3.100 kişilik yapay zekâ topluluğu AI Power Academy ile aynı sahnede! 🧡
+Yapay zekâ dünyasının tanınan isimlerinden Ozan Sihay, Türkiye'nin en büyük 3.100 kişilik yapay zekâ topluluğu AI Power Academy ile aynı sahnede! 🧡
 
 Bu seminerde;
 
