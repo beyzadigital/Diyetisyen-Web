@@ -1,4 +1,4 @@
-2027'ye girerken telefonunu kaydırıp başkalarının yapay zekâdaki başarılarını izlemek yerine kendi başarını görmek istiyorsan, yeni yıla yeni bir şey öğrenerek gir. ✨
+2027'ye girerken telefonunu kaydırıp başkalarının yapay zekâdaki başarılarını izlemek yerine kendi başarını görmek istiyorsan, yeni yıla yeni bir beceri öğrenerek gir. ✨
 
 Bugün akademimize dahil olan öğrencilerimiz, yapay zekâyla görseller ve videolar üretiyor, içerikler hazırlıyor, kendi dijital projelerini geliştiriyor.
 
