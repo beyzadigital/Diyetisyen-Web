@@ -32,6 +32,12 @@ Kullanıcı Türkçe konuşur: **her zaman Türkçe yanıtla**, kısa ve net yaz
 - Hediye sahnesi (8,9-15 sn), onaylı: tek tek, sırayla "Hepsi bu kadar değil." (8,88, çan) → "Mevcut" (10,08) → "yeni öğrenciler" (11,84) → "🎁 bir sürprizimiz de var." (14,02, çan). Arada yalnızca bu iki anahtar kelime, sessiz uçar.
 - Son sahne (15-24,4 sn), onaylı: yazılar **alt alta değil, tek tek** (öncekini kaybet, yenisi aynı yere gelir), her biri vuş-pop, **yalnızca son yazı ("profilimdeki…") hediye sahnesindeki parıltılı çan sesiyle**: "25 Aralık" → "akşam saat 9'da" → "herkese açık" → "tamamen ücretsiz" → "Profilimdeki ücretsiz seminere katıl ↓". Uzun cümle/paragraf yazma.
 
+## 2c) Reklam sürümü kuralı (Meta Reels/Hikâye reklamı)
+- Reklam için ayrı dosya: `ana_video_final_v21_reklam.mp4`. Normal paylaşım sürümü `ana_video_final_v21.mp4` kalır.
+- Meta güvenli alan: **üstte ~270 px (%14), altta ~670 px (%35, y>1250), yanlarda ~65 px boş**. Yazılar yalnızca y≈280-1250 arasında olmalı (alt kısım reklam başlığı/buton altında kalır).
+- Reklam sürümü konumları: açılış sahnesi üstte (y≈280), masa listesi şapka üstünde (y≈290-815), hediye sahnesi üstte (y≈300), son sahne çenenin altında (y≈1030, son yazı 985). Yüzü/dudağı kapatma.
+- Ses efektleri kendi ürettiğim (telifsiz); müzik/telifli ses ekleme.
+
 ## 3) Çalışma kuralları
 - Kredi harcamadan önce **model + kredi maliyetini yaz, onay al**; onaylanan bütçeyi aşma. Sonra harcananı bildir.
 - Mümkünse ücretsiz ffmpeg düzenlemesi tercih et.
@@ -41,5 +47,5 @@ Kullanıcı Türkçe konuşur: **her zaman Türkçe yanıtla**, kısa ve net yaz
 
 ## 4) Proje durumu
 - Metin: "Ozan Sihay × AI Power Academy" semineri duyurusu. Ses: `71958a57-seminer_25aralik_final_duzeltilmis.mp3` (25,6 sn).
-- **Güncel tam video: `ana_video_final_v21.mp4`** (24,4 sn, 1080x1920): v4 + uçan yazılar (açılış, masa anahtar kelimeleri, hediye, son sahne) + Real-ESRGAN ile keskinleştirilmiş son sahne. `ana_video_final_v4.mp4` yazısız sürüm.
+- **Güncel tam video: `ana_video_final_v21.mp4`** (24,4 sn, 1080x1920): v4 + uçan yazılar (açılış, masa anahtar kelimeleri, hediye, son sahne) + Real-ESRGAN ile keskinleştirilmiş son sahne. `ana_video_final_v4.mp4` yazısız sürüm. Reklam sürümü: `ana_video_final_v21_reklam.mp4` (yazılar güvenli alanda).
 - Higgsfield hesabı: beyzababayigit06 (Plus). Bağlantı oturum başında okunur.
