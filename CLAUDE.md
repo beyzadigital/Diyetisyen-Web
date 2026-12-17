@@ -30,7 +30,7 @@ Kullanıcı Türkçe konuşur: **her zaman Türkçe yanıtla**, kısa ve net yaz
 - Yazı sesleri sahneye göre farklı (düşük seviye, orijinal ses aynen kalır): açılış sahnesi **sessiz**, hediye sahnesi yalnızca önemli cümlelerde ("Hepsi bu kadar değil", "sürprizimiz de var") **parıltılı çan**, son sahne **vuş-pop**. "Ozan Sihay" kutusu beyaz (vurgusuz).
 - Orbit (masa) sahnesi (3,9-8,7 sn), onaylı: 4 kısa yazı **alt alta** uçarak yerleşir, başlarında emoji (Noto Color Emoji ile render): "Yapay zekâ ile" başında **✨**, diğer üçünün başında **🧡** (yeşil ✅ ve 🔥 beğenilmedi, kullanma), her biri **tık sesi**: "Yapay zekâ ile" (4,2) → "yeni fırsatlar" (5,2) → "görsel ve video üretimi" (6,2) → "dijital iş modelleri" (7,2); 8,35 sn'de kaybolur. Sesler: "Yapay zekâ ile" yazısı **parıltılı çan** ("Hepsi bu kadar değil" ile aynı), diğer 3 madde **tık**.
 - Hediye sahnesi (8,9-15 sn), onaylı: tek tek, sırayla "Hepsi bu kadar değil." (8,88, çan) → "Mevcut" (10,08) → "yeni öğrenciler" (11,84) → "🎁 bir sürprizimiz de var." (14,02, çan). Arada yalnızca bu iki anahtar kelime, sessiz uçar.
-- Son sahne (15-24,4 sn), onaylı: yazılar **alt alta değil, tek tek** (öncekini kaybet, yenisi aynı yere gelir), her biri vuş-pop, **yalnızca son yazı ("profilimdeki…") hediye sahnesindeki parıltılı çan sesiyle**: "25 Aralık" → "akşam saat 9'da" → "herkese açık" → "tamamen ücretsiz" → "profilimdeki ücretsiz seminere katıl ↓". Uzun cümle/paragraf yazma.
+- Son sahne (15-24,4 sn), onaylı: yazılar **alt alta değil, tek tek** (öncekini kaybet, yenisi aynı yere gelir), her biri vuş-pop, **yalnızca son yazı ("profilimdeki…") hediye sahnesindeki parıltılı çan sesiyle**: "25 Aralık" → "akşam saat 9'da" → "herkese açık" → "tamamen ücretsiz" → "Profilimdeki ücretsiz seminere katıl ↓". Uzun cümle/paragraf yazma.
 
 ## 3) Çalışma kuralları
 - Kredi harcamadan önce **model + kredi maliyetini yaz, onay al**; onaylanan bütçeyi aşma. Sonra harcananı bildir.
@@ -41,5 +41,5 @@ Kullanıcı Türkçe konuşur: **her zaman Türkçe yanıtla**, kısa ve net yaz
 
 ## 4) Proje durumu
 - Metin: "Ozan Sihay × AI Power Academy" semineri duyurusu. Ses: `71958a57-seminer_25aralik_final_duzeltilmis.mp3` (25,6 sn).
-- **Güncel tam video: `ana_video_final_v20.mp4`** (24,4 sn, 1080x1920): v4 + uçan yazılar (açılış, masa anahtar kelimeleri, hediye, son sahne) + Real-ESRGAN ile keskinleştirilmiş son sahne. `ana_video_final_v4.mp4` yazısız sürüm.
+- **Güncel tam video: `ana_video_final_v21.mp4`** (24,4 sn, 1080x1920): v4 + uçan yazılar (açılış, masa anahtar kelimeleri, hediye, son sahne) + Real-ESRGAN ile keskinleştirilmiş son sahne. `ana_video_final_v4.mp4` yazısız sürüm.
 - Higgsfield hesabı: beyzababayigit06 (Plus). Bağlantı oturum başında okunur.
