@@ -40,5 +40,5 @@ Kullanıcı Türkçe konuşur: **her zaman Türkçe yanıtla**, kısa ve net yaz
 
 ## 4) Proje durumu
 - Metin: "Ozan Sihay × AI Power Academy" semineri duyurusu. Ses: `71958a57-seminer_25aralik_final_duzeltilmis.mp3` (25,6 sn).
-- **Güncel tam video: `ana_video_final_v16.mp4`** (24,4 sn, 1080x1920): v4 + uçan yazılar (açılış, masa anahtar kelimeleri, hediye, son sahne) + Real-ESRGAN ile keskinleştirilmiş son sahne. `ana_video_final_v4.mp4` yazısız sürüm.
+- **Güncel tam video: `ana_video_final_v17.mp4`** (24,4 sn, 1080x1920): v4 + uçan yazılar (açılış, masa anahtar kelimeleri, hediye, son sahne) + Real-ESRGAN ile keskinleştirilmiş son sahne. `ana_video_final_v4.mp4` yazısız sürüm.
 - Higgsfield hesabı: beyzababayigit06 (Plus). Bağlantı oturum başında okunur.
