@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money Madam eğitim iskeleti</title>
+<meta name="claude:search" content="Money Madam için Türkçe eğitim sitesi iskeleti. Modüller ve dersler soldaki menüde listelenir, her derste video alanı, ders metni ve görev kutuları ile kalsın veya değişsin onay paneli bulunur. Koyu kahverengi ve altın tonlarında, şapkalı Madam karakterli online kurs arayüzü.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+/* Palet: şapkalı Madam sayfası. Düzen: solda modül menüsü, sağda ders sayfası. */
+:root{
+  --bg:#120b07; --panel:#1c120b; --panel2:#26180f; --line:#3a2616;
+  --gold:#d9a441; --copper:#b5652b; --cream:#f3e6d0; --muted:#a58f76; --ok:#7fb069; --warn:#e07a5f;
+  --display:"Oswald","Arial Narrow",sans-serif; --body:"Nunito Sans",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--cream);font-family:var(--body);font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0;text-wrap:balance;line-height:1.15}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* giriş */
+.gate{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 0,#3a2110 0,var(--bg) 60%)}
+.gate form{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;text-align:center}
+.gate svg{width:96px;height:auto}
+.gate h1{font-size:28px;margin:10px 0 4px;color:var(--gold)}
+.gate p{color:var(--muted);margin:0 0 16px}
+.gate input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--cream);font:inherit;text-align:center;letter-spacing:.15em;text-transform:uppercase}
+.btn{background:var(--gold);color:#1a0f07;border:0;border-radius:10px;padding:11px 18px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--line)}
+.gate .btn{width:100%;margin-top:12px}
+.err{color:var(--warn);min-height:1.4em;margin-top:8px;font-size:14px}
+
+/* iskelet */
+.app{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:100vh}
+.side{background:var(--panel);border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;gap:10px;align-items:center;margin-bottom:14px;text-decoration:none;color:inherit}
+.brand svg{width:46px;height:auto;flex:none}
+.brand b{font-family:var(--display);font-size:20px;color:var(--gold);text-transform:uppercase;display:block;line-height:1.1}
+.brand span{font-size:13px;color:var(--muted)}
+.bar{height:8px;border-radius:8px;background:var(--bg);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--copper),var(--gold));width:0}
+.small{font-size:13px;color:var(--muted)}
+.mod{margin-top:16px}
+.mod h3{font-size:13px;color:var(--gold);padding:0 6px 6px}
+.lnk{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:7px 8px;color:var(--cream);text-decoration:none;font-size:14.5px}
+.lnk:hover{background:var(--panel2)}
+.lnk.on{background:var(--panel2);box-shadow:inset 3px 0 0 var(--gold)}
+.dot{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--line);margin-top:3px}
+.dot.done{background:var(--ok);border-color:var(--ok)}
+.main{padding:28px clamp(16px,4vw,48px) 64px;max-width:980px;width:100%}
+.menu{display:none}
+
+/* ana sayfa */
+.hero{background:linear-gradient(135deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.hero svg{width:110px;height:auto;flex:none}
+.hero h1{font-size:clamp(26px,5vw,40px);color:var(--gold)}
+.hero p{margin:8px 0 0;color:var(--muted);max-width:52ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{font-family:var(--display);font-size:30px;color:var(--gold);display:block;line-height:1}
+.mgrid{display:grid;gap:14px}
+.mcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.mcard h3{font-size:18px;margin-bottom:8px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.pill.kalsin{color:var(--ok);border-color:var(--ok)}
+.pill.degissin{color:var(--warn);border-color:var(--warn)}
+
+/* ders */
+.crumb{font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.lh{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:6px 0 18px}
+.lh h1{font-size:clamp(24px,4.5vw,36px)}
+.chip{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--copper);color:#fff}
+.video{aspect-ratio:16/9;border-radius:14px;border:1px dashed var(--copper);background:repeating-linear-gradient(45deg,var(--panel),var(--panel) 14px,var(--panel2) 14px,var(--panel2) 28px);display:grid;place-items:center;text-align:center;padding:16px;margin-bottom:18px}
+.video svg{width:64px;height:auto}
+.video p{margin:6px 0 0;color:var(--muted)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.box h2{font-size:16px;color:var(--gold);margin-bottom:8px}
+.todo{color:var(--muted);font-style:italic;margin:0}
+.box ul{margin:0;padding-left:20px;color:var(--muted);font-style:italic}
+.review{border-color:var(--copper)}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.seg button[aria-pressed="true"].kalsin{background:var(--ok);color:#10200a;border-color:var(--ok)}
+.seg button[aria-pressed="true"].degissin{background:var(--warn);color:#2a0d05;border-color:var(--warn)}
+.seg button[aria-pressed="true"].bos{background:var(--panel2);border-color:var(--gold)}
+textarea{width:100%;min-height:90px;background:var(--bg);color:var(--cream);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;resize:vertical}
+.nav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:18px}
+
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;inset:0 20% 0 0;z-index:5;height:100%;transform:translateX(-100%);transition:transform .2s}
+  .side.open{transform:none}
+  .menu{display:inline-block;margin-bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){.side{transition:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script>
+/* ---------- Ayarlar: burayı değiştir ---------- */
+const AYAR = {
+  ad: "Money Madam",
+  alt: "AI ile Sayfa Oluştur",
+  erisimKodu: "MADAM2026"   // Giriş kodu. Değiştirmek için burayı düzenle.
+};
+
+/* ---------- Müfredat iskeleti (başlıklar taslaktır, birlikte değiştireceğiz) ---------- */
+const MODS = [
+  {id:"m0", t:"Başlangıç: Neden satış gelmiyor?", l:[
+    ["0-1","Eğitimi nasıl kullanacaksın + ilk 7 gün","Video"],
+    ["0-2","Benim hikâyem","Video"],
+    ["0-3","Bir satış nasıl gerçekleşir?","Slayt"],
+    ["0-4","Görüntülenme satış demek değildir","Video"],
+    ["0-5","İnsanlar gönderi değil inanç satın alır","Slayt"],
+    ["0-6","Neye ihtiyacın var, maliyeti ne?","Slayt"],
+    ["0-7","Kurulum: AI asistanını hazırla","Uygulama"],
+    ["0-8","Araçları bağla (görsel, planlama, ölçüm)","Uygulama"],
+    ["0-9","AI'ı dürüst tut: uydurma bilgiye karşı kurallar","Slayt"]
+  ]},
+  {id:"m1", t:"Tek ürün, tek değişim", l:[
+    ["1-1","Tek sorun, tek kişi: hedef kitleni seç","Video"],
+    ["1-2","Ne satabilirsin?","Video"],
+    ["1-3","Fikri üretmeden önce test et","Uygulama"],
+    ["1-4","Değişimi yaz: satın alan kişinin hayatı nasıl olacak?","Video"],
+    ["1-5","AI ile ürün metnini yaz","Uygulama"],
+    ["1-6","Ürünü PDF'e dönüştür","Uygulama"]
+  ]},
+  {id:"m2", t:"Yüzsüz yüzün: Şapkalı Madam", l:[
+    ["2-1","Yüzsüz çizgi film sayfası nedir?","Video"],
+    ["2-2","Karakterini tasarla","Slayt"],
+    ["2-3","Ana görseli üret","Uygulama"],
+    ["2-4","Karakter sayfası ve sabit tarif metni","Slayt"],
+    ["2-5","Her görselde aynı yüz (değişirse nasıl düzeltilir)","Slayt"],
+    ["2-6","Konun için 30 sahne","Slayt"],
+    ["2-7","Bir yabancı bu sayfayı takip eder mi?","Uygulama"]
+  ]},
+  {id:"m3", t:"İnanç kuran gönderiler", l:[
+    ["3-1","Alıcının ödemeden önce ihtiyaç duyduğu 5 düşünce","Video"],
+    ["3-2","Neden ben? Hatalarım, öğrendiklerim, kanıtım","Video"],
+    ["3-3","Her gönderinin tek bir görevi var: 5 gönderi türü","Slayt"],
+    ["3-4","Kanca (hook) yazmak","Slayt"],
+    ["3-5","Satış gönderisi adım adım","Slayt"],
+    ["3-6","Tek cümleden karusele","Uygulama"],
+    ["3-7","Öğreten, karşılaştıran, hikâye anlatan gönderiler","Video"],
+    ["3-8","Açıklama metni ve anahtar kelime satırı","Video"],
+    ["3-9","AI gibi değil, kendi sesinle yaz","Video"],
+    ["3-10","Çok izlenme satış kanıtı değildir","Slayt"]
+  ]},
+  {id:"m4", t:"Satış yolu", l:[
+    ["4-1","Profil kontrolü","Uygulama"],
+    ["4-2","Tek çağrı, tek anahtar kelime","Video"],
+    ["4-3","Anahtar kelime ile otomatik mesaj (DM)","Uygulama"],
+    ["4-4","Satış mağazan","Uygulama"],
+    ["4-5","Hikâyelerde satış","Video"]
+  ]}
+];
+
+/* ---------- Durum ---------- */
+const KEY = "madam-egitim-v1";
+let S = {unlocked:false, done:{}, rev:{}};
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+
+const ALL = MODS.flatMap(m => m.l.map(x => ({id:x[0], title:x[1], type:x[2], mod:m})));
+const byId = id => ALL.find(x => x.id === id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = s => document.querySelector(s);
+
+/* Şapkalı Madam yer tutucu çizimi. Kendi karakter görselini bağlayınca bununla değişecek. */
+const HAT = `<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="52" rx="56" ry="13" fill="#0b0604" stroke="#d9a441" stroke-width="2"/><path d="M30 50 Q32 12 60 12 Q88 12 90 50 Z" fill="#1a0f08" stroke="#d9a441" stroke-width="2"/><rect x="31" y="38" width="58" height="8" fill="#b5652b"/><path d="M38 60 Q60 96 82 60 Q60 66 38 60Z" fill="#7a2a1f"/><path d="M48 74 Q60 82 72 74 Q60 78 48 74Z" fill="#c0392b"/></svg>`;
+
+function route(){ const h = location.hash.replace(/^#/, ""); return h.startsWith("d-") ? h.slice(2) : null; }
+
+/* ---------- Giriş ---------- */
+function gate(){
+  $("#root").innerHTML = `<div class="gate"><form id="gf">${HAT}
+    <h1>${esc(AYAR.ad)}</h1><p>Eğitime girmek için erişim kodunu yaz.</p>
+    <input id="code" autocomplete="off" placeholder="ERİŞİM KODU" aria-label="Erişim kodu">
+    <button class="btn" type="submit">Giriş yap</button><div class="err" id="err" role="alert"></div></form></div>`;
+  $("#gf").onsubmit = e => {
+    e.preventDefault();
+    const v = $("#code").value.trim().toLocaleUpperCase("tr-TR");
+    if (v === AYAR.erisimKodu.toLocaleUpperCase("tr-TR")) { S.unlocked = true; save(); start(); }
+    else $("#err").textContent = "Kod eşleşmedi. Kontrol edip tekrar dene.";
+  };
+}
+
+/* ---------- Ana yapı ---------- */
+function start(){
+  $("#root").innerHTML = `<div class="app"><aside class="side" id="side"></aside><main class="main" id="view"></main></div>`;
+  render();
+}
+function pct(){ return Math.round(Object.values(S.done).filter(Boolean).length / ALL.length * 100); }
+
+function renderSide(cur){
+  const p = pct();
+  $("#side").innerHTML = `<a class="brand" href="#ana">${HAT}<div><b>${esc(AYAR.ad)}</b><span>${esc(AYAR.alt)}</span></div></a>
+    <div class="small">İlerleme: %${p}</div><div class="bar"><i style="width:${p}%"></i></div>
+    ${MODS.map(m => `<div class="mod"><h3>${esc(m.t)}</h3>${m.l.map(x =>
+      `<a class="lnk ${cur===x[0]?"on":""}" href="#d-${x[0]}"><span class="dot ${S.done[x[0]]?"done":""}"></span><span>${esc(x[1])}</span></a>`).join("")}</div>`).join("")}`;
+  $("#side").classList.remove("open");
+}
+
+function revPill(id){
+  const r = S.rev[id]; if (!r || !r.s) return `<span class="pill">Boş</span>`;
+  return r.s === "kalsin" ? `<span class="pill kalsin">Kalsın</span>` : `<span class="pill degissin">Değişsin</span>`;
+}
+
+function render(){
+  const id = route(); renderSide(id);
+  const v = $("#view"); const menu = `<button class="btn ghost menu" id="mb">☰ Menü</button>`;
+  if (!id || !byId(id)) {
+    const kalsin = ALL.filter(x => S.rev[x.id]?.s === "kalsin").length;
+    const degissin = ALL.filter(x => S.rev[x.id]?.s === "degissin").length;
+    v.innerHTML = `${menu}<section class="hero">${HAT}<div><h1>${esc(AYAR.ad)} eğitim iskeleti</h1>
+      <p>Bu sayfa eğitimin boş kalıbı. Her derste video alanı, ders metni ve görev kutuları var. Derse girip "Kalsın" ya da "Değişsin" diye işaretle, notunu yaz. Onayladıklarını eğitimin içine ben doldururum.</p></div></section>
+      <div class="stats"><div class="stat"><b>${MODS.length}</b>modül</div><div class="stat"><b>${ALL.length}</b>ders</div>
+      <div class="stat"><b>${kalsin}</b>kalsın</div><div class="stat"><b>${degissin}</b>değişsin</div></div>
+      <div class="mgrid">${MODS.map(m => `<div class="mcard"><h3>${esc(m.t)}</h3><div class="pills">${m.l.map(x =>
+        `<a class="pill" style="text-decoration:none" href="#d-${x[0]}">${x[0]} · ${esc(x[1].length>34?x[1].slice(0,33)+"…":x[1])}</a>`).join("")}</div></div>`).join("")}</div>
+      <div class="nav"><button class="btn" id="copy">Onay özetini kopyala</button><span class="small" id="cmsg"></span></div>`;
+    $("#copy").onclick = copySummary;
+  } else {
+    const L = byId(id), i = ALL.indexOf(L), prev = ALL[i-1], next = ALL[i+1];
+    const r = S.rev[id] || {s:"", n:""};
+    v.innerHTML = `${menu}<div class="crumb">${esc(L.mod.t)} · Ders ${esc(L.id)}</div>
+      <div class="lh"><h1>${esc(L.title)}</h1><span class="chip">${esc(L.type)}</span></div>
+      <div class="video"><div>${HAT}<p>Video buraya gelecek</p></div></div>
+      <div class="box"><h2>Bu derste öğreneceksin</h2><ul><li>Kazanım 1: doldurulacak</li><li>Kazanım 2: doldurulacak</li><li>Kazanım 3: doldurulacak</li></ul></div>
+      <div class="box"><h2>Ders metni</h2><p class="todo">Bu alana senin anlatımın gelecek. Onayladığın bilgilerle dolduracağım.</p></div>
+      <div class="box"><h2>Görev</h2><p class="todo">Öğrencinin bu derste yapacağı tek iş burada yazacak.</p></div>
+      <div class="box review"><h2>Senin onayın</h2>
+        <div class="seg" role="group" aria-label="Onay durumu">
+          <button class="kalsin" aria-pressed="${r.s==="kalsin"}" data-s="kalsin">Kalsın</button>
+          <button class="degissin" aria-pressed="${r.s==="degissin"}" data-s="degissin">Değişsin</button>
+          <button class="bos" aria-pressed="${!r.s}" data-s="">Henüz bakmadım</button></div>
+        <label class="small" for="note">Nasıl değişsin? Kendi bilgin, örneğin, hikâyen:</label>
+        <textarea id="note" placeholder="Buraya yaz...">${esc(r.n||"")}</textarea></div>
+      <div class="nav"><div>${prev?`<a class="btn ghost" style="text-decoration:none;display:inline-block" href="#d-${prev.id}">← Önceki</a>`:""}</div>
+        <button class="btn ghost" id="done">${S.done[id]?"Tamamlandı ✓":"Tamamlandı işaretle"}</button>
+        <div>${next?`<a class="btn" style="text-decoration:none;display:inline-block" href="#d-${next.id}">Sonraki →</a>`:""}</div></div>`;
+    v.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { S.rev[id] = Object.assign({n:""}, S.rev[id], {s:b.dataset.s}); save(); render(); });
+    $("#note").oninput = e => { S.rev[id] = Object.assign({s:""}, S.rev[id], {n:e.target.value}); save(); };
+    $("#done").onclick = () => { S.done[id] = !S.done[id]; save(); render(); };
+  }
+  $("#mb").onclick = () => $("#side").classList.toggle("open");
+  scrollTo(0,0);
+}
+
+function copySummary(){
+  const lines = ALL.filter(x => S.rev[x.id] && (S.rev[x.id].s || S.rev[x.id].n)).map(x => {
+    const r = S.rev[x.id];
+    return `${x.id} ${x.title} → ${r.s==="kalsin"?"KALSIN":r.s==="degissin"?"DEĞİŞSİN":"-"}${r.n?"\n   Not: "+r.n:""}`;
+  });
+  const t = lines.length ? lines.join("\n") : "Henüz onay verilmedi.";
+  const done = () => { $("#cmsg").textContent = "Kopyalandı. Bana yapıştır."; };
+  try { navigator.clipboard.writeText(t).then(done, () => { $("#cmsg").textContent = "Kopyalanamadı."; }); }
+  catch(e) { $("#cmsg").textContent = "Kopyalanamadı."; }
+}
+
+addEventListener("hashchange", () => { if (S.unlocked) render(); });
+if (S.unlocked) start(); else gate();
+</script>
+</body>
+</html>
