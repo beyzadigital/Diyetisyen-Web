@@ -206,6 +206,14 @@ textarea{background:#fff7ea;color:var(--ink);border-color:var(--cardline)}
 .box:has(>.stepl) h2,.story:has(>.stepl) h2{color:#ffb23e}
 .box:has(>.stepl) p,.story:has(>.stepl) p{color:#fdecd2}
 .box:has(>.stepl) p strong,.story:has(>.stepl) p strong{color:#ffb23e}
+
+/* kartsız, 3 boyutlu yazı: bej kart yok, yazılar zeminde kabartmalı */
+.story,.box:not(.review):not(:has(.chk)):not(:has(.cmd)){background:none!important;border:0!important;box-shadow:none!important;padding:6px 4px!important}
+.story h2,.box:not(.review):not(:has(.chk)):not(:has(.cmd)) h2{color:#ffb23e!important;font-size:20px;letter-spacing:.04em;text-shadow:0 1px 0 #d9741a,0 2px 0 #b85a10,0 3px 0 #8f420a,0 4px 0 #6b3007,0 8px 10px rgba(0,0,0,.6)}
+.story p,.box:not(.review):not(:has(.chk)):not(:has(.cmd)) p,.story li,.box:not(.review):not(:has(.chk)):not(:has(.cmd)) li{color:#fff1da!important;text-shadow:0 1px 0 #7a3a0c,0 2px 0 #4a2205,0 4px 6px rgba(0,0,0,.55)}
+.story p strong,.box:not(.review):not(:has(.chk)):not(:has(.cmd)) p strong{color:#ffc25a!important;text-shadow:0 1px 0 #d9741a,0 2px 0 #a8480c,0 3px 0 #7a3507,0 6px 8px rgba(0,0,0,.6)}
+.story .small,.box:not(.review):not(:has(.chk)):not(:has(.cmd)) .small{color:#e9c9a0!important}
+.stepc strong,.tool strong,.stepc span{text-shadow:none}
 </style>
 </head>
 <body>
