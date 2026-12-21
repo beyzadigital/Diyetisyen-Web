@@ -98,6 +98,11 @@ textarea{width:100%;min-height:90px;background:var(--bg);color:var(--cream);bord
 .kit span{color:var(--muted);font-size:14.5px}
 .cmd{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;font-family:ui-monospace,monospace;font-size:14px}
 .days{margin:0;padding-left:22px}.days li{padding:3px 0}
+.story{margin:26px 0 8px;padding-top:6px}
+.story h2{font-size:22px;color:var(--gold);margin-bottom:12px}
+.story .para{margin:0 0 18px}
+.story p{font-size:18.5px;line-height:1.6;margin:0 0 6px}
+.story strong{color:var(--gold);font-weight:700}
 @media (max-width:820px){
   .app{grid-template-columns:1fr}
   .side{position:fixed;inset:0 20% 0 0;z-index:5;height:100%;transform:translateX(-100%);transition:transform .2s}
@@ -192,18 +197,18 @@ const ICERIK = {
     kazanim: ["Yolumu ve bu eğitimi neden hazırladığımı bilirsin","Takipçi ile müşteri arasındaki farkı anlarsın","Benim yaptığım hatayı tekrarlamazsın"],
     hikaye: [
       ["Nereden başladım?",[
-        "Ben bir diyetisyenim. Özel sektörde çalışıyordum, ama iş yerindeki baskı ve stres beni çok yordu ve o işten ayrıldım.",
-        "Başka bir alanda çalışırken evden de ek gelir elde edebileceğim yolları araştırdım. Yüzümü göstermeden içerik üretip kendi dijital ürünümü satabileceğimi gördüm.",
+        "**Ben bir diyetisyenim.** Özel sektörde çalışıyordum, ama iş yerindeki baskı ve stres beni çok yordu ve o işten ayrıldım.",
+        "Başka bir alanda çalışırken evden de ek gelir elde edebileceğim yolları araştırdım. **Yüzümü göstermeden içerik üretip kendi dijital ürünümü satabileceğimi** gördüm.",
         "Bu eğitimi, aynı yolda olan kişilere yardımcı olmak için hazırladım: yüzünü göstermeden içerik üretmek, kendi dijital ürününü çıkarmak ve onu satışa dönüştürmek isteyenler için."]],
       ["En büyük hatam: yanlış kitleyi çekmek",[
         "Başta sayfamı hızlı büyütmek istedim. Sayfamın konusuyla uyumlu olmayan, sadece ilgi çeken reels'ler ürettim. Bir videom 280.000 kez izlendi ve bana 1.300 takipçi kazandırdı. İşe yaradığını sandım.",
-        "Ama yanlış kitleye düşmüştüm. İlgi çeken kişi ile ürün satın alan kişi aynı kişi değil. Beni izleyenler benim sattığım şeyi aramıyordu.",
+        "Ama **yanlış kitleye düşmüştüm.** **İlgi çeken kişi ile ürün satın alan kişi aynı kişi değil.** Beni izleyenler benim sattığım şeyi aramıyordu.",
         "Bundan ders çıkardım. Bundan sonra reels'lerimi \"ürününü satışa dönüştür\" konusunda hazırlayacağım. Karusellerimi de para kazanmaya yönelik yapacağım: büyük paraya ihtiyaç olduğu efsanesi, 9-5 çalışmanın saatlik karşılığı, küçük başlayabileceğin gerçeği gibi konularda."]],
       ["Neden yüzümü göstermiyorum?",[
-        "Her gün kamera karşısına geçip hazırlanmak istemedim. Yapay zekâ ile bir karakter üretip onu hikâyelere yerleştirmek benim için çok daha pratik ve kolay oldu."]],
+        "**Her gün kamera karşısına geçip hazırlanmak istemedim.** Yapay zekâ ile bir karakter üretip onu hikâyelere yerleştirmek benim için çok daha pratik ve kolay oldu."]],
       ["Şapkalı Madam nasıl doğdu?",[
-        "Karakterimin gizemli bir kadın imajı olmasını istedim. Bu yüzden onu siyah şapkalı ve paltolu yaptım. Karakterin kadın olmasının sebebi, benim de bir kadın olmam.",
-        "Renk tonunu bilinçli seçmedim. Bir görsel ürettiğimde arka planın amber turuncu rengini sevdim. Karakterimi hep o amber turuncu tonundaki mekânla birleştirdim. Hoşuma gitti ve devam ettim."]]
+        "**Karakterimin gizemli bir kadın imajı olmasını istedim.** Bu yüzden onu siyah şapkalı ve paltolu yaptım. Karakterin kadın olmasının sebebi, benim de bir kadın olmam.",
+        "**Renk tonunu bilinçli seçmedim.** Bir görsel ürettiğimde arka planın amber turuncu rengini sevdim. Karakterimi hep o amber turuncu tonundaki mekânla birleştirdim. Hoşuma gitti ve devam ettim."]]
     ],
     gorev: ["Kendi hikâyeni üç cümleyle yaz: ne yaşadın, ne denedin, ne öğrendin","Takipçi ile müşteri arasındaki farkı bir cümleyle yaz"]
   }
@@ -302,6 +307,8 @@ function render(){
 }
 
 
+const fmt = t => esc(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+
 function govde(id){
   const c = ICERIK[id];
   if (!c) return `<div class="box"><h2>Bu derste öğreneceksin</h2><ul><li>Kazanım 1: doldurulacak</li><li>Kazanım 2: doldurulacak</li><li>Kazanım 3: doldurulacak</li></ul></div>
@@ -311,7 +318,7 @@ function govde(id){
   let h = c.taslak ? `<p class="small">Taslak: aşağıda onayını bekleyen metinler var.</p>` : "";
   if (c.kazanim) h += `<div class="box"><h2>Bu derste öğreneceksin</h2>${ul(c.kazanim)}</div>`;
   if (c.giris) h += `<div class="box"><h2>Giriş</h2><p>${esc(c.giris)}</p></div>`;
-  if (c.hikaye) h += c.hikaye.map(x=>`<div class="box"><h2>${esc(x[0])}</h2>${x[1].map(t=>`<p>${esc(t)}</p>`).join("")}</div>`).join("");
+  if (c.hikaye) h += c.hikaye.map(x=>`<section class="story"><h2>${esc(x[0])}</h2>${x[1].map(t=>`<div class="para">${t.split(/(?<=[.!?])\s+/).map(c2=>`<p>${fmt(c2)}</p>`).join("")}</div>`).join("")}</section>`).join("");
   if (c.icinde) h += `<div class="box"><h2>Eğitimin içinde ne var</h2><div class="kit">${c.icinde.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div></div>`;
   if (c.komut) h += `<div class="box"><h2>Claude'a yapıştır</h2><p class="small">Bu komutu kopyalayıp Claude'a yapıştır.</p><pre class="cmd" id="cmd">${esc(c.komut)}</pre><button class="btn ghost" id="cmdcopy">Komutu kopyala</button> <span class="small" id="cmdmsg"></span></div>`;
   if (c.bilmiyorsan) h += `<div class="box"><h2>${esc(c.bilmiyorsan[0])}</h2><p class="small">${esc(c.bilmiyorsan[1])}</p><pre class="cmd" id="cmd2">${esc(c.bilmiyorsan[2])}</pre><button class="btn ghost" id="cmd2copy">Cümleyi kopyala</button> <span class="small" id="cmd2msg"></span></div>`;
