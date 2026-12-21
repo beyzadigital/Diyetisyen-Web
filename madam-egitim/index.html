@@ -154,6 +154,19 @@ textarea{background:#fff7ea;color:var(--ink);border-color:var(--cardline)}
 .av{background:#2a1405}
 .box.tip{border-left:6px solid #e5781f}
 .box.tip strong{color:var(--hd)}
+/* araç kartları ve "Madam diyor ki" */
+.tool{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.6);border:1px solid var(--cardline);border-radius:14px;padding:12px 14px}
+.tool .lt{flex:none;width:38px;height:38px;border-radius:10px;background:#2a1405;color:#ffb23e;display:grid;place-items:center;font-family:var(--display);font-size:20px}
+.tool .tx{flex:1;min-width:0}
+.tool .tx strong{display:block;font-size:17px;color:var(--ink)}
+.tool .tx span{display:block;color:#5b3414;font-size:15px;line-height:1.45;margin:2px 0 8px}
+.chip{display:inline-block;background:#2a1405;color:#ffb23e;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px}
+.mdy{display:flex;gap:14px;align-items:flex-start;margin:6px 4px 16px;padding:14px 16px;background:rgba(28,14,4,.72);border:1px solid rgba(255,178,62,.35);border-radius:16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.mdy .av{flex:none;width:54px;height:54px}
+.mdy small{display:block;font-family:ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;font-size:13px;color:#ffb23e;margin-bottom:4px}
+.mdy p{margin:0;color:#fdecd2;font-size:17px;line-height:1.55}
+.mdy p strong{color:#ffb23e}
+
 /* ana sayfa: krem kartlar */
 .hero{background:var(--card);border-color:var(--cardline);box-shadow:0 10px 28px rgba(0,0,0,.35)}
 .hero h1{color:var(--hd)}.hero p{color:var(--ink2)}
@@ -346,15 +359,14 @@ const ICERIK = {
         "Hepsi ücretli olmak zorunda değil. **Ücretsiz olanlarla başla.**"]]
     ],
     tablo: ["Gerekli araçlar",[
-      ["Claude (yazı ve dosya)","Gönderi metni, karusel yazımı ve karakter bilgi dosyaların için. Dosya açıp çalışan özellikler (Claude Code) ücretli planlarda var. **Pro plan** yeterli: yaklaşık **1.000 TL/ay.** Güncel fiyatı kendin kontrol et."],
-      ["Higgsfield (görsel)","Karakterini ve karusel görsellerini üretmek için. **Starter plan** karusel için yeterli. Kredin biterse 100 ya da 500 kredilik paket alabilirsin. Paket fiyatları dolar üzerinden ve zamanla değişir, güncel fiyatı Higgsfield sitesinden kontrol et."],
-      ["Meta Business Suite (planlama)","Gönderilerini önceden planlar. **Ücretsiz.**"]]],
-    tablo2: ["Ücretsiz destek yöntemleri",[
-      ["Notion (plan)","İçerik takvimin ve haftalık planın için. **Ücretsiz** plan yeterli."],
-      ["Rakip analizi","Konundaki 3-5 sayfaya Instagram'dan bak. En çok ilgi alan gönderilerini Notion tablona yaz. Sonra tabloyu Claude'a yapıştırıp stratejini çıkar. **Ücretsiz.**"],
-      ["Otomatik mesaj","Başlangıçta mesajları elle gönder. Sonra ücretsiz plan sunan bir araç (örneğin ManyChat) deneyebilirsin. Ücretsiz planın sınırlarını kendin kontrol et."]]],
-
-    ipucu: "Önce ücretsiz araçlarla başla. İhtiyaç duydukça ücretli araç ekle. Hepsini aynı gün almak zorunda değilsin.",
+      ["Claude","Çalışanın. Gönderilerini yazar, dosyalarını okur, planlar.","Pro plan, yaklaşık 1.000 TL/ay"],
+      ["Higgsfield","Karakter ve karusel görsellerini üretir.","Starter plan yeterli, krediler ücretli"],
+      ["Meta Business Suite","Gönderilerini önceden planlar.","Ücretsiz"]]],
+    tablo2: ["Ücretsiz destek",[
+      ["Notion","İçerik takvimin ve haftalık planın burada durur.","Ücretsiz plan yeterli"],
+      ["Rakip analizi","3-5 sayfaya bak, en çok ilgi alanları Notion tablona yaz. Claude'a yapıştır, stratejini çıkarsın.","Ücretsiz"],
+      ["Otomatik mesaj","Önce mesajları elle gönder. Sonra ücretsiz planı olan bir araç dene (örneğin ManyChat).","Planın sınırını kontrol et"]]],
+    ipucu: "Önce ücretsiz araçlarla başla. Sadece seni **gerçekten yavaşlatan** şey için ödeme yap.",
     gorev: ["Kullanacağın araçların listesini yaz","Her birinin aylık maliyetini topla","Şimdilik almayacağın araçları ayır"]
   },
   "0-7": {
@@ -489,9 +501,9 @@ function govde(id){
   if (c.kazanim) h += `<div class="box"><h2>Bu derste öğreneceksin</h2>${ul(c.kazanim)}</div>`;
   if (c.giris) h += `<div class="box"><h2>Giriş</h2><p>${esc(c.giris)}</p></div>`;
   if (c.hikaye) h += c.hikaye.map(x=>`<section class="story"><h2>${esc(x[0])}</h2>${x[2]?`<img class="sheet" src="${x[2]}" alt="Şapkalı Madam karakter sayfası">`:""}${x[1].map(t=>`<div class="para">${t.split(/(?<=[.!?])\s+/).map(c2=>`<p>${fmt(c2)}</p>`).join("")}</div>`).join("")}${x[3]?`<div class="stepl">${x[3].map((y,i)=>`<div class="stepc"><b>${i+1}</b><span><strong>${esc(y[0])}</strong><br>${fmt(y[1])}</span></div>`).join("")}</div>`:""}</section>`).join("");
-  if (c.tablo) h += `<div class="box"><h2>${esc(c.tablo[0])}</h2><div class="stepl">${c.tablo[1].map(r=>`<div class="stepc"><span><strong>${esc(r[0])}</strong><br>${fmt(r[1])}</span></div>`).join("")}</div></div>`;
-  if (c.tablo2) h += `<div class="box"><h2>${esc(c.tablo2[0])}</h2><div class="stepl">${c.tablo2[1].map(r=>`<div class="stepc"><span><strong>${esc(r[0])}</strong><br>${fmt(r[1])}</span></div>`).join("")}</div></div>`;
-  if (c.ipucu) h += `<div class="box tip"><h2>İpucu</h2><p>${fmt(c.ipucu)}</p></div>`;
+  if (c.tablo) h += `<div class="box"><h2>${esc(c.tablo[0])}</h2><div class="stepl">${c.tablo[1].map(r=>r[2]?`<div class="tool"><div class="lt">${esc(r[0][0])}</div><div class="tx"><strong>${esc(r[0])}</strong><span>${fmt(r[1])}</span><em class="chip" style="font-style:normal">${esc(r[2])}</em></div></div>`:`<div class="stepc"><span><strong>${esc(r[0])}</strong><br>${fmt(r[1])}</span></div>`).join("")}</div></div>`;
+  if (c.tablo2) h += `<div class="box"><h2>${esc(c.tablo2[0])}</h2><div class="stepl">${c.tablo2[1].map(r=>r[2]?`<div class="tool"><div class="lt">${esc(r[0][0])}</div><div class="tx"><strong>${esc(r[0])}</strong><span>${fmt(r[1])}</span><em class="chip" style="font-style:normal">${esc(r[2])}</em></div></div>`:`<div class="stepc"><span><strong>${esc(r[0])}</strong><br>${fmt(r[1])}</span></div>`).join("")}</div></div>`;
+  if (c.ipucu) h += `<div class="mdy">${HAT}<div><small>Madam diyor ki</small><p>${fmt(c.ipucu)}</p></div></div>`;
   if (c.icinde) h += `<div class="box"><h2>Eğitimin içinde ne var</h2><div class="kit">${c.icinde.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div></div>`;
   if (c.komut) h += `<div class="box"><h2>Claude'a yapıştır</h2><p class="small">Bu komutu kopyalayıp Claude'a yapıştır.</p><pre class="cmd" id="cmd">${esc(c.komut)}</pre><button class="btn ghost" id="cmdcopy">Komutu kopyala</button> <span class="small" id="cmdmsg"></span></div>`;
   if (c.bilmiyorsan) h += `<div class="box"><h2>${esc(c.bilmiyorsan[0])}</h2><p class="small">${esc(c.bilmiyorsan[1])}</p><pre class="cmd" id="cmd2">${esc(c.bilmiyorsan[2])}</pre><button class="btn ghost" id="cmd2copy">Cümleyi kopyala</button> <span class="small" id="cmd2msg"></span></div>`;
