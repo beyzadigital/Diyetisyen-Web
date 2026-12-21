@@ -18,7 +18,8 @@
 }
 *{box-sizing:border-box}
 html{background:var(--bg)}
-body{background:radial-gradient(ellipse 120% 60% at 50% 0,#9a4a12 0,#5a2a0b 30%,rgba(28,14,4,0) 75%),var(--bg);background-repeat:no-repeat;min-height:100vh}
+body{background:transparent;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(20,9,3,.22),rgba(20,9,3,.42)),url(arkaplan.jpg) center/cover no-repeat}
 html,body{margin:0;color:var(--cream);font-family:var(--body);font-size:16px;line-height:1.55}
 h1,h2,h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0;text-wrap:balance;line-height:1.15}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -151,6 +152,13 @@ textarea{background:#fff7ea;color:var(--ink);border-color:var(--cardline)}
 .box .btn.ghost{color:var(--ink);border-color:var(--hd)}
 .crumb{display:inline-block;background:#e98c2b;color:#2a1204;padding:6px 12px;border-radius:6px}
 .av{background:#2a1405}
+/* ana sayfa: krem kartlar */
+.hero{background:var(--card);border-color:var(--cardline);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.hero h1{color:var(--hd)}.hero p{color:var(--ink2)}
+.stat,.mcard{background:var(--card);color:var(--ink);border-color:var(--cardline);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.stat b{color:var(--hd)}.mcard h3{color:var(--hd)}
+.pill{background:rgba(255,255,255,.6);border-color:var(--cardline);color:var(--ink)}
+.pill.kalsin{color:#2f6b1c;border-color:#2f6b1c}.pill.degissin{color:#b3361a;border-color:#b3361a}
 @media (prefers-reduced-motion:reduce){.side{transition:none}}
 </style>
 </head>
