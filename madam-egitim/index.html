@@ -242,7 +242,7 @@ const MODS = [
     ["0-7","Çalışanını işe al: Claude yapar, sen onaylarsın","Video"],
     ["0-8","Marka beynin: karakter dosyası","Video"],
     ["0-9","Araçları bağla (görsel, planlama, ölçüm)","Video"],
-    ["0-10","AI'ı dürüst tut: uydurma bilgiye karşı kurallar","Slayt"]
+    ["0-10","Claude'u dürüst yap: sadece \"güzel olmuş\" demesin","Slayt"]
   ]},
   {id:"m1", t:"Tek ürün, tek değişim", l:[
     ["1-1","Tek sorun, tek kişi: ürünü kime satacaksın?","Yazı"],
@@ -476,6 +476,30 @@ const ICERIK = {
     komut: "Higgsfield hesabımdaki kredi bakiyemi göster.",
     ipucu: "Cevap gelmediyse bağlantı kopmuştur. Bağlayıcıyı **kaldırıp yeniden ekle.**",
     gorev: ["Higgsfield'ı Claude'a bağla","Bakiye komutuyla bağlantıyı test et","Claude'dan karakter.md'yi okuyup bir görsel iste"]
+  },
+  "0-10": {
+    taslak: true,
+    kazanim: ["Claude'dan dürüst eleştiri istersin","Gönderindeki en zayıf iki cümleyi bulursun","Neyin kalacağına kendin karar verirsin"],
+    hikaye: [
+      ["Claude fazla nazik olabilir",[
+        "\"Güzel mi?\" diye sorarsan **\"evet\"** diyebilir.",
+        "Sen ise **doğruyu söyleyen** bir çalışan istiyorsun."]],
+      ["Zor soruyu sor",[
+        "Claude **sorduğun soruya** cevap verir. O yüzden zor soruyu sor."],
+       null,
+       [["Neresi zayıf?","Gönderinin **en zayıf yerlerini** göstersin."],
+        ["Yabancı ne anlamaz?","Seni tanımayan biri **neyi anlamaz?**"],
+        ["Neyi çıkarırdın?","Gönderiden **neyi silmesi** gerekir?"]]],
+      ["Komut bunu senin yerine yapar",[
+        "Aşağıdaki komut Claude'a **nazik değil, dürüst** olmasını söyler.",
+        "Bir yabancının gönderiyi **neden kaydırıp geçtiğini** sorar.",
+        "**En zayıf 2 cümleyi** yeniden yazdırır."]],
+      ["Karar sende",[
+        "Claude önerir. **Neyin kalacağına sen karar verirsin.**"]]
+    ],
+    komut: "Nazik değil, dürüst ol. İşte [kitlem] için yazdığım gönderi:\n[gönderini buraya yapıştır]\nBir yabancı bu gönderiyi neden kaydırıp geçer? En zayıf 2 cümleyi söyle ve yeniden yaz. Neyin iyi olduğunu anlatma.",
+    ipucu: "Claude'a **\"güzel mi?\"** diye sorma. **\"Neresi zayıf?\"** diye sor.",
+    gorev: ["Bir gönderini dürüst kontrole sok","En zayıf 2 cümleyi düzelt"]
   }
 };
 
