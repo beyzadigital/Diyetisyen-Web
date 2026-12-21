@@ -186,6 +186,22 @@ const ICERIK = {
     bilmiyorsan: ["Henüz karar vermedin mi? Claude'a söyle.","Bir alanı doldurmayı bilmiyorsan boş bırakma. Şu cümleyi yapıştır:","Bunu henüz kararlaştırmadım. Uydurma, bana sorular sorarak karar vermeme yardım et."],
     adimlar: ["Ürünü kime satacağını seç","Ürün fikrini seç ve test et","Karakterini oluştur","İlk 3 gönderiyi hazırla","Ürünü PDF olarak yaz","Shopier mağazanı aç","İlk satış çağrını paylaş"],
     gorev: ["Eğitimin sonunda ulaşmak istediğin tek hedefi bir cümleyle yaz","Hazır malzemelerin yerini not et","Her gün eğitime ayıracağın saati belirle"]
+  },
+  "0-2": {
+    taslak: true,
+    kazanim: ["Yolumu ve bu eğitimi neden hazırladığımı bilirsin","Takipçi ile müşteri arasındaki farkı anlarsın","Benim yaptığım hatayı tekrarlamazsın"],
+    hikaye: [
+      ["Nereden başladım?",[
+        "Ben bir diyetisyenim. Özel sektörde çalışıyordum, ama iş yerindeki baskı ve stres beni çok yordu ve o işten ayrıldım.",
+        "Başka bir alanda çalışırken evden de ek gelir elde edebileceğim yolları araştırdım. Yüzümü göstermeden içerik üretip kendi dijital ürünümü satabileceğimi gördüm.",
+        "Bu eğitimi, aynı yolda olan kişilere yardımcı olmak için hazırladım: yüzünü göstermeden içerik üretmek, kendi dijital ürününü çıkarmak ve onu satışa dönüştürmek isteyenler için."]],
+      ["En büyük hatam: yanlış kitleyi çekmek",[
+        "Başta sayfamı hızlı büyütmek istedim. Sayfamın konusuyla uyumlu olmayan, sadece ilgi çeken reels'ler ürettim. Bir videom 280.000 kez izlendi ve bana 1.300 takipçi kazandırdı. İşe yaradığını sandım.",
+        "Ama yanlış kitleye düşmüştüm. İlgi çeken kişi ile ürün satın alan kişi aynı kişi değil. Beni izleyenler benim sattığım şeyi aramıyordu.",
+        "Bundan ders çıkardım. Bundan sonra reels'lerimi \"ürününü satışa dönüştür\" konusunda hazırlayacağım. Karusellerimi de para kazanmaya yönelik yapacağım: büyük paraya ihtiyaç olduğu efsanesi, 9-5 çalışmanın saatlik karşılığı, küçük başlayabileceğin gerçeği gibi konularda."]],
+      ["Şapkalı Madam nasıl doğdu?",["Bu bölüm birazdan yazılacak."]]
+    ],
+    gorev: ["Kendi hikâyeni üç cümleyle yaz: ne yaşadın, ne denedin, ne öğrendin","Takipçi ile müşteri arasındaki farkı bir cümleyle yaz"]
   }
 };
 
@@ -287,14 +303,17 @@ function govde(id){
   if (!c) return `<div class="box"><h2>Bu derste öğreneceksin</h2><ul><li>Kazanım 1: doldurulacak</li><li>Kazanım 2: doldurulacak</li><li>Kazanım 3: doldurulacak</li></ul></div>
       <div class="box"><h2>Ders metni</h2><p class="todo">Bu alana senin anlatımın gelecek.</p></div>
       <div class="box"><h2>Görev</h2><p class="todo">Öğrencinin bu derste yapacağı tek iş burada yazacak.</p></div>`;
-  return `${c.taslak?`<p class="small">Taslak: aşağıda onayını bekleyen metinler var.</p>`:""}
-    <div class="box"><h2>Bu derste öğreneceksin</h2><ul class="plain">${c.kazanim.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
-    <div class="box"><h2>Giriş</h2><p>${esc(c.giris)}</p></div>
-    <div class="box"><h2>Eğitimin içinde ne var</h2><div class="kit">${c.icinde.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div></div>
-    <div class="box"><h2>Claude'a yapıştır</h2><p class="small">Bu komutu kopyalayıp Claude'a yapıştır.</p><pre class="cmd" id="cmd">${esc(c.komut)}</pre><button class="btn ghost" id="cmdcopy">Komutu kopyala</button> <span class="small" id="cmdmsg"></span></div>
-    ${c.bilmiyorsan?`<div class="box"><h2>${esc(c.bilmiyorsan[0])}</h2><p class="small">${esc(c.bilmiyorsan[1])}</p><pre class="cmd" id="cmd2">${esc(c.bilmiyorsan[2])}</pre><button class="btn ghost" id="cmd2copy">Cümleyi kopyala</button> <span class="small" id="cmd2msg"></span></div>`:""}
-    <div class="box"><h2>İlk 7 gün</h2><ol class="days">${c.adimlar.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
-    <div class="box"><h2>Görev</h2><ul class="plain">${c.gorev.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
+  const ul = a => `<ul class="plain">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  let h = c.taslak ? `<p class="small">Taslak: aşağıda onayını bekleyen metinler var.</p>` : "";
+  if (c.kazanim) h += `<div class="box"><h2>Bu derste öğreneceksin</h2>${ul(c.kazanim)}</div>`;
+  if (c.giris) h += `<div class="box"><h2>Giriş</h2><p>${esc(c.giris)}</p></div>`;
+  if (c.hikaye) h += c.hikaye.map(x=>`<div class="box"><h2>${esc(x[0])}</h2>${x[1].map(t=>`<p>${esc(t)}</p>`).join("")}</div>`).join("");
+  if (c.icinde) h += `<div class="box"><h2>Eğitimin içinde ne var</h2><div class="kit">${c.icinde.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div></div>`;
+  if (c.komut) h += `<div class="box"><h2>Claude'a yapıştır</h2><p class="small">Bu komutu kopyalayıp Claude'a yapıştır.</p><pre class="cmd" id="cmd">${esc(c.komut)}</pre><button class="btn ghost" id="cmdcopy">Komutu kopyala</button> <span class="small" id="cmdmsg"></span></div>`;
+  if (c.bilmiyorsan) h += `<div class="box"><h2>${esc(c.bilmiyorsan[0])}</h2><p class="small">${esc(c.bilmiyorsan[1])}</p><pre class="cmd" id="cmd2">${esc(c.bilmiyorsan[2])}</pre><button class="btn ghost" id="cmd2copy">Cümleyi kopyala</button> <span class="small" id="cmd2msg"></span></div>`;
+  if (c.adimlar) h += `<div class="box"><h2>İlk 7 gün</h2><ol class="days">${c.adimlar.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`;
+  if (c.gorev) h += `<div class="box"><h2>Görev</h2>${ul(c.gorev)}</div>`;
+  return h;
 }
 
 function copySummary(){
