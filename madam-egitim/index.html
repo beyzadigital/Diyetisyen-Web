@@ -183,6 +183,7 @@ const ICERIK = {
       ["Ürün PDF şablonu","İlk dijital ürününü içine yazıp PDF'e çevireceğin şablon."]
     ],
     komut: "Ben yüzümü göstermeden evden içerik üretip kendi dijital ürünümü satmak istiyorum. Bana tek tek 3 soru sor. Cevaplarıma göre bana uygun bir ürün fikri ve bu ürünü alacak tek bir kişi öner.",
+    bilmiyorsan: ["Henüz karar vermedin mi? Claude'a söyle.","Bir alanı doldurmayı bilmiyorsan boş bırakma. Şu cümleyi yapıştır:","Bunu henüz kararlaştırmadım. Uydurma, bana sorular sorarak karar vermeme yardım et."],
     adimlar: ["Ürünü kime satacağını seç","Ürün fikrini seç ve test et","Karakterini oluştur","İlk 3 gönderiyi hazırla","Ürünü PDF olarak yaz","Shopier mağazanı aç","İlk satış çağrını paylaş"],
     gorev: ["Eğitimin sonunda ulaşmak istediğin tek hedefi bir cümleyle yaz","Hazır malzemelerin yerini not et","Her gün eğitime ayıracağın saati belirle"]
   }
@@ -273,6 +274,7 @@ function render(){
     v.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { S.rev[id] = Object.assign({n:""}, S.rev[id], {s:b.dataset.s}); save(); render(); });
     $("#note").oninput = e => { S.rev[id] = Object.assign({s:""}, S.rev[id], {n:e.target.value}); save(); };
     const cc = $("#cmdcopy"); if (cc) cc.onclick = () => { try { navigator.clipboard.writeText($("#cmd").textContent).then(() => { $("#cmdmsg").textContent = "Kopyalandı."; }, () => { $("#cmdmsg").textContent = "Kopyalanamadı."; }); } catch(e) { $("#cmdmsg").textContent = "Kopyalanamadı."; } };
+    const c2 = $("#cmd2copy"); if (c2) c2.onclick = () => { try { navigator.clipboard.writeText($("#cmd2").textContent).then(() => { $("#cmd2msg").textContent = "Kopyalandı."; }, () => { $("#cmd2msg").textContent = "Kopyalanamadı."; }); } catch(e) { $("#cmd2msg").textContent = "Kopyalanamadı."; } };
     $("#done").onclick = () => { S.done[id] = !S.done[id]; save(); render(); };
   }
   $("#mb").onclick = () => $("#side").classList.toggle("open");
@@ -290,6 +292,7 @@ function govde(id){
     <div class="box"><h2>Giriş</h2><p>${esc(c.giris)}</p></div>
     <div class="box"><h2>Eğitimin içinde ne var</h2><div class="kit">${c.icinde.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div></div>
     <div class="box"><h2>Claude'a yapıştır</h2><p class="small">Bu komutu kopyalayıp Claude'a yapıştır.</p><pre class="cmd" id="cmd">${esc(c.komut)}</pre><button class="btn ghost" id="cmdcopy">Komutu kopyala</button> <span class="small" id="cmdmsg"></span></div>
+    ${c.bilmiyorsan?`<div class="box"><h2>${esc(c.bilmiyorsan[0])}</h2><p class="small">${esc(c.bilmiyorsan[1])}</p><pre class="cmd" id="cmd2">${esc(c.bilmiyorsan[2])}</pre><button class="btn ghost" id="cmd2copy">Cümleyi kopyala</button> <span class="small" id="cmd2msg"></span></div>`:""}
     <div class="box"><h2>İlk 7 gün</h2><ol class="days">${c.adimlar.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
     <div class="box"><h2>Görev</h2><ul class="plain">${c.gorev.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
 }
