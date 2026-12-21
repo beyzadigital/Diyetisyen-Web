@@ -91,6 +91,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 textarea{width:100%;min-height:90px;background:var(--bg);color:var(--cream);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;resize:vertical}
 .nav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:18px}
 
+.plain{font-style:normal!important;color:var(--cream)!important;margin:0;padding-left:20px}
+.kit{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.kit div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
+.kit b{display:block;color:var(--gold);font-family:var(--display);text-transform:uppercase;margin-bottom:4px}
+.kit span{color:var(--muted);font-size:14.5px}
+.cmd{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;font-family:ui-monospace,monospace;font-size:14px}
+.days{margin:0;padding-left:22px}.days li{padding:3px 0}
 @media (max-width:820px){
   .app{grid-template-columns:1fr}
   .side{position:fixed;inset:0 20% 0 0;z-index:5;height:100%;transform:translateX(-100%);transition:transform .2s}
@@ -163,6 +170,24 @@ const MODS = [
   ]}
 ];
 
+
+/* ---------- Ders içerikleri (onaylanan metinler buraya işlenir) ---------- */
+const ICERIK = {
+  "0-1": {
+    taslak: true,
+    kazanim: ["Eğitimin 5 modülde nasıl ilerlediğini bilirsin","İlk 7 günde ne yapacağını bilirsin","Eğitimle birlikte hangi hazır malzemeleri alacağını bilirsin"],
+    giris: "Hoş geldin! Bu eğitimde yüzünü göstermeden, kendi karakterinle içerik üretmeyi ve kendi dijital ürününü satmayı öğreneceksin. 5 modül var. Dersleri sırayla yap, atlama. Her dersin sonunda küçük bir görev var. Görevi yaptıktan sonra sonraki derse geç.",
+    icinde: [
+      ["Karakter oluşturma komutları","Karakterini tarif eden ve her görselde aynı yüzü koruyan hazır komutlar."],
+      ["Post şablonları","Karusel ve gönderi türleri için doldurulacak hazır şablonlar."],
+      ["Ürün PDF şablonu","İlk dijital ürününü içine yazıp PDF'e çevireceğin şablon."]
+    ],
+    komut: "Ben yüzümü göstermeden evden içerik üretip kendi dijital ürünümü satmak istiyorum. Bana tek tek 3 soru sor. Cevaplarıma göre bana uygun bir ürün fikri ve bu ürünü alacak tek bir kişi öner.",
+    adimlar: ["Ürünü kime satacağını seç","Ürün fikrini seç ve test et","Karakterini oluştur","İlk 3 gönderiyi hazırla","Ürünü PDF olarak yaz","Shopier mağazanı aç","İlk satış çağrını paylaş"],
+    gorev: ["Eğitimin sonunda ulaşmak istediğin tek hedefi bir cümleyle yaz","Hazır malzemelerin yerini not et","Her gün eğitime ayıracağın saati belirle"]
+  }
+};
+
 /* ---------- Durum ---------- */
 const KEY = "madam-egitim-v1";
 let S = {unlocked:false, done:{}, rev:{}};
@@ -234,9 +259,7 @@ function render(){
     v.innerHTML = `${menu}<div class="crumb">${esc(L.mod.t)} · Ders ${esc(L.id)}</div>
       <div class="lh"><h1>${esc(L.title)}</h1><span class="chip">${esc(L.type)}</span></div>
       <div class="video"><div>${HAT}<p>Video buraya gelecek</p></div></div>
-      <div class="box"><h2>Bu derste öğreneceksin</h2><ul><li>Kazanım 1: doldurulacak</li><li>Kazanım 2: doldurulacak</li><li>Kazanım 3: doldurulacak</li></ul></div>
-      <div class="box"><h2>Ders metni</h2><p class="todo">Bu alana senin anlatımın gelecek. Onayladığın bilgilerle dolduracağım.</p></div>
-      <div class="box"><h2>Görev</h2><p class="todo">Öğrencinin bu derste yapacağı tek iş burada yazacak.</p></div>
+      ${govde(id)}
       <div class="box review"><h2>Senin onayın</h2>
         <div class="seg" role="group" aria-label="Onay durumu">
           <button class="kalsin" aria-pressed="${r.s==="kalsin"}" data-s="kalsin">Kalsın</button>
@@ -249,10 +272,26 @@ function render(){
         <div>${next?`<a class="btn" style="text-decoration:none;display:inline-block" href="#d-${next.id}">Sonraki →</a>`:""}</div></div>`;
     v.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { S.rev[id] = Object.assign({n:""}, S.rev[id], {s:b.dataset.s}); save(); render(); });
     $("#note").oninput = e => { S.rev[id] = Object.assign({s:""}, S.rev[id], {n:e.target.value}); save(); };
+    const cc = $("#cmdcopy"); if (cc) cc.onclick = () => { try { navigator.clipboard.writeText($("#cmd").textContent).then(() => { $("#cmdmsg").textContent = "Kopyalandı."; }, () => { $("#cmdmsg").textContent = "Kopyalanamadı."; }); } catch(e) { $("#cmdmsg").textContent = "Kopyalanamadı."; } };
     $("#done").onclick = () => { S.done[id] = !S.done[id]; save(); render(); };
   }
   $("#mb").onclick = () => $("#side").classList.toggle("open");
   scrollTo(0,0);
+}
+
+
+function govde(id){
+  const c = ICERIK[id];
+  if (!c) return `<div class="box"><h2>Bu derste öğreneceksin</h2><ul><li>Kazanım 1: doldurulacak</li><li>Kazanım 2: doldurulacak</li><li>Kazanım 3: doldurulacak</li></ul></div>
+      <div class="box"><h2>Ders metni</h2><p class="todo">Bu alana senin anlatımın gelecek.</p></div>
+      <div class="box"><h2>Görev</h2><p class="todo">Öğrencinin bu derste yapacağı tek iş burada yazacak.</p></div>`;
+  return `${c.taslak?`<p class="small">Taslak: aşağıda onayını bekleyen metinler var.</p>`:""}
+    <div class="box"><h2>Bu derste öğreneceksin</h2><ul class="plain">${c.kazanim.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="box"><h2>Giriş</h2><p>${esc(c.giris)}</p></div>
+    <div class="box"><h2>Eğitimin içinde ne var</h2><div class="kit">${c.icinde.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div></div>
+    <div class="box"><h2>Claude'a yapıştır</h2><p class="small">Bu komutu kopyalayıp Claude'a yapıştır.</p><pre class="cmd" id="cmd">${esc(c.komut)}</pre><button class="btn ghost" id="cmdcopy">Komutu kopyala</button> <span class="small" id="cmdmsg"></span></div>
+    <div class="box"><h2>İlk 7 gün</h2><ol class="days">${c.adimlar.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
+    <div class="box"><h2>Görev</h2><ul class="plain">${c.gorev.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
 }
 
 function copySummary(){
