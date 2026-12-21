@@ -200,8 +200,12 @@ textarea{background:#fff7ea;color:var(--ink);border-color:var(--cardline)}
 .tool .lt{box-shadow:0 3px 0 #0e0500}
 .tool .lt.lg{box-shadow:inset 0 2px 0 #fff,0 3px 0 #cf9857}
 .av{box-shadow:0 4px 0 rgba(0,0,0,.5),0 0 18px rgba(255,160,50,.4)}
-.stepc{background:none!important;border:0!important;box-shadow:none!important;padding:2px 0!important}
-.stepl{gap:14px}
+.stepl{gap:16px}
+/* maddeli bölümlerde bej büyük kart yok: beyaz maddeler doğrudan zeminde */
+.box:has(>.stepl),.story:has(>.stepl){background:none!important;border:0!important;box-shadow:none!important;padding:4px 2px!important}
+.box:has(>.stepl) h2,.story:has(>.stepl) h2{color:#ffb23e}
+.box:has(>.stepl) p,.story:has(>.stepl) p{color:#fdecd2}
+.box:has(>.stepl) p strong,.story:has(>.stepl) p strong{color:#ffb23e}
 </style>
 </head>
 <body>
