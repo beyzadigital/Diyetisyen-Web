@@ -397,6 +397,27 @@ const ICERIK = {
     komut: "Bu klasörde karakter.md adında bir dosya aç. İçine aşağıdaki karakter tarifini aynen yaz. Bundan sonra her görsel istediğimde önce karakter.md dosyasını oku ve karakteri bu tarife göre çiz. Bilmediğin bir şeyi uydurma, bana sor.\n\nKarakter tarifi: [karakterini buraya yaz]",
     ipucu: "Karakter bozulursa dosyayı değiştirme. Claude'a sadece **\"karakter.md dosyasını yeniden oku\"** de.",
     gorev: ["Claude için bir klasör aç","Karakter tarifini yazıp karakter.md olarak kaydettir","Claude'dan bir görsel iste ve karakterin aynı kaldığını kontrol et"]
+  },
+  "0-8": {
+    taslak: true,
+    kazanim: ["Higgsfield'ı Claude'a bağlarsın","Bağlantının çalıştığını test edersin","Planlama ve ölçüm için neyi nerede tutacağını bilirsin"],
+    hikaye: [
+      ["Claude görsel üretsin",[
+        "Higgsfield'ı Claude'a bağlarsan **görsel işini Claude'dan** istersin.",
+        "Karakter dosyan (karakter.md) da burada işe yarar: Claude **önce onu okur,** sonra görseli üretir."],
+       null,
+       [["Bağlayıcıları aç","Claude'un ayarlarında bağlayıcılar (connectors) bölümüne gir."],
+        ["Higgsfield'ı ekle","Listeden Higgsfield'ı seç, hesabınla giriş yap, izin ver."],
+        ["Bağlantıyı test et","Claude'a bakiyeni sor. Cevap verirse bağlantı **çalışıyor.**"]]],
+      ["Planlama ve ölçüm",[
+        "Bunlar için **ek bağlantı şart değil.** Ücretsiz başla."],
+       null,
+       [["Planlama","Gönderileri Meta Business Suite'te planla."],
+        ["Ölçüm","0-4'teki 4 sayıyı (izlenme, yorum, mesaj, satın alma) Notion tablona yaz."]]]
+    ],
+    komut: "Higgsfield hesabımdaki kredi bakiyemi göster.",
+    ipucu: "Cevap gelmediyse bağlantı kopmuştur. Bağlayıcıyı **kaldırıp yeniden ekle.**",
+    gorev: ["Higgsfield'ı Claude'a bağla","Bakiye komutuyla bağlantıyı test et","Claude'dan karakter.md'yi okuyup bir görsel iste"]
   }
 };
 
