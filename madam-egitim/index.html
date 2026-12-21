@@ -37,8 +37,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .err{color:var(--warn);min-height:1.4em;margin-top:8px;font-size:14px}
 
 /* iskelet */
-.app{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:100vh}
-.side{background:var(--panel);border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
 .brand{display:flex;gap:10px;align-items:center;margin-bottom:14px;text-decoration:none;color:inherit}
 .brand svg{width:46px;height:auto;flex:none}
 .brand b{font-family:var(--display);font-size:20px;color:var(--gold);text-transform:uppercase;display:block;line-height:1.1}
@@ -53,8 +51,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lnk.on{background:var(--panel2);box-shadow:inset 3px 0 0 var(--gold)}
 .dot{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--line);margin-top:3px}
 .dot.done{background:var(--ok);border-color:var(--ok)}
-.main{padding:28px clamp(16px,4vw,48px) 64px;max-width:980px;width:100%}
-.menu{display:none}
 
 /* ana sayfa */
 .hero{background:linear-gradient(135deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
@@ -105,12 +101,32 @@ textarea{width:100%;min-height:90px;background:var(--bg);color:var(--cream);bord
 .story .para{margin:0 0 14px}.story .para:last-child{margin-bottom:0}
 .story p{font-size:17px;line-height:1.6;margin:0 0 4px}
 .story strong{color:var(--gold);font-weight:700}
-@media (max-width:820px){
-  .app{grid-template-columns:1fr}
-  .side{position:fixed;inset:0 20% 0 0;z-index:5;height:100%;transform:translateX(-100%);transition:transform .2s}
-  .side.open{transform:none}
-  .menu{display:inline-block;margin-bottom:14px}
-}
+/* uygulama düzeni: üst çubuk, açılır menü, alt eylem çubuğu */
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:rgba(28,14,4,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.ib{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(66,32,10,.6);display:grid;place-items:center;font-size:22px;line-height:1}
+.tb{display:flex;align-items:center;gap:10px;color:var(--gold);font-family:var(--display);font-size:20px;text-transform:uppercase;text-decoration:none}
+.tb svg{width:42px;height:auto}
+.pc{min-width:46px;text-align:right;color:var(--gold);font-weight:800}
+.side{position:fixed;top:0;left:0;bottom:0;width:min(88vw,350px);z-index:30;background:#241006;border-right:1px solid var(--line);padding:18px 14px;overflow-y:auto;transform:translateX(-105%);transition:transform .22s;box-shadow:10px 0 40px rgba(0,0,0,.5)}
+.side.open{transform:none}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:none}.scrim.on{display:block}
+.main{max-width:760px;margin:0 auto;padding:20px 16px 130px}
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 55%,rgba(28,14,4,0))}
+.bottom div{max-width:760px;margin:0 auto;display:flex;gap:10px}
+.bottom .btn{flex:1;text-align:center;text-decoration:none;padding:14px 12px;border-radius:14px}
+.bottom .btn.sm{flex:0 0 54px}
+.box,.story{border-radius:20px;background:rgba(66,32,10,.5);border-color:rgba(255,178,62,.22);box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.lh h1{font-size:clamp(28px,7vw,40px)}
+.stepl{display:grid;gap:10px}
+.stepc{display:flex;gap:12px;align-items:center;background:rgba(28,14,4,.55);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.stepc b{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(255,178,62,.16);color:var(--gold);display:grid;place-items:center;font-family:var(--display)}
+.stepc span{font-size:16.5px}
+.cnt{float:right;color:var(--muted);font-family:var(--body);font-size:14px}
+.chk{display:flex;gap:12px;align-items:flex-start;background:rgba(28,14,4,.55);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.chk input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--gold);background:transparent;margin:0;display:grid;place-items:center}
+.chk input:checked{background:var(--gold)}
+.chk input:checked::after{content:"✓";color:#2a1204;font-weight:900;font-size:16px;line-height:1}
+.chk span{font-size:16.5px}
 @media (prefers-reduced-motion:reduce){.side{transition:none}}
 </style>
 </head>
@@ -218,7 +234,7 @@ const ICERIK = {
 
 /* ---------- Durum ---------- */
 const KEY = "madam-egitim-v1";
-let S = {unlocked:false, done:{}, rev:{}};
+let S = {unlocked:false, done:{}, rev:{}, chk:{}};
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
 
@@ -248,9 +264,13 @@ function gate(){
 
 /* ---------- Ana yapı ---------- */
 function start(){
-  $("#root").innerHTML = `<div class="app"><aside class="side" id="side"></aside><main class="main" id="view"></main></div>`;
+  $("#root").innerHTML = `<header class="top"><button class="ib" id="mb" aria-label="Menü">☰</button><a class="tb" href="#ana">${HAT}<span>${esc(AYAR.ad)}</span></a><span class="pc" id="pc">%0</span></header>
+    <div class="scrim" id="scrim"></div><aside class="side" id="side"></aside><main class="main" id="view"></main><nav class="bottom" id="bottom"></nav>`;
+  $("#mb").onclick = () => toggleMenu();
+  $("#scrim").onclick = () => toggleMenu(false);
   render();
 }
+function toggleMenu(on){ const o = on === undefined ? !$("#side").classList.contains("open") : on; $("#side").classList.toggle("open", o); $("#scrim").classList.toggle("on", o); }
 function pct(){ return Math.round(Object.values(S.done).filter(Boolean).length / ALL.length * 100); }
 
 function renderSide(cur){
@@ -259,7 +279,7 @@ function renderSide(cur){
     <div class="small">İlerleme: %${p}</div><div class="bar"><i style="width:${p}%"></i></div>
     ${MODS.map(m => `<div class="mod"><h3>${esc(m.t)}</h3>${m.l.map(x =>
       `<a class="lnk ${cur===x[0]?"on":""}" href="#d-${x[0]}"><span class="dot ${S.done[x[0]]?"done":""}"></span><span>${esc(x[1])}</span></a>`).join("")}</div>`).join("")}`;
-  $("#side").classList.remove("open");
+  $("#pc").textContent = "%" + p; toggleMenu(false);
 }
 
 function revPill(id){
@@ -269,7 +289,7 @@ function revPill(id){
 
 function render(){
   const id = route(); renderSide(id);
-  const v = $("#view"); const menu = `<button class="btn ghost menu" id="mb">☰ Menü</button>`;
+  const v = $("#view"); const menu = "";
   if (!id || !byId(id)) {
     const kalsin = ALL.filter(x => S.rev[x.id]?.s === "kalsin").length;
     const degissin = ALL.filter(x => S.rev[x.id]?.s === "degissin").length;
@@ -280,7 +300,7 @@ function render(){
       <div class="mgrid">${MODS.map(m => `<div class="mcard"><h3>${esc(m.t)}</h3><div class="pills">${m.l.map(x =>
         `<a class="pill" style="text-decoration:none" href="#d-${x[0]}">${x[0]} · ${esc(x[1].length>34?x[1].slice(0,33)+"…":x[1])}</a>`).join("")}</div></div>`).join("")}</div>
       <div class="nav"><button class="btn" id="copy">Onay özetini kopyala</button><span class="small" id="cmsg"></span></div>`;
-    $("#copy").onclick = copySummary;
+    $("#copy").onclick = copySummary; $("#bottom").innerHTML = "";
   } else {
     const L = byId(id), i = ALL.indexOf(L), prev = ALL[i-1], next = ALL[i+1];
     const r = S.rev[id] || {s:"", n:""};
@@ -294,17 +314,16 @@ function render(){
           <button class="degissin" aria-pressed="${r.s==="degissin"}" data-s="degissin">Değişsin</button>
           <button class="bos" aria-pressed="${!r.s}" data-s="">Henüz bakmadım</button></div>
         <label class="small" for="note">Nasıl değişsin? Kendi bilgin, örneğin, hikâyen:</label>
-        <textarea id="note" placeholder="Buraya yaz...">${esc(r.n||"")}</textarea></div>
-      <div class="nav"><div>${prev?`<a class="btn ghost" style="text-decoration:none;display:inline-block" href="#d-${prev.id}">← Önceki</a>`:""}</div>
-        <button class="btn ghost" id="done">${S.done[id]?"Tamamlandı ✓":"Tamamlandı işaretle"}</button>
-        <div>${next?`<a class="btn" style="text-decoration:none;display:inline-block" href="#d-${next.id}">Sonraki →</a>`:""}</div></div>`;
+        <textarea id="note" placeholder="Buraya yaz...">${esc(r.n||"")}</textarea></div>`;
+    $("#bottom").innerHTML = `<div>${prev?`<a class="btn ghost sm" href="#d-${prev.id}" aria-label="Önceki ders">←</a>`:""}<button class="btn ghost" id="done">${S.done[id]?"Tamamlandı ✓":"Tamamlandı işaretle"}</button>${next?`<a class="btn" href="#d-${next.id}">Sonraki →</a>`:""}</div>`;
     v.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { S.rev[id] = Object.assign({n:""}, S.rev[id], {s:b.dataset.s}); save(); render(); });
     $("#note").oninput = e => { S.rev[id] = Object.assign({s:""}, S.rev[id], {n:e.target.value}); save(); };
     const cc = $("#cmdcopy"); if (cc) cc.onclick = () => { try { navigator.clipboard.writeText($("#cmd").textContent).then(() => { $("#cmdmsg").textContent = "Kopyalandı."; }, () => { $("#cmdmsg").textContent = "Kopyalanamadı."; }); } catch(e) { $("#cmdmsg").textContent = "Kopyalanamadı."; } };
     const c2 = $("#cmd2copy"); if (c2) c2.onclick = () => { try { navigator.clipboard.writeText($("#cmd2").textContent).then(() => { $("#cmd2msg").textContent = "Kopyalandı."; }, () => { $("#cmd2msg").textContent = "Kopyalanamadı."; }); } catch(e) { $("#cmd2msg").textContent = "Kopyalanamadı."; } };
+    const upd = () => { const n = v.querySelectorAll("input[data-k]"); const e = $("#cnt"); if (e) e.textContent = [...n].filter(i=>i.checked).length + "/" + n.length; };
+    v.querySelectorAll("input[data-k]").forEach(i => i.onchange = () => { S.chk[i.dataset.k] = i.checked; save(); upd(); }); upd();
     $("#done").onclick = () => { S.done[id] = !S.done[id]; save(); render(); };
   }
-  $("#mb").onclick = () => $("#side").classList.toggle("open");
   scrollTo(0,0);
 }
 
@@ -324,8 +343,8 @@ function govde(id){
   if (c.icinde) h += `<div class="box"><h2>Eğitimin içinde ne var</h2><div class="kit">${c.icinde.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div></div>`;
   if (c.komut) h += `<div class="box"><h2>Claude'a yapıştır</h2><p class="small">Bu komutu kopyalayıp Claude'a yapıştır.</p><pre class="cmd" id="cmd">${esc(c.komut)}</pre><button class="btn ghost" id="cmdcopy">Komutu kopyala</button> <span class="small" id="cmdmsg"></span></div>`;
   if (c.bilmiyorsan) h += `<div class="box"><h2>${esc(c.bilmiyorsan[0])}</h2><p class="small">${esc(c.bilmiyorsan[1])}</p><pre class="cmd" id="cmd2">${esc(c.bilmiyorsan[2])}</pre><button class="btn ghost" id="cmd2copy">Cümleyi kopyala</button> <span class="small" id="cmd2msg"></span></div>`;
-  if (c.adimlar) h += `<div class="box"><h2>İlk 7 gün</h2><ol class="days">${c.adimlar.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`;
-  if (c.gorev) h += `<div class="box"><h2>Görev</h2>${ul(c.gorev)}</div>`;
+  if (c.adimlar) h += `<div class="box"><h2>İlk 7 gün</h2><div class="stepl">${c.adimlar.map((x,i)=>`<div class="stepc"><b>${i+1}</b><span>${esc(x)}</span></div>`).join("")}</div></div>`;
+  if (c.gorev) h += `<div class="box"><h2>Şimdi yap <span class="cnt" id="cnt"></span></h2>${c.gorev.map((x,i)=>`<label class="chk"><input type="checkbox" data-k="${id}:${i}" ${S.chk[id+":"+i]?"checked":""}><span>${esc(x)}</span></label>`).join("")}</div>`;
   return h;
 }
 
