@@ -192,52 +192,52 @@ const AYAR = {
 /* ---------- Müfredat iskeleti (başlıklar taslaktır, birlikte değiştireceğiz) ---------- */
 const MODS = [
   {id:"m0", t:"Başlangıç: Neden satış gelmiyor?", l:[
-    ["0-1","Eğitimi nasıl kullanacaksın + ilk 7 gün","Video"],
-    ["0-2","Benim hikâyem","Video"],
-    ["0-3","Bir satış nasıl gerçekleşir?","Slayt"],
+    ["0-1","Eğitimi nasıl kullanacaksın + ilk 7 gün","Yazı"],
+    ["0-2","Benim hikâyem","Yazı"],
+    ["0-3","Bir satış nasıl gerçekleşir?","Video"],
     ["0-4","Görüntülenme satış demek değildir","Video"],
     ["0-5","İnsanlar gönderi değil inanç satın alır","Slayt"],
     ["0-6","Neye ihtiyacın var, maliyeti ne?","Slayt"],
     ["0-7","Çalışanını işe al: Claude yapar, sen onaylarsın","Video"],
-    ["0-8","Marka beynin: karakter dosyası","Uygulama"],
-    ["0-9","Araçları bağla (görsel, planlama, ölçüm)","Uygulama"],
+    ["0-8","Marka beynin: karakter dosyası","Video"],
+    ["0-9","Araçları bağla (görsel, planlama, ölçüm)","Video"],
     ["0-10","AI'ı dürüst tut: uydurma bilgiye karşı kurallar","Slayt"]
   ]},
   {id:"m1", t:"Tek ürün, tek değişim", l:[
-    ["1-1","Tek sorun, tek kişi: ürünü kime satacaksın?","Video"],
+    ["1-1","Tek sorun, tek kişi: ürünü kime satacaksın?","Yazı"],
     ["1-2","Ne satabilirsin? Basit dijital ürün fikirleri","Video"],
-    ["1-3","Fikri üretmeden önce test et","Uygulama"],
-    ["1-4","Değişimi yaz: ürünü alan kişinin hayatı nasıl olacak?","Video"],
-    ["1-5","AI ile ürün metnini yaz","Uygulama"],
-    ["1-6","Ürünü PDF'e dönüştür","Uygulama"],
-    ["1-7","Nerede satacaksın? Shopier ile ilk mağazan","Uygulama"]
+    ["1-3","Fikri üretmeden önce test et","Video"],
+    ["1-4","Değişimi yaz: ürünü alan kişinin hayatı nasıl olacak?","Yazı"],
+    ["1-5","AI ile ürün metnini yaz","Video"],
+    ["1-6","Ürünü PDF'e dönüştür","Video"],
+    ["1-7","Nerede satacaksın? Shopier ile ilk mağazan","Video"]
   ]},
   {id:"m2", t:"Yüzsüz yüzün: Şapkalı Madam", l:[
     ["2-1","Yüzsüz çizgi film sayfası nedir?","Video"],
     ["2-2","Karakterini tasarla","Slayt"],
-    ["2-3","Ana görseli üret","Uygulama"],
+    ["2-3","Ana görseli üret","Video"],
     ["2-4","Karakter sayfası ve sabit tarif metni","Slayt"],
     ["2-5","Her görselde aynı yüz (değişirse nasıl düzeltilir)","Slayt"],
     ["2-6","Konun için 30 sahne","Slayt"],
-    ["2-7","Bir yabancı bu sayfayı takip eder mi?","Uygulama"]
+    ["2-7","Bir yabancı bu sayfayı takip eder mi?","Video"]
   ]},
   {id:"m3", t:"İnanç kuran gönderiler", l:[
-    ["3-1","Alıcının ödemeden önce ihtiyaç duyduğu 5 düşünce","Video"],
-    ["3-2","Neden ben? Hatalarım, öğrendiklerim, kanıtım","Video"],
-    ["3-3","Her gönderinin tek bir görevi var: 5 gönderi türü","Slayt"],
-    ["3-4","Kanca (hook) yazmak","Slayt"],
+    ["3-1","Alıcının ödemeden önce ihtiyaç duyduğu 5 düşünce","Yazı"],
+    ["3-2","Neden ben? Hatalarım, öğrendiklerim, kanıtım","Yazı"],
+    ["3-3","Her gönderinin tek bir görevi var: 5 gönderi türü","Video"],
+    ["3-4","Kanca (hook) yazmak","Video"],
     ["3-5","Satış gönderisi adım adım","Slayt"],
-    ["3-6","Tek cümleden karusele","Uygulama"],
+    ["3-6","Tek cümleden karusele","Video"],
     ["3-7","Öğreten, karşılaştıran, hikâye anlatan gönderiler","Video"],
     ["3-8","Açıklama metni ve anahtar kelime satırı","Video"],
     ["3-9","AI gibi değil, kendi sesinle yaz","Video"],
-    ["3-10","Çok izlenme satış kanıtı değildir","Slayt"]
+    ["3-10","Çok izlenme satış kanıtı değildir","Video"]
   ]},
   {id:"m4", t:"Satış yolu", l:[
-    ["4-1","Profil kontrolü","Uygulama"],
+    ["4-1","Profil kontrolü","Video"],
     ["4-2","Tek çağrı, tek anahtar kelime","Video"],
-    ["4-3","Anahtar kelime ile otomatik mesaj (DM)","Uygulama"],
-    ["4-4","Shopier mağazanı düzenle ve ürünü yayınla","Uygulama"],
+    ["4-3","Anahtar kelime ile otomatik mesaj (DM)","Video"],
+    ["4-4","Shopier mağazanı düzenle ve ürünü yayınla","Video"],
     ["4-5","Hikâyelerde satış","Video"]
   ]}
 ];
@@ -512,7 +512,7 @@ function render(){
     const r = S.rev[id] || {s:"", n:""};
     v.innerHTML = `${menu}<div class="crumb">${esc(L.mod.t)} · Ders ${esc(L.id)}</div>
       <div class="lh"><h1>${esc(L.title)}</h1><span class="chip">${esc(L.type)}</span></div>
-      <div class="video"><div>${HAT}<p>Video buraya gelecek</p></div></div>
+      ${L.type==="Yazı"?"":`<div class="video"><div>${HAT}<p>${L.type==="Slayt"?"Karusel slaytları buraya gelecek":"Video buraya gelecek"}</p></div></div>`}
       ${govde(id)}
       <div class="box review"><h2>Senin onayın</h2>
         <div class="seg" role="group" aria-label="Onay durumu">
