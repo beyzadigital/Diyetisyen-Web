@@ -359,19 +359,25 @@ const ICERIK = {
   },
   "0-7": {
     taslak: true,
-    kazanim: ["Claude'a karakterini bir kez tanıtırsın","Renk ve yazı kurallarını kalıcı hâle getirirsin","Her karusel için aynı düzenle çalışırsın"],
+    kazanim: ["Claude için bir çalışma klasörü açarsın","Karakterini bir dosyaya yazdırırsın","Claude'un her işte o dosyayı okumasını sağlarsın"],
     hikaye: [
-      ["Her seferinde baştan anlatma",[
-        "Claude'a her gün aynı bilgileri yeniden yazarsan, karakter bozulabilir.",
-        "Bilgileri **bir kez** dosyalara yaz. Claude her seferinde o dosyalardan çalışsın."],
+      ["Claude'u çalışanın gibi düşün",[
+        "Her gün Claude'a aynı şeyleri anlatırsan hem yorulursun hem karakter bozulur.",
+        "Bunun yerine ona **bir kez, yazılı talimat** ver.",
+        "Talimatlar bir dosyada durur. Claude her işte önce o dosyayı okur."]],
+      ["Kurulum adımları",[
+        "Bu sistemi dört adımda kurarsın."],
        null,
-       [["Karakter haritası","Karakterinin her açıdan görselleri. Görsel üretim aracına bağlı çalışır."],
-        ["Renk","Sayfa renklerini bir kez ver. Örneğin amber turuncu."],
-        ["Gönderi düzeni","O günkü karusel konusuna göre önce görselleri ürettir. Örneğin çift panelli."],
-        ["Alt yazı kuralı","Alt yazı stilini bir kural olarak yaz. Claude alt yazıları en son, bu kurala göre yazsın."]]]
+       [["Klasör aç","Claude için bir çalışma klasörü aç. Sayfanın adını ver."],
+        ["Karakter dosyası","Karakterini tarif eden metni Claude'a yapıştır ve karakter.md adıyla kaydettir."],
+        ["Kural ekle","Claude'a her görsel isteğinden önce karakter.md dosyasını okumasını söyle."],
+        ["Diğer dosyalar","Aynı şekilde renk ve alt yazı stili için ayrı dosyalar aç."]]],
+      ["Karakter tarifine ne yazılır?",[
+        "Saç, yüz, şapka, kıyafet ve renkler. Her görselde **değişmemesi gereken** her şeyi yaz."]]
     ],
-    ipucu: "Karakter bozuluyorsa, **karakter haritasını** her görsel isteğiyle birlikte ver. Kuralı kısa ve net tut.",
-    gorev: ["Karakter haritanı hazırla","Sayfa renklerini yaz","Alt yazı stilini bir kural olarak yaz"]
+    komut: "Bu klasörde karakter.md adında bir dosya aç. İçine aşağıdaki karakter tarifini aynen yaz. Bundan sonra her görsel istediğimde önce karakter.md dosyasını oku ve karakteri bu tarife göre çiz. Bilmediğin bir şeyi uydurma, bana sor.\n\nKarakter tarifi: [karakterini buraya yaz]",
+    ipucu: "Karakter bozulursa dosyayı değiştirme. Claude'a sadece **\"karakter.md dosyasını yeniden oku\"** de.",
+    gorev: ["Claude için bir klasör aç","Karakter tarifini yazıp karakter.md olarak kaydettir","Claude'dan bir görsel iste ve karakterin aynı kaldığını kontrol et"]
   }
 };
 
