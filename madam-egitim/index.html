@@ -261,6 +261,29 @@ const ICERIK = {
         "**Renk tonunu bilinçli seçmedim.** Bir görsel ürettiğimde arka planın amber turuncu rengini sevdim. Karakterimi hep o amber turuncu tonundaki mekânla birleştirdim. Hoşuma gitti ve devam ettim."],"karakter.jpg"]
     ],
     gorev: ["Kendi hikâyeni üç cümleyle yaz: ne yaşadın, ne denedin, ne öğrendin","Takipçi ile müşteri arasındaki farkı bir cümleyle yaz"]
+  },
+  "0-3": {
+    taslak: true,
+    kazanim: ["Bir satışın baştan sona hangi adımlardan geçtiğini görürsün","Hangi adımları kurman gerektiğini anlarsın","Kendi ürünün için eksiklerini fark edersin"],
+    hikaye: [
+      ["Satış tek adımda olmaz",[
+        "Bir kişi gönderini görünce hemen ürün almaz. Önce bir yoldan geçer.",
+        "Bu yolu bilmezsen, kişinin hangi adımda vazgeçtiğini göremezsin.",
+        "Aşağıda örnek bir yol var. Örnek, **7 günlük sağlıklı atıştırmalık rehberi** satan bir kişi."],
+       null,
+       [["Gönderi","Gönderide şöyle yazıyor: \"Yoruma ATIŞTIRMALIK yaz, rehberi sana ileteyim.\""],
+        ["Mesaj","Yorum yapan kişiye otomatik bir mesajla bağlantı gidebilir. Seni takip etmiyorsa mesaj, istek kutusuna düşebilir."],
+        ["Satış sayfası","Bağlantı, rehberin içinde neler olduğunu ve fiyatını gösteren sayfayı açar."],
+        ["Ödeme","Ödemeden sonra kişi bir onay sayfası görür ve e-posta alır."],
+        ["Rehber","Kişi rehberi açar ve okumaya başlar."],
+        ["Yardım","Rehber açılmazsa, kişi sana nasıl ulaşacağını bilir."]]],
+      ["Her adımı kur ve dene",[
+        "Mesaj ve rehber dosyası otomatik gidebilir.",
+        "Ama kişilerin soruları ve sorunları sana gelir. Onları sen çözersin.",
+        "Aşağıdaki görevi yaparken adımların çoğu **henüz kurulmamış** olabilir. Yeni başlıyorsan bu çok normal.",
+        "Böylece neyi kurman gerektiğini görmüş olursun."]]
+    ],
+    gorev: ["Kendi ürünün için 6 adımı yaz","İlk hangi adımı kuracağını seç"]
   }
 };
 
@@ -371,7 +394,7 @@ function govde(id){
   let h = c.taslak ? `<p class="small">Taslak: aşağıda onayını bekleyen metinler var.</p>` : "";
   if (c.kazanim) h += `<div class="box"><h2>Bu derste öğreneceksin</h2>${ul(c.kazanim)}</div>`;
   if (c.giris) h += `<div class="box"><h2>Giriş</h2><p>${esc(c.giris)}</p></div>`;
-  if (c.hikaye) h += c.hikaye.map(x=>`<section class="story"><h2>${esc(x[0])}</h2>${x[2]?`<img class="sheet" src="${x[2]}" alt="Şapkalı Madam karakter sayfası">`:""}${x[1].map(t=>`<div class="para">${t.split(/(?<=[.!?])\s+/).map(c2=>`<p>${fmt(c2)}</p>`).join("")}</div>`).join("")}</section>`).join("");
+  if (c.hikaye) h += c.hikaye.map(x=>`<section class="story"><h2>${esc(x[0])}</h2>${x[2]?`<img class="sheet" src="${x[2]}" alt="Şapkalı Madam karakter sayfası">`:""}${x[1].map(t=>`<div class="para">${t.split(/(?<=[.!?])\s+/).map(c2=>`<p>${fmt(c2)}</p>`).join("")}</div>`).join("")}${x[3]?`<div class="stepl">${x[3].map((y,i)=>`<div class="stepc"><b>${i+1}</b><span><strong>${esc(y[0])}</strong><br>${fmt(y[1])}</span></div>`).join("")}</div>`:""}</section>`).join("");
   if (c.icinde) h += `<div class="box"><h2>Eğitimin içinde ne var</h2><div class="kit">${c.icinde.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div></div>`;
   if (c.komut) h += `<div class="box"><h2>Claude'a yapıştır</h2><p class="small">Bu komutu kopyalayıp Claude'a yapıştır.</p><pre class="cmd" id="cmd">${esc(c.komut)}</pre><button class="btn ghost" id="cmdcopy">Komutu kopyala</button> <span class="small" id="cmdmsg"></span></div>`;
   if (c.bilmiyorsan) h += `<div class="box"><h2>${esc(c.bilmiyorsan[0])}</h2><p class="small">${esc(c.bilmiyorsan[1])}</p><pre class="cmd" id="cmd2">${esc(c.bilmiyorsan[2])}</pre><button class="btn ghost" id="cmd2copy">Cümleyi kopyala</button> <span class="small" id="cmd2msg"></span></div>`;
