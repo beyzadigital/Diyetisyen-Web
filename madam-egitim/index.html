@@ -168,7 +168,7 @@ textarea{background:#fff7ea;color:var(--ink);border-color:var(--cardline)}
 .mdy p{margin:0;color:#fdecd2;font-size:17px;line-height:1.55}
 .mdy p strong{color:#ffb23e}
 /* vurgulu kelimeler: koyu hap, altın yazı (fiyat etiketleriyle aynı) */
-.story p strong,.box p strong,.stepc span>strong:not(:first-child),.tool .tx span strong{background:#2a1405;color:#ffb23e;padding:1px 9px;border-radius:8px;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.9}
+.stepc span>strong:not(:first-child),.tool .tx span strong{white-space:nowrap;background:#2a1405;color:#ffb23e;padding:1px 9px;border-radius:8px;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.9}
 .mdy p strong{background:none;padding:0;color:#ffb23e}
 
 
@@ -279,17 +279,17 @@ const ICERIK = {
         "Ama **yanlış kitleydi.** İlgi çeken kişi ile satın alan kişi **aynı değil.**",
         "Şimdi reels'lerim **ürününü satışa dönüştürmek** üzerine. Karusellerim para konusunda:"],
        null,
-       [["Efsane","Büyük para olmadan başlanmaz."],
-        ["9-5","Çalışmanın saatlik karşılığı."],
-        ["Gerçek","Küçük başlayabilirsin."]]],
+       [["Efsane","**Büyük para** olmadan başlanmaz."],
+        ["9-5","Çalışmanın **saatlik karşılığı.**"],
+        ["Gerçek","**Küçük** başlayabilirsin."]]],
       ["Neden yüzümü göstermiyorum?",[
         "**Her gün kamera karşısında hazırlanmak istemedim.**",
         "Yapay zekâ karakteri ile hikâyeler çok daha **pratik ve kolay.**"]],
       ["Şapkalı Madam nasıl doğdu?",[
         "Karakterimin **gizemli bir kadın** olmasını istedim."],
        "karakter.jpg",
-       [["Siyah şapka ve palto","Gizemli görünsün diye. Kadın yaptım çünkü ben de bir kadınım."],
-        ["Amber turuncu","Bilinçli seçmedim. Bir görselde arka planı sevdim, hep o tonla devam ettim."]]]
+       [["Siyah şapka ve palto","**Gizemli** görünsün diye. Kadın yaptım çünkü ben de bir kadınım."],
+        ["Amber turuncu","Bilinçli seçmedim. Bir görselde arka planı **sevdim,** hep o tonla devam ettim."]]]
     ],
     ipucu: "İlgi çeken kişi ile **satın alan kişi** aynı değildir. Ben bunu 280.000 izlenmeyle öğrendim.",
     gorev: ["Kendi hikâyeni üç cümleyle yaz: ne yaşadın, ne denedin, ne öğrendin","Takipçi ile müşteri arasındaki farkı bir cümleyle yaz"]
@@ -302,12 +302,12 @@ const ICERIK = {
         "Kişi gönderini görünce hemen almaz. Önce bir **yoldan** geçer.",
         "Örnek ürün: **7 günlük sağlıklı atıştırmalık rehberi.**"],
        null,
-       [["Gönderi","\"Yoruma ATIŞTIRMALIK yaz, rehberi ileteyim.\""],
-        ["Mesaj","Yorum yapana otomatik mesajla bağlantı gider. Seni takip etmiyorsa mesaj istek kutusuna düşebilir."],
-        ["Satış sayfası","İçindekileri ve fiyatı gösterir."],
-        ["Ödeme","Kişi onay sayfasını görür, e-posta alır."],
-        ["Rehber","Kişi rehberi açar ve okur."],
-        ["Yardım","Açılmazsa sana nasıl ulaşacağını bilir."]]],
+       [["Gönderi","\"Yoruma **ATIŞTIRMALIK** yaz, rehberi ileteyim.\""],
+        ["Mesaj","Yorum yapana otomatik mesajla bağlantı gider. Seni takip etmiyorsa mesaj **istek kutusuna** düşebilir."],
+        ["Satış sayfası","İçindekileri ve **fiyatı** gösterir."],
+        ["Ödeme","Kişi **onay sayfasını** görür, **e-posta** alır."],
+        ["Rehber","Kişi rehberi **açar** ve okur."],
+        ["Yardım","Açılmazsa sana **nasıl ulaşacağını** bilir."]]],
       ["Her adımı kur ve dene",[
         "Mesaj ve dosya **otomatik** gidebilir. Soru ve sorunlar ise **sana** gelir.",
         "Adımların çoğu henüz kurulmamış olabilir. Yeni başlıyorsan **bu normal.**"]]
@@ -325,10 +325,10 @@ const ICERIK = {
         "İzlenme, videoyu **gördüklerini** gösterir. **Almak istediklerini** göstermez."]],
       ["Bu 4 sayıya bak",[],
        null,
-       [["İzlenme","Videoyu kaç kişi gördü?"],
-        ["Yorum","Kimler ne soruyor?"],
-        ["Mesaj","Kaç kişi sana yazıyor?"],
-        ["Satın alma","Kaç kişi ürününü soruyor ya da alıyor?"]]],
+       [["İzlenme","Videoyu **kaç kişi** gördü?"],
+        ["Yorum","**Kimler** ne soruyor?"],
+        ["Mesaj","**Kaç kişi** sana yazıyor?"],
+        ["Satın alma","Kaç kişi ürününü **soruyor ya da alıyor?**"]]],
       ["Yanlış kitleyi çekme",[
         "Gönderilerin, ürününü alacak kişinin **merak ettiği şeyi** anlatsın.",
         "İlgi çeken ama ürünle alakasız içerikten **uzak dur.**",
@@ -347,9 +347,9 @@ const ICERIK = {
       ["Alıcı ne düşünür?",[
         "Eğitimimi alacak kişinin ödemeden önce aklındaki sorular:"],
        null,
-       [["Yüzümü göstermeden olur mu?","Yüzünü göstermeden de içerik üretilir, ürün satılır."],
-        ["Ben yapabilir miyim?","Kamera yok. Yapay zekâ ile başlanır."],
-        ["Bu eğitim bana yardım eder mi?","Adım adım ilerler. Her dersin sonunda küçük bir görev var."]]],
+       [["Yüzümü göstermeden olur mu?","Yüzünü göstermeden de içerik üretilir, **ürün satılır.**"],
+        ["Ben yapabilir miyim?","Kamera yok. **Yapay zekâ ile** başlanır."],
+        ["Bu eğitim bana yardım eder mi?","Adım adım ilerler. Her dersin sonunda **küçük bir görev** var."]]],
       ["Her gönderi bir inanç kurar",[
         "Gönderi hazırlarken sor: **bu gönderi hangi inancı veriyor?**",
         "Cevap yoksa gönderi sadece **ilgi çeker.** Satışa yaklaştırmaz."]]
@@ -392,7 +392,7 @@ const ICERIK = {
         "Claude'u **istediğin zaman çalışan** bir çalışan gibi düşün. Bir kez net talimat ver, işi o yapsın."],
        null,
        [["Claude yapar","Araştırma, plan, kanca (hook), karusel yazısı, alt yazı, görsel komutları, haftalık plan."],
-        ["Sen yaparsın","Karar ver, kontrol et, onayla."]]],
+        ["Sen yaparsın","Karar ver, **kontrol et, onayla.**"]]],
       ["Başlamadan önce",[
         "Bilgisayarında **Marka klasörü** adında bir klasör aç.",
         "Dosya açıp çalışan özellikler (Claude Code) **ücretli planlarda** var. 0-6'da konuştuk."]]
@@ -409,8 +409,8 @@ const ICERIK = {
         "Bu yüzden ona **her seferinde okuyacağı dosyalar** veriyoruz."],
        null,
        [["Karakter dosyası","Karakter tarifini yapıştır, **karakter.md** adıyla kaydettir."],
-        ["Kural ekle","Her görselden önce karakter.md'yi okumasını söyle."],
-        ["Diğer dosyalar","Renk ve alt yazı stili için de ayrı dosya aç."]]],
+        ["Kural ekle","Her görselden önce **karakter.md'yi** okumasını söyle."],
+        ["Diğer dosyalar","**Renk** ve **alt yazı stili** için de ayrı dosya aç."]]],
       ["Karakter tarifine ne yazılır?",[
         "Saç, yüz, şapka, kıyafet, renkler. **Değişmemesi gereken her şey.**"]]
     ],
@@ -426,14 +426,14 @@ const ICERIK = {
         "Higgsfield'ı Claude'a bağlarsan **görsel işini Claude'dan** istersin.",
         "Karakter dosyan (karakter.md) da burada işe yarar: Claude **önce onu okur,** sonra görseli üretir."],
        null,
-       [["Bağlayıcıları aç","Claude'un ayarlarında bağlayıcılar (connectors) bölümüne gir."],
-        ["Higgsfield'ı ekle","Aşağıdaki bağlantı adresini ekle, hesabınla giriş yap, izin ver."],
-        ["Bağlantıyı test et","Claude'a bakiyeni sor. Cevap verirse bağlantı **çalışıyor.**"]]],
+       [["Bağlayıcıları aç","Claude'un ayarlarında **bağlayıcılar (connectors)** bölümüne gir."],
+        ["Higgsfield'ı ekle","Aşağıdaki **bağlantı adresini** ekle, hesabınla giriş yap, izin ver."],
+        ["Bağlantıyı test et","Claude'a **bakiyeni** sor. Cevap verirse bağlantı **çalışıyor.**"]]],
       ["Planlama ve ölçüm",[
         "Bunlar için **ek bağlantı şart değil.** Ücretsiz başla."],
        null,
-       [["Planlama","Gönderileri Meta Business Suite'te planla."],
-        ["Ölçüm","0-4'teki 4 sayıyı (izlenme, yorum, mesaj, satın alma) Notion tablona yaz."]]]
+       [["Planlama","Gönderileri **Meta Business Suite'te** planla."],
+        ["Ölçüm","0-4'teki **4 sayıyı** (izlenme, yorum, mesaj, satın alma) **Notion** tablona yaz."]]]
     ],
     adres: ["Higgsfield bağlantı adresi","https://mcp.higgsfield.ai/mcp"],
     komut: "Higgsfield hesabımdaki kredi bakiyemi göster.",
