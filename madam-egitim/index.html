@@ -356,6 +356,22 @@ const ICERIK = {
 
     ipucu: "Önce ücretsiz araçlarla başla. İhtiyaç duydukça ücretli araç ekle. Hepsini aynı gün almak zorunda değilsin.",
     gorev: ["Kullanacağın araçların listesini yaz","Her birinin aylık maliyetini topla","Şimdilik almayacağın araçları ayır"]
+  },
+  "0-7": {
+    taslak: true,
+    kazanim: ["Claude'a karakterini bir kez tanıtırsın","Renk ve yazı kurallarını kalıcı hâle getirirsin","Her karusel için aynı düzenle çalışırsın"],
+    hikaye: [
+      ["Her seferinde baştan anlatma",[
+        "Claude'a her gün aynı bilgileri yeniden yazarsan, karakter bozulabilir.",
+        "Bilgileri **bir kez** dosyalara yaz. Claude her seferinde o dosyalardan çalışsın."],
+       null,
+       [["Karakter haritası","Karakterinin her açıdan görselleri. Görsel üretim aracına bağlı çalışır."],
+        ["Renk","Sayfa renklerini bir kez ver. Örneğin amber turuncu."],
+        ["Gönderi düzeni","O günkü karusel konusuna göre önce görselleri ürettir. Örneğin çift panelli."],
+        ["Alt yazı kuralı","Alt yazı stilini bir kural olarak yaz. Claude alt yazıları en son, bu kurala göre yazsın."]]]
+    ],
+    ipucu: "Karakter bozuluyorsa, **karakter haritasını** her görsel isteğiyle birlikte ver. Kuralı kısa ve net tut.",
+    gorev: ["Karakter haritanı hazırla","Sayfa renklerini yaz","Alt yazı stilini bir kural olarak yaz"]
   }
 };
 
