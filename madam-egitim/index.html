@@ -27,7 +27,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* giriş */
 .gate{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 0,#a8531a 0,#3a1b08 55%,var(--bg) 100%)}
 .gate form{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;text-align:center}
-.gate svg{width:96px;height:auto}
+.gate .av{width:112px;height:112px}
 .gate h1{font-size:28px;margin:10px 0 4px;color:var(--gold)}
 .gate p{color:var(--muted);margin:0 0 16px}
 .gate input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--cream);font:inherit;text-align:center;letter-spacing:.15em;text-transform:uppercase}
@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* iskelet */
 .brand{display:flex;gap:10px;align-items:center;margin-bottom:14px;text-decoration:none;color:inherit}
-.brand svg{width:46px;height:auto;flex:none}
+.brand .av{width:48px;height:48px;flex:none}
 .brand b{font-family:var(--display);font-size:20px;color:var(--gold);text-transform:uppercase;display:block;line-height:1.1}
 .brand span{font-size:13px;color:var(--muted)}
 .bar{height:8px;border-radius:8px;background:var(--bg);overflow:hidden;margin:6px 0 4px}
@@ -54,7 +54,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ana sayfa */
 .hero{background:linear-gradient(135deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.hero svg{width:110px;height:auto;flex:none}
+.hero .av{width:120px;height:120px;flex:none}
 .hero h1{font-size:clamp(26px,5vw,40px);color:var(--gold)}
 .hero p{margin:8px 0 0;color:var(--muted);max-width:52ch}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
@@ -74,7 +74,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lh h1{font-size:clamp(24px,4.5vw,36px)}
 .chip{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--copper);color:#fff}
 .video{aspect-ratio:16/9;border-radius:14px;border:1px dashed var(--gold);background:repeating-linear-gradient(45deg,var(--panel),var(--panel) 14px,var(--panel2) 14px,var(--panel2) 28px);display:grid;place-items:center;text-align:center;padding:16px;margin-bottom:18px}
-.video svg{width:64px;height:auto}
+.video .av{width:84px;height:84px}
 .video p{margin:6px 0 0;color:var(--muted)}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
 .box h2{font-size:16px;color:var(--gold);margin-bottom:8px}
@@ -105,7 +105,9 @@ textarea{width:100%;min-height:90px;background:var(--bg);color:var(--cream);bord
 .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:rgba(28,14,4,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .ib{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(66,32,10,.6);display:grid;place-items:center;font-size:22px;line-height:1}
 .tb{display:flex;align-items:center;gap:10px;color:var(--gold);font-family:var(--display);font-size:20px;text-transform:uppercase;text-decoration:none}
-.tb svg{width:42px;height:auto}
+.tb .av{width:42px;height:42px}
+.av{border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#fff;box-shadow:0 0 18px rgba(255,160,50,.35)}
+.sheet{width:100%;height:auto;border-radius:14px;margin:6px 0 12px;background:#fff;display:block}
 .pc{min-width:46px;text-align:right;color:var(--gold);font-weight:800}
 .side{position:fixed;top:0;left:0;bottom:0;width:min(88vw,350px);z-index:30;background:#241006;border-right:1px solid var(--line);padding:18px 14px;overflow-y:auto;transform:translateX(-105%);transition:transform .22s;box-shadow:10px 0 40px rgba(0,0,0,.5)}
 .side.open{transform:none}
@@ -226,7 +228,7 @@ const ICERIK = {
         "**Her gün kamera karşısına geçip hazırlanmak istemedim.** Yapay zekâ ile bir karakter üretip onu hikâyelere yerleştirmek benim için çok daha pratik ve kolay oldu."]],
       ["Şapkalı Madam nasıl doğdu?",[
         "**Karakterimin gizemli bir kadın imajı olmasını istedim.** Bu yüzden onu siyah şapkalı ve paltolu yaptım. Karakterin kadın olmasının sebebi, benim de bir kadın olmam.",
-        "**Renk tonunu bilinçli seçmedim.** Bir görsel ürettiğimde arka planın amber turuncu rengini sevdim. Karakterimi hep o amber turuncu tonundaki mekânla birleştirdim. Hoşuma gitti ve devam ettim."]]
+        "**Renk tonunu bilinçli seçmedim.** Bir görsel ürettiğimde arka planın amber turuncu rengini sevdim. Karakterimi hep o amber turuncu tonundaki mekânla birleştirdim. Hoşuma gitti ve devam ettim."],"karakter.jpg"]
     ],
     gorev: ["Kendi hikâyeni üç cümleyle yaz: ne yaşadın, ne denedin, ne öğrendin","Takipçi ile müşteri arasındaki farkı bir cümleyle yaz"]
   }
@@ -244,7 +246,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const $ = s => document.querySelector(s);
 
 /* Şapkalı Madam yer tutucu çizimi. Kendi karakter görselini bağlayınca bununla değişecek. */
-const HAT = `<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="52" rx="56" ry="13" fill="#0b0604" stroke="#d9a441" stroke-width="2"/><path d="M30 50 Q32 12 60 12 Q88 12 90 50 Z" fill="#1a0f08" stroke="#d9a441" stroke-width="2"/><rect x="31" y="38" width="58" height="8" fill="#b5652b"/><path d="M38 60 Q60 96 82 60 Q60 66 38 60Z" fill="#7a2a1f"/><path d="M48 74 Q60 82 72 74 Q60 78 48 74Z" fill="#c0392b"/></svg>`;
+const HAT = `<img class="av" src="avatar.jpg" alt="Şapkalı Madam">`;
 
 function route(){ const h = location.hash.replace(/^#/, ""); return h.startsWith("d-") ? h.slice(2) : null; }
 
@@ -339,7 +341,7 @@ function govde(id){
   let h = c.taslak ? `<p class="small">Taslak: aşağıda onayını bekleyen metinler var.</p>` : "";
   if (c.kazanim) h += `<div class="box"><h2>Bu derste öğreneceksin</h2>${ul(c.kazanim)}</div>`;
   if (c.giris) h += `<div class="box"><h2>Giriş</h2><p>${esc(c.giris)}</p></div>`;
-  if (c.hikaye) h += c.hikaye.map(x=>`<section class="story"><h2>${esc(x[0])}</h2>${x[1].map(t=>`<div class="para">${t.split(/(?<=[.!?])\s+/).map(c2=>`<p>${fmt(c2)}</p>`).join("")}</div>`).join("")}</section>`).join("");
+  if (c.hikaye) h += c.hikaye.map(x=>`<section class="story"><h2>${esc(x[0])}</h2>${x[2]?`<img class="sheet" src="${x[2]}" alt="Şapkalı Madam karakter sayfası">`:""}${x[1].map(t=>`<div class="para">${t.split(/(?<=[.!?])\s+/).map(c2=>`<p>${fmt(c2)}</p>`).join("")}</div>`).join("")}</section>`).join("");
   if (c.icinde) h += `<div class="box"><h2>Eğitimin içinde ne var</h2><div class="kit">${c.icinde.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div></div>`;
   if (c.komut) h += `<div class="box"><h2>Claude'a yapıştır</h2><p class="small">Bu komutu kopyalayıp Claude'a yapıştır.</p><pre class="cmd" id="cmd">${esc(c.komut)}</pre><button class="btn ghost" id="cmdcopy">Komutu kopyala</button> <span class="small" id="cmdmsg"></span></div>`;
   if (c.bilmiyorsan) h += `<div class="box"><h2>${esc(c.bilmiyorsan[0])}</h2><p class="small">${esc(c.bilmiyorsan[1])}</p><pre class="cmd" id="cmd2">${esc(c.bilmiyorsan[2])}</pre><button class="btn ghost" id="cmd2copy">Cümleyi kopyala</button> <span class="small" id="cmd2msg"></span></div>`;
