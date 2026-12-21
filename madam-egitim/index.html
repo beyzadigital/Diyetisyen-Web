@@ -500,6 +500,28 @@ const ICERIK = {
     komut: "Nazik değil, dürüst ol. İşte [kitlem] için yazdığım gönderi:\n[gönderini buraya yapıştır]\nBir yabancı bu gönderiyi neden kaydırıp geçer? En zayıf 2 cümleyi söyle ve yeniden yaz. Neyin iyi olduğunu anlatma.",
     ipucu: "Claude'a **\"güzel mi?\"** diye sorma. **\"Neresi zayıf?\"** diye sor.",
     gorev: ["Bir gönderini dürüst kontrole sok","En zayıf 2 cümleyi düzelt"]
+  },
+  "1-1": {
+    taslak: true,
+    kazanim: ["Ürününün çözeceği tek sorunu seçersin","Bu sorunu yaşayan tek bir kişiyi belirlersin","Satış cümleni yazarsın"],
+    hikaye: [
+      ["Herkese ürün satılmaz",[
+        "Hiçbir şey satmanın en hızlı yolu **\"herkes için\"** bir şey yapmak.",
+        "Satmanın en hızlı yolu ise **tek bir kişinin tek bir sorununu** çözmek.",
+        "Doğru kişi gönderini görünce **\"bu benim\"** demeli."]],
+      ["İyi sorunlar nereden gelir?",[],
+       null,
+       [["İnsanlar sana soruyor","Sana **tekrar tekrar sorulan** şeyler."],
+        ["Zor yoldan öğrendin","Keşke biri **göstermiş olsaydı** dediğin şey."],
+        ["Her hafta yapıyorsun","Başkalarının **zor bulduğu** bir iş."]]],
+      ["Satış cümlen",[
+        "Cümle şu kalıpta: **Ben [kişi] için [şu anki durum] ile [istediği durum] arasındaki yolu gösteriyorum.**",
+        "Örnek: **Yorgun çalışan kadınlara, her akşam \"ne pişirsem?\" diye düşünmekten haftada 5 pratik yemeğe** giden yolu gösteriyorum.",
+        "Üç parçayı da dolduramıyorsan fikir **henüz hazır değil.** Bu ders bunun için."]]
+    ],
+    ipucu: "**Küçük** satmak kolaydır. \"Sağlıklı yaşam\" yerine **\"ilk maaşını planlamak\"** gibi dar bir konu seç.",
+    komut: "Benim sık sorulan konularım ve zor yoldan öğrendiğim şeyler: [10 şeyi yaz].\nHer biri için, en çok kimin istediğini, o kişinin hayatının önce ve sonra nasıl olduğunu yaz.\nSonra önce ve sonrası en net olan 2 tanesini seç ve \"Ben ___ için ___ ile ___ arasındaki yolu gösteriyorum\" cümlesine çevir.\nSade kelimeler kullan. Hakkımda bilmediğin bir şeyi uydurma, bana sor.",
+    gorev: ["Sana sorulan ya da zor yoldan öğrendiğin 10 şeyi yaz","Komutu çalıştır ve TEK bir cümle seç","Cümleyi bir arkadaşına yüksek sesle söyle. \"Bu kim için?\" diye sorarsa kişiyi daha net yaz"]
   }
 };
 
