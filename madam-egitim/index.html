@@ -198,9 +198,10 @@ const MODS = [
     ["0-4","Görüntülenme satış demek değildir","Video"],
     ["0-5","İnsanlar gönderi değil inanç satın alır","Slayt"],
     ["0-6","Neye ihtiyacın var, maliyeti ne?","Slayt"],
-    ["0-7","Kurulum: AI asistanını hazırla","Uygulama"],
-    ["0-8","Araçları bağla (görsel, planlama, ölçüm)","Uygulama"],
-    ["0-9","AI'ı dürüst tut: uydurma bilgiye karşı kurallar","Slayt"]
+    ["0-7","Çalışanını işe al: Claude yapar, sen onaylarsın","Video"],
+    ["0-8","Marka beynin: karakter dosyası","Uygulama"],
+    ["0-9","Araçları bağla (görsel, planlama, ölçüm)","Uygulama"],
+    ["0-10","AI'ı dürüst tut: uydurma bilgiye karşı kurallar","Slayt"]
   ]},
   {id:"m1", t:"Tek ürün, tek değişim", l:[
     ["1-1","Tek sorun, tek kişi: ürünü kime satacaksın?","Video"],
@@ -380,15 +381,30 @@ const ICERIK = {
   },
   "0-7": {
     taslak: true,
-    kazanim: ["Claude için bir çalışma klasörü açarsın","Karakterini bir dosyaya yazdırırsın","Claude'un her işte o dosyayı okumasını sağlarsın"],
+    kazanim: ["Claude'un işini ve senin işini ayırırsın","Onaylayan kişi olmayı öğrenirsin","Çalışma klasörünü açarsın"],
     hikaye: [
-      ["Claude'u çalışanın gibi düşün",[
-        "Her gün aynı şeyi anlatırsan **yorulursun** ve karakter **bozulur.**",
-        "Ona **bir kez yazılı talimat** ver. Claude her işte önce o dosyayı okur."]],
-      ["4 adımda kur",[],
+      ["Sen onaylayan olursun",[
+        "Her şeyi sen yapmayacaksın. **Üreten Claude, onaylayan sen.**",
+        "Claude'u **istediğin zaman çalışan** bir çalışan gibi düşün. Bir kez net talimat ver, işi o yapsın."],
        null,
-       [["Klasör aç","Claude için sayfanın adıyla bir çalışma klasörü aç."],
-        ["Karakter dosyası","Karakter tarifini yapıştır, **karakter.md** adıyla kaydettir."],
+       [["Claude yapar","Araştırma, plan, kanca (hook), karusel yazısı, alt yazı, görsel komutları, haftalık plan."],
+        ["Sen yaparsın","Karar ver, kontrol et, onayla."]]],
+      ["Başlamadan önce",[
+        "Bilgisayarında **Marka klasörü** adında bir klasör aç.",
+        "Dosya açıp çalışan özellikler (Claude Code) **ücretli planlarda** var. 0-6'da konuştuk."]]
+    ],
+    ipucu: "Her gün aynı şeyi anlatma. **Bir kez yaz,** Claude her işte onu okusun.",
+    gorev: ["Her hafta zamanını yiyen 3 işi yaz","Her birinin yanına yaz: Claude mu, ben mi?","Marka klasörünü aç"]
+  },
+  "0-8": {
+    taslak: true,
+    kazanim: ["Karakterini bir dosyaya yazdırırsın","Claude'un her işte o dosyayı okumasını sağlarsın","Renk ve alt yazı stilini de dosyaya bağlarsın"],
+    hikaye: [
+      ["Claude seni tanısın",[
+        "Claude, seni ne kadar tanırsa o kadar iyi çalışır.",
+        "Bu yüzden ona **her seferinde okuyacağı dosyalar** veriyoruz."],
+       null,
+       [["Karakter dosyası","Karakter tarifini yapıştır, **karakter.md** adıyla kaydettir."],
         ["Kural ekle","Her görselden önce karakter.md'yi okumasını söyle."],
         ["Diğer dosyalar","Renk ve alt yazı stili için de ayrı dosya aç."]]],
       ["Karakter tarifine ne yazılır?",[
@@ -398,7 +414,7 @@ const ICERIK = {
     ipucu: "Karakter bozulursa dosyayı değiştirme. Claude'a sadece **\"karakter.md dosyasını yeniden oku\"** de.",
     gorev: ["Claude için bir klasör aç","Karakter tarifini yazıp karakter.md olarak kaydettir","Claude'dan bir görsel iste ve karakterin aynı kaldığını kontrol et"]
   },
-  "0-8": {
+  "0-9": {
     taslak: true,
     kazanim: ["Higgsfield'ı Claude'a bağlarsın","Bağlantının çalıştığını test edersin","Planlama ve ölçüm için neyi nerede tutacağını bilirsin"],
     hikaye: [
@@ -407,7 +423,7 @@ const ICERIK = {
         "Karakter dosyan (karakter.md) da burada işe yarar: Claude **önce onu okur,** sonra görseli üretir."],
        null,
        [["Bağlayıcıları aç","Claude'un ayarlarında bağlayıcılar (connectors) bölümüne gir."],
-        ["Higgsfield'ı ekle","Listeden Higgsfield'ı seç, hesabınla giriş yap, izin ver."],
+        ["Higgsfield'ı ekle","Aşağıdaki bağlantı adresini ekle, hesabınla giriş yap, izin ver."],
         ["Bağlantıyı test et","Claude'a bakiyeni sor. Cevap verirse bağlantı **çalışıyor.**"]]],
       ["Planlama ve ölçüm",[
         "Bunlar için **ek bağlantı şart değil.** Ücretsiz başla."],
@@ -415,6 +431,7 @@ const ICERIK = {
        [["Planlama","Gönderileri Meta Business Suite'te planla."],
         ["Ölçüm","0-4'teki 4 sayıyı (izlenme, yorum, mesaj, satın alma) Notion tablona yaz."]]]
     ],
+    adres: ["Higgsfield bağlantı adresi","https://mcp.higgsfield.ai/mcp"],
     komut: "Higgsfield hesabımdaki kredi bakiyemi göster.",
     ipucu: "Cevap gelmediyse bağlantı kopmuştur. Bağlayıcıyı **kaldırıp yeniden ekle.**",
     gorev: ["Higgsfield'ı Claude'a bağla","Bakiye komutuyla bağlantıyı test et","Claude'dan karakter.md'yi okuyup bir görsel iste"]
@@ -508,6 +525,7 @@ function render(){
     v.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { S.rev[id] = Object.assign({n:""}, S.rev[id], {s:b.dataset.s}); save(); render(); });
     $("#note").oninput = e => { S.rev[id] = Object.assign({s:""}, S.rev[id], {n:e.target.value}); save(); };
     const cc = $("#cmdcopy"); if (cc) cc.onclick = () => { try { navigator.clipboard.writeText($("#cmd").textContent).then(() => { $("#cmdmsg").textContent = "Kopyalandı."; }, () => { $("#cmdmsg").textContent = "Kopyalanamadı."; }); } catch(e) { $("#cmdmsg").textContent = "Kopyalanamadı."; } };
+    const c3 = $("#cmd3copy"); if (c3) c3.onclick = () => { try { navigator.clipboard.writeText($("#cmd3").textContent).then(() => { $("#cmd3msg").textContent = "Kopyalandı."; }, () => { $("#cmd3msg").textContent = "Kopyalanamadı."; }); } catch(e) { $("#cmd3msg").textContent = "Kopyalanamadı."; } };
     const c2 = $("#cmd2copy"); if (c2) c2.onclick = () => { try { navigator.clipboard.writeText($("#cmd2").textContent).then(() => { $("#cmd2msg").textContent = "Kopyalandı."; }, () => { $("#cmd2msg").textContent = "Kopyalanamadı."; }); } catch(e) { $("#cmd2msg").textContent = "Kopyalanamadı."; } };
     const upd = () => { const n = v.querySelectorAll("input[data-k]"); const e = $("#cnt"); if (e) e.textContent = [...n].filter(i=>i.checked).length + "/" + n.length; };
     v.querySelectorAll("input[data-k]").forEach(i => i.onchange = () => { S.chk[i.dataset.k] = i.checked; save(); upd(); }); upd();
@@ -533,6 +551,7 @@ function govde(id){
   if (c.tablo2) h += `<div class="box"><h2>${esc(c.tablo2[0])}</h2><div class="stepl">${c.tablo2[1].map(r=>r[2]?`<div class="tool"><div class="lt${r[3]?" lg":""}">${r[3]?`<img src="${r[3]}" alt="">`:esc(r[0][0])}</div><div class="tx"><strong>${esc(r[0])}</strong><span>${fmt(r[1])}</span><em class="chip" style="font-style:normal">${esc(r[2])}</em></div></div>`:`<div class="stepc"><span><strong>${esc(r[0])}</strong><br>${fmt(r[1])}</span></div>`).join("")}</div></div>`;
   if (c.ipucu) h += `<div class="mdy">${HAT}<div><small>Madam diyor ki</small><p>${fmt(c.ipucu)}</p></div></div>`;
   if (c.icinde) h += `<div class="box"><h2>Eğitimin içinde ne var</h2><div class="kit">${c.icinde.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div></div>`;
+  if (c.adres) h += `<div class="box"><h2>${esc(c.adres[0])}</h2><p class="small">Bu adresi kopyalayıp Claude'un bağlayıcı ekleme kutusuna yapıştır.</p><pre class="cmd" id="cmd3">${esc(c.adres[1])}</pre><button class="btn ghost" id="cmd3copy">Adresi kopyala</button> <span class="small" id="cmd3msg"></span></div>`;
   if (c.komut) h += `<div class="box"><h2>Claude'a yapıştır</h2><p class="small">Bu komutu kopyalayıp Claude'a yapıştır.</p><pre class="cmd" id="cmd">${esc(c.komut)}</pre><button class="btn ghost" id="cmdcopy">Komutu kopyala</button> <span class="small" id="cmdmsg"></span></div>`;
   if (c.bilmiyorsan) h += `<div class="box"><h2>${esc(c.bilmiyorsan[0])}</h2><p class="small">${esc(c.bilmiyorsan[1])}</p><pre class="cmd" id="cmd2">${esc(c.bilmiyorsan[2])}</pre><button class="btn ghost" id="cmd2copy">Cümleyi kopyala</button> <span class="small" id="cmd2msg"></span></div>`;
   if (c.adimlar) h += `<div class="box"><h2>İlk 7 gün</h2><div class="stepl">${c.adimlar.map((x,i)=>`<div class="stepc"><b>${i+1}</b><span>${esc(x)}</span></div>`).join("")}</div></div>`;
