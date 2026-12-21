@@ -157,6 +157,7 @@ textarea{background:#fff7ea;color:var(--ink);border-color:var(--cardline)}
 /* araç kartları ve "Madam diyor ki" */
 .tool{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.6);border:1px solid var(--cardline);border-radius:14px;padding:12px 14px}
 .tool .lt{flex:none;width:38px;height:38px;border-radius:10px;background:#2a1405;color:#ffb23e;display:grid;place-items:center;font-family:var(--display);font-size:20px}
+.tool .lt.lg{background:#fff;border:1px solid var(--cardline)}.tool .lt img{width:24px;height:24px}
 .tool .tx{flex:1;min-width:0}
 .tool .tx strong{display:block;font-size:17px;color:var(--ink)}
 .tool .tx span{display:block;color:#5b3414;font-size:15px;line-height:1.45;margin:2px 0 8px}
@@ -255,6 +256,7 @@ const ICERIK = {
     komut: "Ben yüzümü göstermeden evden içerik üretip kendi dijital ürünümü satmak istiyorum. Bana tek tek 3 soru sor. Cevaplarıma göre bana uygun bir ürün fikri ve bu ürünü alacak tek bir kişi öner.",
     bilmiyorsan: ["Henüz karar vermedin mi? Claude'a söyle.","Bir alanı doldurmayı bilmiyorsan boş bırakma. Şu cümleyi yapıştır:","Bunu henüz kararlaştırmadım. Uydurma, bana sorular sorarak karar vermeme yardım et."],
     adimlar: ["Ürünü kime satacağını seç","Ürün fikrini seç ve test et","Karakterini oluştur","İlk 3 gönderiyi hazırla","Ürünü PDF olarak yaz","Shopier mağazanı aç","İlk satış çağrını paylaş"],
+    ipucu: "Dersleri **sırayla** yap. Atlarsan sistem yarım kalır.",
     gorev: ["Eğitimin sonunda ulaşmak istediğin tek hedefi bir cümleyle yaz","Hazır malzemelerin yerini not et","Her gün eğitime ayıracağın saati belirle"]
   },
   "0-2": {
@@ -275,6 +277,7 @@ const ICERIK = {
         "**Karakterimin gizemli bir kadın imajı olmasını istedim.** Bu yüzden onu siyah şapkalı ve paltolu yaptım. Karakterin kadın olmasının sebebi, benim de bir kadın olmam.",
         "**Renk tonunu bilinçli seçmedim.** Bir görsel ürettiğimde arka planın amber turuncu rengini sevdim. Karakterimi hep o amber turuncu tonundaki mekânla birleştirdim. Hoşuma gitti ve devam ettim."],"karakter.jpg"]
     ],
+    ipucu: "İlgi çeken kişi ile **satın alan kişi** aynı değildir. Ben bunu 280.000 izlenmeyle öğrendim.",
     gorev: ["Kendi hikâyeni üç cümleyle yaz: ne yaşadın, ne denedin, ne öğrendin","Takipçi ile müşteri arasındaki farkı bir cümleyle yaz"]
   },
   "0-3": {
@@ -298,6 +301,7 @@ const ICERIK = {
         "Aşağıdaki görevi yaparken adımların çoğu **henüz kurulmamış** olabilir. Yeni başlıyorsan bu çok normal.",
         "Böylece neyi kurman gerektiğini görmüş olursun."]]
     ],
+    ipucu: "Satışı **adımlara** böl. Kişinin hangi adımda vazgeçtiğini ancak böyle görürsün.",
     gorev: ["Kendi ürünün için 6 adımı yaz","İlk hangi adımı kuracağını seç"]
   },
   "0-4": {
@@ -320,6 +324,7 @@ const ICERIK = {
         "İlgi çeken ama ürününle alakası olmayan içerikten uzak dur.",
         "Takipçi sayın artmasa bile, **doğru kişiler** gelsin."]]
     ],
+    ipucu: "İzlenmeye değil, **mesaja ve satın almaya** bak.",
     gorev: ["Son 3 gönderine bak: hangisi seni en çok sevindirdi?","O gönderi ürününü alacak kişiye mi hitap ediyordu? Evet ya da hayır yaz"]
   },
   "0-5": {
@@ -346,7 +351,7 @@ const ICERIK = {
       ["Zaman","\"Çalışıyorum ya da çocuklarım var, buna vaktim olmaz.\""],
       ["Ürün fikri","\"Satacak bir ürünüm yok, ne satacağımı bilmiyorum.\""],
       ["Satış","\"Yapsam bile bir şey satamam, kimse almaz.\""]]],
-    ipucu: "Bu tablo bir **tahmindir.** Gerçek engelleri gelen mesajlardan ve yorumlardan öğrenirsin. Yeni bir engel duydukça tabloyu güncelle.",
+    ipucu: "Bu tablo bir **tahmin.** Gerçek engelleri gelen mesajlardan ve yorumlardan öğrenirsin.",
     komut: "Ben [ürünümü] satıyorum. Ürünümü alacak kişi [kim]. Bu kişinin ödeme yapmadan önce aklından geçebilecek 5 engeli yaz. Her engel için bir gönderi fikri öner. Bilmediğin bir şeyi uydurma, bana sor.",
     gorev: ["Ürününü alacak kişinin aklındaki en büyük engeli tek cümleyle yaz","Bu engeli kaldıracak bir gönderi fikri yaz","Claude'a yukarıdaki komutu yapıştır ve cevabındaki engellerden sana uyanı seç"]
   },
@@ -359,12 +364,12 @@ const ICERIK = {
         "Hepsi ücretli olmak zorunda değil. **Ücretsiz olanlarla başla.**"]]
     ],
     tablo: ["Gerekli araçlar",[
-      ["Claude","Çalışanın. Gönderilerini yazar, dosyalarını okur, planlar.","Pro plan, yaklaşık 1.000 TL/ay"],
+      ["Claude","Çalışanın. Gönderilerini yazar, dosyalarını okur, planlar.","Pro plan, yaklaşık 1.000 TL/ay","logo-claude.svg"],
       ["Higgsfield","Karakter ve karusel görsellerini üretir.","Starter plan yeterli, krediler ücretli"],
-      ["Meta Business Suite","Gönderilerini önceden planlar.","Ücretsiz"]]],
+      ["Meta Business Suite","Gönderilerini önceden planlar.","Ücretsiz","logo-meta.svg"]]],
     tablo2: ["Ücretsiz destek",[
-      ["Notion","İçerik takvimin ve haftalık planın burada durur.","Ücretsiz plan yeterli"],
-      ["Rakip analizi","3-5 sayfaya bak, en çok ilgi alanları Notion tablona yaz. Claude'a yapıştır, stratejini çıkarsın.","Ücretsiz"],
+      ["Notion","İçerik takvimin ve haftalık planın burada durur.","Ücretsiz plan yeterli","logo-notion.svg"],
+      ["Rakip analizi","3-5 sayfaya bak, en çok ilgi alanları Notion tablona yaz. Claude'a yapıştır, stratejini çıkarsın.","Ücretsiz","logo-instagram.svg"],
       ["Otomatik mesaj","Önce mesajları elle gönder. Sonra ücretsiz planı olan bir araç dene (örneğin ManyChat).","Planın sınırını kontrol et"]]],
     ipucu: "Önce ücretsiz araçlarla başla. Sadece seni **gerçekten yavaşlatan** şey için ödeme yap.",
     gorev: ["Kullanacağın araçların listesini yaz","Her birinin aylık maliyetini topla","Şimdilik almayacağın araçları ayır"]
@@ -501,8 +506,8 @@ function govde(id){
   if (c.kazanim) h += `<div class="box"><h2>Bu derste öğreneceksin</h2>${ul(c.kazanim)}</div>`;
   if (c.giris) h += `<div class="box"><h2>Giriş</h2><p>${esc(c.giris)}</p></div>`;
   if (c.hikaye) h += c.hikaye.map(x=>`<section class="story"><h2>${esc(x[0])}</h2>${x[2]?`<img class="sheet" src="${x[2]}" alt="Şapkalı Madam karakter sayfası">`:""}${x[1].map(t=>`<div class="para">${t.split(/(?<=[.!?])\s+/).map(c2=>`<p>${fmt(c2)}</p>`).join("")}</div>`).join("")}${x[3]?`<div class="stepl">${x[3].map((y,i)=>`<div class="stepc"><b>${i+1}</b><span><strong>${esc(y[0])}</strong><br>${fmt(y[1])}</span></div>`).join("")}</div>`:""}</section>`).join("");
-  if (c.tablo) h += `<div class="box"><h2>${esc(c.tablo[0])}</h2><div class="stepl">${c.tablo[1].map(r=>r[2]?`<div class="tool"><div class="lt">${esc(r[0][0])}</div><div class="tx"><strong>${esc(r[0])}</strong><span>${fmt(r[1])}</span><em class="chip" style="font-style:normal">${esc(r[2])}</em></div></div>`:`<div class="stepc"><span><strong>${esc(r[0])}</strong><br>${fmt(r[1])}</span></div>`).join("")}</div></div>`;
-  if (c.tablo2) h += `<div class="box"><h2>${esc(c.tablo2[0])}</h2><div class="stepl">${c.tablo2[1].map(r=>r[2]?`<div class="tool"><div class="lt">${esc(r[0][0])}</div><div class="tx"><strong>${esc(r[0])}</strong><span>${fmt(r[1])}</span><em class="chip" style="font-style:normal">${esc(r[2])}</em></div></div>`:`<div class="stepc"><span><strong>${esc(r[0])}</strong><br>${fmt(r[1])}</span></div>`).join("")}</div></div>`;
+  if (c.tablo) h += `<div class="box"><h2>${esc(c.tablo[0])}</h2><div class="stepl">${c.tablo[1].map(r=>r[2]?`<div class="tool"><div class="lt${r[3]?" lg":""}">${r[3]?`<img src="${r[3]}" alt="">`:esc(r[0][0])}</div><div class="tx"><strong>${esc(r[0])}</strong><span>${fmt(r[1])}</span><em class="chip" style="font-style:normal">${esc(r[2])}</em></div></div>`:`<div class="stepc"><span><strong>${esc(r[0])}</strong><br>${fmt(r[1])}</span></div>`).join("")}</div></div>`;
+  if (c.tablo2) h += `<div class="box"><h2>${esc(c.tablo2[0])}</h2><div class="stepl">${c.tablo2[1].map(r=>r[2]?`<div class="tool"><div class="lt${r[3]?" lg":""}">${r[3]?`<img src="${r[3]}" alt="">`:esc(r[0][0])}</div><div class="tx"><strong>${esc(r[0])}</strong><span>${fmt(r[1])}</span><em class="chip" style="font-style:normal">${esc(r[2])}</em></div></div>`:`<div class="stepc"><span><strong>${esc(r[0])}</strong><br>${fmt(r[1])}</span></div>`).join("")}</div></div>`;
   if (c.ipucu) h += `<div class="mdy">${HAT}<div><small>Madam diyor ki</small><p>${fmt(c.ipucu)}</p></div></div>`;
   if (c.icinde) h += `<div class="box"><h2>Eğitimin içinde ne var</h2><div class="kit">${c.icinde.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div></div>`;
   if (c.komut) h += `<div class="box"><h2>Claude'a yapıştır</h2><p class="small">Bu komutu kopyalayıp Claude'a yapıştır.</p><pre class="cmd" id="cmd">${esc(c.komut)}</pre><button class="btn ghost" id="cmdcopy">Komutu kopyala</button> <span class="small" id="cmdmsg"></span></div>`;
