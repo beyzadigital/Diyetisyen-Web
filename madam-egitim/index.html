@@ -284,6 +284,38 @@ textarea{background:#fff7ea;color:var(--ink);border-color:var(--cardline)}
 .k-sm b{font-size:14.5px;font-weight:600;line-height:1.25}.k-sm .p{margin-left:auto;font-size:12px;color:var(--muted)}
 .k-ls2{margin:2px 0 8px 12px;padding-left:8px;border-left:1px solid rgba(255,178,62,.25)}
 .k-sec2{font-family:ui-monospace,monospace;letter-spacing:.18em;font-size:12px;color:var(--muted);margin:18px 6px 4px}
+
+.car{margin:0 0 22px}
+.car [hidden]{display:none!important}
+.car .cs{position:relative;min-height:400px;border-radius:18px;padding:20px 18px 34px;overflow:hidden;background:radial-gradient(120% 90% at 80% 100%,#7a3a0c 0%,#3a1a07 45%,#1c0e04 100%);border:1px solid #6a3a14;box-shadow:0 5px 0 #3a1f08,0 10px 18px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:12px}
+.car .ck{font:700 11px ui-monospace,monospace;letter-spacing:.16em;color:var(--gold)}
+.car .ch1{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:28px;line-height:1.05;color:#fff4e0;margin:0}
+.car .ch1 em{font-style:normal;color:var(--gold)}
+.car .cl{font-size:19px;font-weight:800;color:#fff4e0;line-height:1.35}
+.car .cl.g{color:var(--gold)}
+.car .rows{display:flex;flex-direction:column;gap:5px;max-width:76%}
+.car .rw{display:flex;gap:12px;font-size:14.5px;font-weight:700;color:#fff4e0;border-bottom:1px solid #5a3414;padding:5px 0}
+.car .rw b{font-family:Oswald,sans-serif;color:var(--gold);min-width:26px}
+.car .two{display:flex;gap:10px;margin-bottom:60px}
+.car .cd{flex:1;border:1px solid #6a3a14;background:rgba(0,0,0,.25);border-radius:12px;padding:12px;font-weight:800;color:#fff4e0;font-size:15px;display:flex;flex-direction:column;gap:8px}
+.car .cd b{font-family:Oswald,sans-serif;font-size:22px;color:var(--gold)}
+.car .pill{align-self:flex-start;background:#fdecd2;color:#2a1405;border-radius:7px;padding:3px 8px;font:700 11px Oswald,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.car .miss{border:1px solid #6a3a14;background:rgba(0,0,0,.28);border-radius:12px;padding:10px 12px;color:#fff4e0;font-weight:700;font-size:14.5px;line-height:1.35;max-width:76%}
+.car .miss b{display:block;font-family:Oswald,sans-serif;color:var(--gold);text-transform:uppercase;font-size:16px}
+.car .strike{text-decoration:line-through;color:#c9a37a;font-weight:700;font-size:16px}
+.car .cream{background:#fdecd2;color:#2a1405;border-radius:10px;padding:12px 14px;font-weight:800;font-size:17px}
+.car .chips{display:flex;flex-wrap:wrap;gap:8px}
+.car .chips span{background:#fdecd2;color:#2a1405;border-radius:8px;padding:6px 10px;font:700 14px Oswald,sans-serif;text-transform:uppercase}
+.car .pz{position:absolute;right:4px;bottom:20px;height:120px;width:auto;pointer-events:none}
+.car .dash{position:absolute;left:18px;bottom:14px;display:flex;gap:5px}
+.car .dash i{width:22px;height:3px;border-radius:2px;background:#5a3414}
+.car .dash i.on{background:var(--gold)}
+.car .nav{display:flex;align-items:center;justify-content:center;gap:22px;margin:14px 0 8px}
+.car .nav button{width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(180deg,#ffc561,#e5781f);color:#2a1405;font-size:22px;font-weight:900;box-shadow:0 4px 0 #9a4a0c;cursor:pointer}
+.car .nav button:disabled{background:#3a2210;color:#7a5a3a;box-shadow:none;cursor:default}
+.car .nav span{font:700 20px Oswald,sans-serif;color:#fff4e0}
+.car .cap{background:rgba(0,0,0,.25);border:1px solid #4a2a10;border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.55}
+.car .cap strong{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -367,8 +399,22 @@ const VIDEO = {
   "5-1":{tur:"ekran"},"5-2":{tur:"karakter"},"5-3":{tur:"ekran"},"5-4":{tur:"ekran"},"5-5":{tur:"karakter"}
 };
 const TUR = {karakter:"Şapkalı Madam anlatır", ekran:"Ekran kaydı"};
+
+const SLAYT = {
+"1-5":[
+ {h:["Gönderi satmaz,","<em>inanç satar</em>"],body:`<div class="cl">Her gün paylaşıyorsun.</div><div class="cl">İnsanlar beğeniyor.</div><div class="cl g">Ama kimse almıyor.</div>`,poz:"dusun",cap:"Her gün paylaşım yapıyorsun. İnsanlar beğeniyor. Ama satış gelmiyor. Çünkü insanlar gönderiyi değil, **inancı** satın alır."},
+ {h:["Satın almadan önce","<em>7 inanç</em>"],body:`<div class="rows"><div class="rw"><b>İ1</b>"Çözmem gereken bir sorunum var."</div><div class="rw"><b>İ2</b>"Bunun bir çözüm yolu var."</div><div class="rw"><b>İ3</b>"Bu kişi konuyu biliyor."</div><div class="rw"><b>İ4</b>"Onun yöntemi gerçekten işe yarıyor."</div><div class="rw"><b>İ5</b>"Bunu ben de yapabilirim."</div><div class="rw"><b>İ6</b>"Bu ürün bana yardım eder."</div><div class="rw"><b>İ7</b>"Fiyatını hak ediyor."</div></div>`,poz:"onay",cap:"İnsanlar, kafalarında birkaç şey doğru olduğunda satın alır. Bu eğitim 7 inanç kullanır. İlk 5 inanç **sorunla, çözümle ve seninle** ilgili. Son 2 inanç **sattığın şeyle** ilgili."},
+ {h:["Yöntem mi,","<em>ürün mü?</em>"],body:`<div class="two"><div class="cd"><b>İ4</b>"Onun yöntemi gerçekten işe yarıyor."<span class="pill">= Senin yöntemin</span></div><div class="cd"><b>İ6</b>"Bu ürün bana yardım eder."<span class="pill">= Sattığın şey</span></div></div>`,poz:"isaret",cap:"İki inanç sık karışır. Dördüncü inanç **yöntemle** ilgili: yöntem gerçekten çalışıyor mu? Altıncı inanç **ürünle** ilgili: bu ürün bana yardım eder mi? İnsanlar almadan önce **ikisine de** ihtiyaç duyar."},
+ {h:["Her gönderiyi beğeniyor.","<em>Hiç almıyor.</em>"],body:`<span class="pill">Örnek (uydurma)</span><div class="cl">7 günlük atıştırmalık rehberi</div><div class="miss"><b>Eksik: İ4</b>Yöntemin işe yaradığını hiç görmedi.</div><div class="miss"><b>Eksik: İ6</b>Rehberin kendisine uygun olduğundan emin değil.</div>`,poz:"dur",cap:"Bu örnek **uydurma.** Bir takipçi her gönderini beğeniyor ama 7 günlük atıştırmalık rehberini almıyor. Belki yöntemin işe yaradığını hiç görmedi: **dördüncü inanç** eksik. Ya da rehberin kendisine uygun olduğundan emin değil: **altıncı inanç** eksik."},
+ {h:["Daha iyi","<em>bir soru sor</em>"],body:`<div class="strike">"Bugün ne paylaşsam?"</div><div class="cream">"Alıcım almadan önce neye inanmalı?"</div><div class="cl">Sonra: <span style="color:var(--gold)">bu gönderi hangi inancı kuruyor?</span></div>`,poz:"isaret",cap:"**\"Bugün ne paylaşsam?\"** diye sormayı bırak. **\"Alıcım almadan önce neye inanmalı?\"** diye sor. Sonra her gönderiye bak: hangi inancı kuruyor? Her gönderi **en az bir inanç** kurmalı."},
+ {h:["Alıcının","<em>sorunlarıyla başla</em>"],body:`<div class="chips"><span>10 sorun</span><span>10 soru</span><span>10 itiraz</span><span>10 istek</span><span>10 hata</span></div><div class="cl g">= 50 gönderi fikri</div>`,poz:"kavus",cap:"İnançlarda mı takıldın? Kendi fikirlerinle değil, **alıcının sorunlarıyla** başla. 10 sorun, 10 soru, 10 itiraz (hayır demelerinin nedenleri), 10 istek ve 10 hata yaz. Bu, alıcının kendi sözleriyle **50 gönderi fikri** demek."}
+]};
+function carHtml(id){const S=SLAYT[id];if(!S)return "";const sl=S.map((x,i)=>`<div class="cs" data-i="${i}" ${i?'hidden':''}><div class="ck">DERS ${id}</div><h3 class="ch1">${x.h[0]}<br>${x.h[1]}</h3>${x.body}<img class="pz" src="pozlar/w_${x.poz}.png" alt=""><div class="dash">${S.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join("")}</div></div>`).join("");
+ return `<div class="car" data-n="${S.length}" data-i="0">${sl}<div class="nav"><button class="cp" aria-label="Önceki" disabled>‹</button><span class="cc">1 / ${S.length}</span><button class="cn" aria-label="Sonraki">›</button></div><div class="cap">${S.map((x,i)=>`<div class="cx" data-i="${i}" ${i?'hidden':''}>${fmt(x.cap)}</div>`).join("")}</div></div>`;}
+document.addEventListener("click",e=>{const b=e.target.closest(".car .cp,.car .cn");if(!b)return;const c=b.closest(".car"),n=+c.dataset.n;let i=+c.dataset.i+(b.classList.contains("cn")?1:-1);i=Math.max(0,Math.min(n-1,i));c.dataset.i=i;c.querySelectorAll(".cs,.cx").forEach(el=>el.hidden=+el.dataset.i!==i);c.querySelector(".cc").textContent=(i+1)+" / "+n;c.querySelector(".cp").disabled=i===0;c.querySelector(".cn").disabled=i===n-1;});
 function vidHtml(L){
   if (L.type==="Yazı") return "";
+  if (L.type==="Slayt" && SLAYT[L.id]) return carHtml(L.id);
   if (L.type==="Slayt") return `<div class="video"><div>${HAT}<p>Karusel slaytları buraya gelecek</p></div></div>`;
   const v = VIDEO[L.id] || {};
   if (v.dosya) return `<div class="video vready"><video controls playsinline preload="metadata" ${v.afis?`poster="${v.afis}"`:""} src="${v.dosya}"></video></div>`;
