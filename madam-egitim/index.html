@@ -356,7 +356,7 @@ const MODS = [
     ["2-4","Değişimi yaz: ürünü alan kişinin hayatı nasıl olacak?","Yazı"],
     ["2-5","AI ile ürün metnini yaz","Video"],
     ["2-6","Ürünü PDF'e dönüştür","Video"],
-    ["2-7","Nerede satacaksın? Shopier ile ilk mağazan","Video"]
+    ["2-7","Nerede satacaksın? Ödeme aracıyla ilk mağazan","Video"]
   ]},
   {id:"m2", t:"Yüzsüz yüzün: Şapkalı Madam", l:[
     ["3-1","Yüzsüz çizgi film sayfası nedir?","Video"],
@@ -383,7 +383,7 @@ const MODS = [
     ["5-1","Profil kontrolü","Video"],
     ["5-2","Tek çağrı, tek anahtar kelime","Video"],
     ["5-3","Anahtar kelime ile otomatik mesaj (DM)","Video"],
-    ["5-4","Shopier mağazanı düzenle ve ürünü yayınla","Video"],
+    ["5-4","Satış mağazanı düzenle ve ürünü yayınla","Video"],
     ["5-5","Hikâyelerde satış","Video"]
   ]},
   {id:"m5", t:"Günde bir saatlik rutin", l:[
@@ -475,7 +475,6 @@ const ICERIK = {
     gorev: ["Bu haftanın 4 sorusunu cevapla","Gelecek hafta değiştireceğin tek şeyi yaz"]
   },
   "1-1": {
-    taslak: true,
     kazanim: ["Eğitimin 5 modülde nasıl ilerlediğini bilirsin","İlk 7 günde ne yapacağını bilirsin","Eğitimle birlikte hangi hazır malzemeleri alacağını bilirsin"],
     giris: "Hoş geldin! Bu eğitimde **yüzünü göstermeden** kendi karakterini oluşturarak **kendi dijital ürününü** oluşturmayı ve ürününü **satışa çevirmeyi** öğreneceksin. 5 modül var. Dersleri **sırayla** yap. Her dersin sonunda küçük bir görev var.",
     icinde: [
@@ -485,12 +484,11 @@ const ICERIK = {
     ],
     komut: "Ben yüzümü göstermeden evden içerik üretip kendi dijital ürünümü satmak istiyorum. Bana tek tek 3 soru sor. Cevaplarıma göre bana uygun bir ürün fikri ve bu ürünü alacak tek bir kişi öner.",
     bilmiyorsan: ["Henüz karar vermedin mi? Claude'a söyle.","Bir alanı doldurmayı bilmiyorsan boş bırakma. Şu cümleyi yapıştır:","Bunu henüz kararlaştırmadım. Uydurma, bana sorular sorarak karar vermeme yardım et."],
-    adimlar: ["Ürünü kime satacağını seç","Ürün fikrini seç ve test et","Karakterini oluştur","İlk 3 gönderiyi hazırla","Ürünü PDF olarak yaz","Shopier mağazanı aç","İlk satış çağrını paylaş"],
+    adimlar: ["Ürünü kime satacağını seç","Ürün fikrini seç ve test et","Karakterini oluştur","İlk 3 gönderiyi hazırla","Ürünü PDF olarak yaz","Satış mağazanı aç","İlk satış çağrını paylaş"],
     ipucu: "Dersleri **sırayla** yap. Atlarsan sistem yarım kalır.",
     gorev: ["Eğitimin sonunda ulaşmak istediğin tek hedefi bir cümleyle yaz","Hazır malzemelerin yerini not et","Her gün eğitime ayıracağın saati belirle"]
   },
   "1-2": {
-    taslak: true,
     kazanim: ["Neden bu yola çıktığımı ve ilk hatalarımı bilirsin","Takipçi ile müşteri arasındaki farkı anlarsın","Satışı engelleyen hataları kendi sayfanda tanırsın"],
     hikaye: [
       ["Neden başladım?",[
@@ -527,7 +525,6 @@ const ICERIK = {
     bitti: "Satışı engelleyen hataları **biliyorsun.** Kendi hikâyen 4-2 dersinde kanıtına dönüşecek."
   },
   "1-3": {
-    taslak: true,
     kazanim: ["Bir satışın baştan sona hangi adımlardan geçtiğini görürsün","Hangi adımları kurman gerektiğini anlarsın","Kendi ürünün için eksiklerini fark edersin"],
     hikaye: [
       ["Satış tek adımda olmaz",[
@@ -548,7 +545,6 @@ const ICERIK = {
     gorev: ["Kendi ürünün için 6 adımı yaz","İlk hangi adımı kuracağını seç"]
   },
   "1-4": {
-    taslak: true,
     kazanim: ["Görüntülenme ile satışın aynı şey olmadığını anlarsın","Hangi sayılara bakman gerektiğini bilirsin","Yorumları ve beğenileri doğru okursun","Yanlış kitleyi çekmemek için ne yapacağını öğrenirsin"],
     hikaye: [
       ["Hangi gönderi daha iyi ipucu?",[
@@ -596,7 +592,6 @@ const ICERIK = {
     gorev: ["1-3'teki 6 adımın her birinin yanına yaz: çalışıyor, bozuk ya da bilinmiyor","Kendi gönderinde önce bozuk ya da bilinmeyen adımı kontrol et","Son 3 gönderine bak: hangisi ürününü alacak kişiye hitap ediyordu? Evet ya da hayır yaz"]
   },
   "1-5": {
-    taslak: true,
     kazanim: ["İnsanların neden satın aldığını anlarsın","Satın almadan önce gereken 7 inancı bilirsin","Her gönderine \"hangi inancı kuruyor?\" diye sorarsın"],
     yapacaksin: "Alıcının satın almadan önce sahip olması gereken **7 inancı**, onun kendi kelimeleriyle yazacaksın. Sonra **son 6 gönderin** için birer etiket oluşturacaksın.",
     ihtiyac: "**Notların.** Henüz gönderin yok mu? 4-3 dersinde yazacağın gönderi fikirlerini kullan. Henüz ürünün yok mu? Yapmayı planladığın ürünü tek satırda yaz, örneğin \"kısa bir rehber...\".",
@@ -639,7 +634,6 @@ const ICERIK = {
     gorev: ["7 inancı alıcının kendi kelimeleriyle yaz. 1. inançla başla. Örnek (uydurma): \"Akşam atıştırmalıklarını kontrol edemiyorum ve bundan bıktım.\" Sonra kalanını aynı şekilde yaz","Son 6 gönderine bak (daha azsa hepsini etiketle). Her birinin yanına kurduğu inancı yaz. Bazıları hiçbir inanç kurmayabilir, bunu bilmek faydalı","Henüz gönderin yok mu? Onun yerine 4-3 dersinde yazacağın gönderi fikirlerini etiketle"]
   },
   "1-6": {
-    taslak: true,
     kazanim: ["Hangi araçlara ihtiyacın olduğunu bilirsin","Her aracın ne işe yaradığını anlarsın","Aylık maliyetini önceden görürsün"],
     yapacaksin: "Bu derste kullanacağın **beş hesabı** oluşturacaksın.",
     ihtiyac: "**Bir telefon ya da dizüstü bilgisayar.** Kamera, geniş bir takipçi kitlesi ya da büyük bir bütçe gerekmiyor.",
@@ -654,7 +648,7 @@ const ICERIK = {
       ["Higgsfield","Karakter görsellerini oluşturur. Claude ile bağlantı kurar.","Ücretli krediler, küçükten başla"],
       ["Notion","Haftalık paylaşımlarının yer aldığı yer.","Ücretsiz","logo-notion.svg"],
       ["Metricool","Tam zamanında senin yerine paylaşım yapar.","Ücretsiz plan"],
-      ["Ödeme","Ürünü sattığın ve ödemeyi aldığın yer.","Henüz belirlenmedi"]]],
+      ["Ödeme","Ürünü sattığın ve ödemeyi aldığın yer.","Eğitimin sonunda belli olacak"]]],
     tablo2: ["Ücretsiz destek",[
       ["Rakip analizi","3-5 sayfaya bak, en çok ilgi alanları Notion tablona yaz. Claude'a yapıştır, stratejini çıkarsın.","Ücretsiz","logo-instagram.svg"],
       ["Otomatik mesaj","Önce mesajları elle gönder. Sonra ücretsiz planı olan bir araç dene (örneğin ManyChat).","Planın sınırını kontrol et"]]],
@@ -663,7 +657,6 @@ const ICERIK = {
   },
 
   "1-7": {
-    taslak: true,
     kazanim: ["Claude'un işini ve senin işini ayırırsın","Onaylayan kişi olmayı öğrenirsin","Çalışma klasörünü açarsın"],
     giris: "**Başlamadan önce:** bilgisayarında **Marka klasörü** adında bir klasör aç. Claude'un Kod sekmesi için **ücretli bir Claude planı** gerekir. Bazı adımlarda örnek ekranlar kullanıldı, bu yüzden seninki biraz farklı görünebilir.",
     hikaye: [
@@ -681,7 +674,6 @@ const ICERIK = {
     gorev: ["Haftada zamanını en çok tüketen 3 işi yaz","Her birinin yanına yaz: Claude mu, ben mi?","Marka klasörünü aç"]
   },
   "1-8": {
-    taslak: true,
     kazanim: ["Marka beynini bir klasörde toplarsın","Claude'un her işte o dosyaları okumasını sağlarsın","Claude'un yazdığı her dosyayı okuyup onaylarsın"],
     giris: "**İsteğe bağlı örnek:** Bu video, marka dosyalarını Claude'un Kod sekmesiyle kaydetmenin bir yolunu gösteriyor. 1-7'de klasörünü açtıysan aynı klasörde devam et.",
     hikaye: [
@@ -713,7 +705,6 @@ const ICERIK = {
     gorev: ["Marka beyni konuşmasını yap, üç soruyu yanıtla","Claude'un yazdığı her dosyayı oku, sonra kabul et","Dosyaları Claude'da bir projeye ekle ya da marka klasöründe sakla"]
   },
   "1-9": {
-    taslak: true,
     kazanim: ["Higgsfield ve Notion'ı Claude'a bağlarsın","Bağlantının çalıştığını test edersin","Planlama ve ölçüm için neyi nerede tutacağını bilirsin"],
     giris: "Bağlantılar, Claude'un diğer araçlarını senin yerine kullanmasını sağlar. Bağlantı kurulduktan sonra sadece istemen yeterli. **Higgsfield:** Claude karakter görsellerini oluşturur. **Notion:** Claude haftalık planını yazar. **Metricool:** Claude gönderilerinin zamanlamasına yardımcı olur. Bunları Claude'da tek tek bağla. Videoda Higgsfield ve Notion için örnek ekranlar kullanıldı, bu yüzden seninkiler biraz farklı görünebilir. Metricool henüz videoda yok.",
     hikaye: [
@@ -791,7 +782,6 @@ const ICERIK = {
     gorev: ["8 zip dosyasını indir","8 beceriyi Claude'a yükle","Yukarıdaki komutu çalıştır, 3 kanca iste"]
   },
   "1-11": {
-    taslak: true,
     kazanim: ["Claude'dan dürüst eleştiri istersin","Gönderindeki en zayıf iki satırı bulursun","Neyin kalacağına kendin karar verirsin"],
     yapacaksin: "Paylaşımlarından birinde **en zayıf iki satırı** bulup düzelteceksin.",
     ihtiyac: "Daha önce yazdığın bir **gönderi** ve **Claude.**",
@@ -866,7 +856,7 @@ const HAT = `<img class="av" src="avatar.jpg" alt="Şapkalı Madam">`;
 
 const MM = {
   m0:{l1:"BAŞLA",l2:"BURADAN",poz:"omuz",ack:"Neden satış gelmediğini, benim hatalarımı ve Claude'u çalışanın olarak nasıl kuracağını öğren.",bit:"Satışı engelleyen hataları biliyorsun ve Claude çalışanın olarak hazır."},
-  m1:{l1:"TEK ÜRÜN,",l2:"TEK DEĞİŞİM",poz:"dusun",ack:"Tek bir kişinin tek bir sorununu seç, ürününü yaz, PDF yap ve Shopier'da sat.",bit:"Ürünün, satış cümlen ve ilk mağazan hazır."},
+  m1:{l1:"TEK ÜRÜN,",l2:"TEK DEĞİŞİM",poz:"dusun",ack:"Tek bir kişinin tek bir sorununu seç, ürününü yaz, PDF yap ve satış sayfanda sat.",bit:"Ürünün, satış cümlen ve ilk mağazan hazır."},
   m2:{l1:"YÜZSÜZ",l2:"YÜZÜN",poz:"kavus",ack:"Yüzünü göstermeden karakter sayfanı kur: Şapkalı Madam.",bit:"Karakterin ve her görselde aynı yüzün hazır."},
   m3:{l1:"İNANÇ KURAN",l2:"GÖNDERİLER",poz:"isaret",ack:"Satın almadan önce kişinin ihtiyaç duyduğu inancı kuran gönderiler yaz.",bit:"Her gönderinin tek bir görevi var ve gönderilerini kendi sesinle yazıyorsun."},
   m4:{l1:"SATIŞ",l2:"YOLU",poz:"telefon",ack:"Profilinden mağazana tek çağrılık satış yolunu kur.",bit:"Profilin, otomatik mesajın ve mağazan satışa hazır."},
