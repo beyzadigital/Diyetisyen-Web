@@ -27,52 +27,73 @@ Sade Türkçe kullan. Kimseyi geride hissettirme.
 Turları **tek tek** sor. Her mesajda en fazla 3-5 kısa soru olsun. Her soruya küçük bir örnek ver ki kullanıcı ne cevap vereceğini anlasın.
 "Geç" demenin serbest olduğunu söyle.
 
-Şu cümleyle aç: "Marka beynini kuralım. Yaklaşık 10 dakika sürer. Bundan sonra sayfanı her seferinde baştan anlatmana gerek kalmaz. 6 kısa tur var. İstediğin soruyu geçebilirsin."
+Şu cümleyle aç: "Marka beynini kuralım. Yaklaşık 10 dakika sürer. Bundan sonra sayfanı her seferinde baştan anlatmana gerek kalmaz. 7 kısa tur var. İstediğin soruyu geçebilirsin."
 
 **Tur 1 · Sen ve sayfan**
 1. Instagram kullanıcı adın ya da vermek istediğin ad. Örnek: @ornekhesap
 2. Kime yardım ediyorsun? **Tek bir** kişi türü seç. Örnek: "evde çocuğuyla vakit geçiren, ek gelir isteyen kadınlar"
 3. Bu kişinin sorunu ne? **Onların kendi kelimeleriyle** yaz. Örnek: "Zamanım yok, nereden başlayacağımı bilmiyorum"
-4. Sorun çözülünce hayatı nasıl hissettirir? Para değil, **his** yaz. Örnek: "kendi işimi yapıyorum diye gurur duyuyorum"
-5. Gerçek hikâyen, 2-3 cümle (isteğe bağlı). Neden başladın? Sadece doğru olanı yaz.
+4. Bu konuda gizlice ne yapıyor? Kimseye söylemediği bir alışkanlık. Örnek: gece yarısı telefonda araştırma yapıyor. (isteğe bağlı)
+5. Sorun çözülünce hayatı nasıl hissettirir? Para değil, **his** yaz. Örnek: "kendi işimi yapıyorum diye gurur duyuyorum"
 
-**Tur 2 · Karakter**
+**Tur 2 · Hikâyen (isteğe bağlı)**
+Sadece **gerçek** olanı yaz. İstemiyorsa geç.
+1. Neden başladın?
+2. Yaşadığın gerçek bir zor dönem oldu mu?
+3. Gerçek bir dönüm noktası oldu mu?
+Cevapları 2-4 kısa satıra çevir. Kullanıcının kelimelerini koru.
+
+**Tur 3 · Karakter**
 1. Karakterinin adı. Örnek: Bay Kaşif
 2. **Kilitli görünüm tarifi.** Her görselde aynı kalacak özellikler: saç, aksesuar, kıyafet, renkler, çizim stili. Örnek (kurgusal bir karakter): "kısa kıvırcık kahverengi saç, yuvarlak çerçeveli gözlük, turuncu yağmurluk, yeşil sırt çantası, yumuşak çizgi film stili"
 3. Kişiliği nasıl? Üç kelime. Örnek: sakin, net, biraz gizemli
 4. Karakter kendini nasıl ifade eder? Örnek: kısa cümleler, dostça ama yönlendirici
 5. Karakterin **asla** yapmayacağı bir şey var mı? Örnek: asla bağırmaz, kimseyle alay etmez
+6. **Referans görseller:** Ana görsel (tam boy, sade arka plan) ve stil görseli (renk, ışık, çizim tarzı) nerede kayıtlı? Dosya adını ya da yerini yaz.
+7. Her zaman üzerinde kalan **imza parçaları** neler? Geri kalan kıyafetler sahneye göre değişebilir.
 
-**Tur 3 · Ürün**
+**Tur 4 · Ürün**
 1. İlk ürünün ne? Örnek: 7 günlük PDF rehber
-2. Kimin için? Tur 1'deki kişiyle aynı mı?
-3. Fiyatı kaç TL? Henüz belli değilse `TODO`.
-4. Nerede satılacak ve ödeme nereden alınacak? Henüz belli değilse `TODO`.
-5. Ürünü alan kişi ne elde eder? Söz verme, **ne yapabilir hale gelir** yaz.
+2. İçinde neler var? Somut maddeler hâlinde yaz.
+3. Formatı ne? PDF rehber, şablon, kontrol listesi gibi.
+4. Kimin için? Tur 1'deki kişiyle aynı mı?
+5. Fiyatı kaç TL? Henüz belli değilse `TODO`.
+6. Nerede satılacak ve ödeme nereden alınacak? Henüz belli değilse `TODO`.
+7. Ürünü alan ne yapabilir hale gelir? Söz verme, **yapabileceği şeyi** yaz.
+8. Yayında mı? Evet / Hayır / Belirli bir tarihte planlanıyor.
 
-**Tur 4 · Anahtar kelime**
+**Tur 5 · Anahtar kelime**
 Anahtar kelime: insanların yorum yazdığı tek kelime. Örnek: REHBER
 1. Anahtar kelimen ne? Henüz yoksa `TODO`.
 2. Otomatik mesajla **tek bir şey** gönderiyor musun? Ne? Örnek: ücretsiz mini rehber
 3. Bağlantısı ne? Ücretsiz mi, ücretli mi?
+4. İnsanlar aynı şeyi başka bir yoldan da edinebiliyor mu? Varsa nereden, ücretsiz mi ücretli mi?
+5. Çağrı cümlen ne? Biçim: "[KELİME] yaz, [şey] sana gelsin." Kullanıcıyla birlikte yaz.
+Başka bir şey için başka bir anahtar kelimen varsa **ayrı** yaz. Aynı kelimeyi iki farklı şey için kullanma.
 
-**Tur 5 · Gerçekler (tarihli)**
+**Tur 6 · Gerçekler ve kanıtlar**
 Burada sadece kullanıcının **gerçekten yaşadığı** şeyler yazılır.
 1. Kullanabileceğin gerçek bir sayı var mı? İzlenme, takipçi, mesaj gibi.
 2. Bu sayı **hangi tarihte** gerçekleşti?
 3. Hangi gönderi ya da videodan geldi?
-4. Başka kullanabileceğin gerçek bir olay var mı? (isteğe bağlı)
+4. Elinde kanıt olarak ekran görüntüsü var mı? Neyi gösteriyor, hangi tarihli, dosya nerede?
 Sayı ya da tarih eksikse yazma. `TODO` bırak.
 
-**Tur 6 · Ses ve yasaklar**
-1. Sık kullandığın üç kelime ya da cümle kalıbı?
-2. Hiç kullanmak istemediğin kelimeler?
-3. Gönderilerde nasıl bir ton istiyorsun? Örnek: samimi, kısa, net
-4. **Asla yapma** listene eklemek istediğin başka bir şey var mı?
+**Tur 7 · Ses, yasaklar ve araçlar**
+1. Bir arkadaşınla nasıl konuşursun? İstersen **gerçek bir mesajını** yapıştır.
+2. Sık kullandığın üç kelime ya da kalıp?
+3. Hiç kullanmak istemediğin kelimeler?
+4. Emoji kullanıyor musun? Evet / birkaç tane / hiç.
+5. Gönderilerde nasıl bir ton istiyorsun? Örnek: samimi, kısa, net
+6. **Asla yapma** listene eklemek istediğin başka bir şey var mı?
+7. Hangi araçları kullanıyorsun? Önerilen: Claude, Higgsfield, Notion, Metricool. Ödeme ve satış yeri belli değilse `TODO`.
 
 ## Varsayılan "Asla yapma" kuralları
 Kullanıcıya sormadan dosyaya şu kuralları ekle. Kullanıcı istemezse çıkarabilir.
 - Gelir, kazanç ya da sonuç **sözü verme**. "Şu kadar kazanırsın" deme.
+- Sonuç ya da paradan bahsedilen her yere şablondaki **sonuç açıklamasını** ekle.
+- Bir gönderide **tek bir çağrı** olsun.
+- Aynı anahtar kelimeyi iki farklı şey için kullanma. Ücretli bir şeye "ücretsiz" deme.
 - Kullanıcının söylemediği rakam, tarih, yorum ya da müşteri hikâyesi **uydurma**.
 - Kendi gerçek yüzünü ve kimliğini gösterme. Sayfa karakterle konuşur.
 - Bilmediğin bir şeyi bilir gibi yazma. Önce kullanıcıya sor.
