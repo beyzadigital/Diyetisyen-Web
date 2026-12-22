@@ -217,6 +217,7 @@ textarea{background:#fff7ea;color:var(--ink);border-color:var(--cardline)}
 .box .cnt{color:#ffd9a0!important;text-shadow:0 2px 0 #4a2205}
 .box.review{border:0!important}
 .box .cmd,.cmd{background:linear-gradient(180deg,#fffbf2 0%,#f7e3c2 100%)!important;color:#2a1405!important;border:1px solid #e6bc84!important;box-shadow:inset 0 2px 0 #fff,0 5px 0 #cf9857,0 9px 14px rgba(70,30,0,.3)!important;text-shadow:none!important;font-weight:600;margin:12px 0 18px}
+.video.vready{padding:0;border:0;background:#000;overflow:hidden;display:block}.video video{width:100%;height:100%;display:block;border-radius:14px;background:#000}
 </style>
 </head>
 <body>
@@ -283,6 +284,26 @@ const MODS = [
   ]}
 ];
 
+
+
+/* ---------- Videolar: tür ve (hazır olunca) dosya adı ----------
+   tur: "karakter" = Şapkalı Madam anlatır (sessiz karakter + Merve sesi), "ekran" = ekran kaydı (tıklayarak gösterim)
+   dosya: videoyu bu klasöre koyup adını buraya yaz, örn. "video/0-3.mp4" (afiş: "video/0-3.jpg") */
+const VIDEO = {
+  "0-3":{tur:"karakter"},"0-4":{tur:"karakter"},"0-7":{tur:"karakter"},"0-8":{tur:"ekran"},"0-9":{tur:"ekran"},
+  "1-2":{tur:"karakter"},"1-3":{tur:"ekran"},"1-5":{tur:"ekran"},"1-6":{tur:"ekran"},"1-7":{tur:"ekran"},
+  "2-1":{tur:"karakter"},"2-3":{tur:"ekran"},"2-7":{tur:"karakter"},
+  "3-3":{tur:"karakter"},"3-4":{tur:"karakter"},"3-6":{tur:"ekran"},"3-7":{tur:"karakter"},"3-8":{tur:"ekran"},"3-9":{tur:"karakter"},"3-10":{tur:"karakter"},
+  "4-1":{tur:"ekran"},"4-2":{tur:"karakter"},"4-3":{tur:"ekran"},"4-4":{tur:"ekran"},"4-5":{tur:"karakter"}
+};
+const TUR = {karakter:"Şapkalı Madam anlatır", ekran:"Ekran kaydı"};
+function vidHtml(L){
+  if (L.type==="Yazı") return "";
+  if (L.type==="Slayt") return `<div class="video"><div>${HAT}<p>Karusel slaytları buraya gelecek</p></div></div>`;
+  const v = VIDEO[L.id] || {};
+  if (v.dosya) return `<div class="video vready"><video controls playsinline preload="metadata" ${v.afis?`poster="${v.afis}"`:""} src="${v.dosya}"></video></div>`;
+  return `<div class="video"><div>${HAT}<p>Video buraya gelecek</p>${v.tur?`<em class="chip" style="font-style:normal">${TUR[v.tur]}</em>`:""}</div></div>`;
+}
 
 /* ---------- Ders içerikleri (onaylanan metinler buraya işlenir) ---------- */
 const ICERIK = {
@@ -599,7 +620,7 @@ function render(){
     const r = S.rev[id] || {s:"", n:""};
     v.innerHTML = `${menu}<div class="crumb">${esc(L.mod.t)} · Ders ${esc(L.id)}</div>
       <div class="lh"><h1>${esc(L.title)}</h1><span class="chip">${esc(L.type)}</span></div>
-      ${L.type==="Yazı"?"":`<div class="video"><div>${HAT}<p>${L.type==="Slayt"?"Karusel slaytları buraya gelecek":"Video buraya gelecek"}</p></div></div>`}
+      ${vidHtml(L)}
       ${govde(id)}
       <div class="box review"><h2>Senin onayın</h2>
         <div class="seg" role="group" aria-label="Onay durumu">
