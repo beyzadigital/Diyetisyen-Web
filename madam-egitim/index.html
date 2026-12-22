@@ -324,33 +324,38 @@ const ICERIK = {
   },
   "0-2": {
     taslak: true,
-    kazanim: ["Yolumu ve bu eğitimi neden hazırladığımı bilirsin","Takipçi ile müşteri arasındaki farkı anlarsın","Benim yaptığım hatayı tekrarlamazsın"],
+    kazanim: ["Neden bu yola çıktığımı ve ilk hatalarımı bilirsin","Takipçi ile müşteri arasındaki farkı anlarsın","Satışı engelleyen hataları kendi sayfanda tanırsın"],
     hikaye: [
-      ["Ben kimim?",[
-        "**Ben bir diyetisyenim.** Özel sektörde çalışıyordum.",
-        "İş yerindeki baskı ve stres beni yordu. **Ayrıldım.**",
-        "Evden ek gelir yollarını araştırdım. **Yüzümü göstermeden** içerik üretip **kendi dijital ürünümü** satabileceğimi gördüm.",
-        "Bu eğitimi **aynı yolda olanlar** için hazırladım."]],
-      ["En büyük hatam: yanlış kitle",[
-        "Sayfamı hızlı büyütmek istedim. Konuyla alakasız ama ilgi çeken reels'ler ürettim.",
-        "**5 Aralık 2026** tarihli bir videom **280.000 kez izlendi.** Bana **1.300 takipçi** getirdi.",
-        "Ama **yanlış kitleydi.** İlgi çeken kişi ile satın alan kişi **aynı değil.**",
-        "Şimdi reels'lerim **ürününü satışa dönüştürmek** üzerine. Karusellerim para konusunda:"],
+      ["Neden başladım?",[
+        "**Ben bir diyetisyenim.** İşimden ayrıldım.",
+        "İş yerindeki baskı ve stres beni yordu.",
+        "Şimdi başka bir sektörde çalışıyorum. **İşimin yanında ek gelir** istedim.",
+        "Evden, **yüzümü göstermeden** kendi dijital ürünümü satmaya karar verdim.",
+        "İlk dijital ürünüm bu. Bu eğitimi **aynı yolda olanlar** için hazırladım."]],
+      ["Yaptığım 3 hata",[],
        null,
-       [["Efsane","**Büyük para** olmadan başlanmaz."],
-        ["9-5","Çalışmanın **saatlik karşılığı.**"],
-        ["Gerçek","**Küçük** başlayabilirsin."]]],
-      ["Neden yüzümü göstermiyorum?",[
-        "**Her gün kamera karşısında hazırlanmak istemedim.**",
-        "Yapay zekâ karakteri ile hikâyeler çok daha **pratik ve kolay.**"]],
+       [["Yanlış kitle çektim","**5 Aralık 2026** tarihli bir videom **280.000 kez izlendi.** Bana **1.300 takipçi** getirdi. Konuyla alakasız ama ilgi çeken içerik üretmiştim. İlgi çeken kişi ile satın alan kişi **aynı değildi.**"],
+        ["Sürekli yeni sayfa açtım","Birkaç video çekmek ve aynı anda gönderi paylaşmak **yorucuydu.** Bunaldım. Karakterlerim istediğim gibi olmayınca **sayfayı sürdüremedim.**"],
+        ["Satmaya odaklanmadım","Diğer sayfalarımda **hiçbir şey satmaya** çalışmadım. İçerik ürettim ama ürün yoktu."]]],
+      ["Öğrendiğim şey",[
+        "Gelen mesajlarda kişinin **sorununu net anlamadan** ürün satılmaz.",
+        "Sürekli **ücretsiz bilgi** verirsen, insanlar her şeyi ücretsiz almaya çalışır.",
+        "İnsanların **inancını** ve ürünü **neden alacaklarını** düşünmek gerekir.",
+        "Gönderileri bu düşünceye göre hazırlarsan **ikna edici** olur."]],
+      ["Bu yüzden ne yaptım?",[],
+       null,
+       [["Önce kişinin sorununu anla","Ürünü kimin için yaptığını **netleştir.** (Modül 1)"],
+        ["Gönderiyi inanca göre hazırla","Kişinin **neden alacağını** düşün, gönderiyi ona göre yaz. (Modül 3)"],
+        ["Yüzünü göstermeden yap","Ben de yüzümü göstermek istemedim. **Şapkalı Madam** böyle doğdu. (Modül 2)"]]],
       ["Şapkalı Madam nasıl doğdu?",[
         "Karakterimin **gizemli bir kadın** olmasını istedim."],
        "karakter.jpg",
        [["Siyah şapka ve palto","**Gizemli** görünsün diye. Kadın yaptım çünkü ben de bir kadınım."],
         ["Amber turuncu","Bilinçli seçmedim. Bir görselde arka planı **sevdim,** hep o tonla devam ettim."]]]
     ],
-    ipucu: "İlgi çeken kişi ile **satın alan kişi** aynı değildir. Ben bunu 280.000 izlenmeyle öğrendim.",
-    gorev: ["Kendi hikâyeni üç cümleyle yaz: ne yaşadın, ne denedin, ne öğrendin","Takipçi ile müşteri arasındaki farkı bir cümleyle yaz"]
+    ipucu: "Başlamak için her şeyi çözmüş olmana gerek yok. **Bu hataları tekrarlamamak** yeter.",
+    gorev: ["Daha önce başlattığın her sayfayı, ürünü ya da fikri yaz. İnsanların en çok sorduğunu daire içine al","En büyük 3 hatanı dürüstçe yaz. Bunlar 3-2 dersindeki hikâyenin parçası olacak","Bir sonraki derse geç"],
+    bitti: "Satışı engelleyen hataları **biliyorsun.** Kendi hikâyen 3-2 dersinde kanıtına dönüşecek."
   },
   "0-3": {
     taslak: true,
@@ -690,6 +695,7 @@ function govde(id){
   if (c.bilmiyorsan) h += `<div class="box"><h2>${esc(c.bilmiyorsan[0])}</h2><p class="small">${esc(c.bilmiyorsan[1])}</p><pre class="cmd" id="cmd2">${esc(c.bilmiyorsan[2])}</pre><button class="btn ghost" id="cmd2copy">Cümleyi kopyala</button> <span class="small" id="cmd2msg"></span></div>`;
   if (c.adimlar) h += `<div class="box"><h2>İlk 7 gün</h2><div class="stepl">${c.adimlar.map((x,i)=>`<div class="stepc"><b>${i+1}</b><span><em class="tg">${esc(x)}</em></span></div>`).join("")}</div></div>`;
   if (c.gorev) h += `<div class="box"><h2>Şimdi yap <span class="cnt" id="cnt"></span></h2>${c.gorev.map((x,i)=>`<label class="chk"><input type="checkbox" data-k="${id}:${i}" ${S.chk[id+":"+i]?"checked":""}><span>${esc(x)}</span></label>`).join("")}</div>`;
+  if (c.bitti) h += `<div class="box"><h2>Bittiğinde</h2><p>${fmt(c.bitti)}</p></div>`;
   return h;
 }
 
