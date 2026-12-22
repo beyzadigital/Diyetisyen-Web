@@ -218,6 +218,66 @@ textarea{background:#fff7ea;color:var(--ink);border-color:var(--cardline)}
 .box.review{border:0!important}
 .box .cmd,.cmd{background:linear-gradient(180deg,#fffbf2 0%,#f7e3c2 100%)!important;color:#2a1405!important;border:1px solid #e6bc84!important;box-shadow:inset 0 2px 0 #fff,0 5px 0 #cf9857,0 9px 14px rgba(70,30,0,.3)!important;text-shadow:none!important;font-weight:600;margin:12px 0 18px}
 .video.vready{padding:0;border:0;background:#000;overflow:hidden;display:block}.video video{width:100%;height:100%;display:block;border-radius:14px;background:#000}
+
+/* ---- uygulama görünümü: kontrol paneli, modül kartları, modül sayfası ---- */
+.k-hero{position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,rgba(47,23,7,.0) 0%,rgba(23,11,3,.92) 62%),url(arkaplan.jpg) center/cover;border:1px solid rgba(255,178,62,.28);box-shadow:0 14px 34px rgba(0,0,0,.45);padding:0 0 22px}
+.k-art{position:relative;height:330px;display:flex;justify-content:center;align-items:flex-end;background:radial-gradient(circle at 50% 95%,rgba(255,178,62,.55),rgba(229,120,31,0) 62%)}
+.k-art>img{height:316px;width:auto;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}
+.k-prog{position:absolute;left:14px;right:14px;bottom:-4px;display:flex;gap:14px;align-items:center;padding:12px 16px;border-radius:18px;background:rgba(28,14,4,.82);border:1px solid rgba(255,178,62,.25);backdrop-filter:blur(8px)}
+.k-prog b{display:block;font-size:16px;color:#fff}.k-prog span{font-size:13.5px;color:var(--muted)}
+.k-ring{--p:0;flex:none;width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,178,62,.18) 0);display:grid;place-items:center;position:relative}
+.k-ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#241006}
+.k-ring i{position:relative;font-style:normal;font-weight:800;font-size:14px;color:#fff}
+.k-body{padding:34px 20px 0}
+.k-tag{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:99px;background:rgba(255,178,62,.12);border:1px solid rgba(255,178,62,.28);color:var(--cream);font-size:13.5px}
+.k-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.k-body h1{font-size:clamp(34px,9vw,46px);text-transform:none;margin:14px 0 10px;line-height:1.05;color:#fff;text-shadow:0 3px 0 #8f420a,0 7px 12px rgba(0,0,0,.5)}
+.k-body h1 i{font-style:normal;color:var(--gold)}
+.k-body p{color:var(--muted);font-size:17px;margin:0 0 18px}
+.k-cta{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:14px;background:linear-gradient(180deg,#ffc95f,#f0961c);color:#2a1204;font-weight:800;text-decoration:none;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 5px 0 #9c5a0e,0 10px 16px rgba(0,0,0,.4)}
+.k-name{display:flex;gap:10px;align-items:center;margin-top:18px;color:var(--muted);font-size:14.5px;flex-wrap:wrap}
+.k-name input{flex:1;min-width:140px;max-width:240px;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,178,62,.3);background:rgba(28,14,4,.7);color:var(--cream);font:inherit}
+.k-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.k-st{border-radius:20px;padding:16px;background:linear-gradient(180deg,#3b1f0a,#2a1405);border:1px solid rgba(255,178,62,.2);box-shadow:0 6px 0 #120802,0 12px 18px rgba(0,0,0,.35)}
+.k-st small{display:block;font-family:ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:var(--muted);margin-bottom:6px}
+.k-st b{font-family:var(--display);font-size:34px;line-height:1;color:#fff}.k-st em{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:4px}
+.k-st.hot{background:linear-gradient(180deg,#ffc25a,#e5781f);border-color:#ffd78f}.k-st.hot small,.k-st.hot em{color:#4a2008}.k-st.hot b{color:#2a1405}
+.k-next{display:flex;gap:14px;align-items:center;padding:14px;border-radius:20px;background:linear-gradient(180deg,#3b1f0a,#2a1405);border:1px solid rgba(255,178,62,.2);text-decoration:none;color:inherit;box-shadow:0 6px 0 #120802,0 12px 18px rgba(0,0,0,.35)}
+.k-next .th{flex:none;width:92px;height:70px;border-radius:12px;background:radial-gradient(circle at 60% 100%,rgba(255,178,62,.5),transparent 70%),#170b03;position:relative;overflow:hidden}
+.k-next .th img{position:absolute;right:2px;bottom:0;height:88%}
+.k-next small,.k-eb{font-family:ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+.k-next b{display:block;font-size:18px;color:#fff;margin:2px 0}.k-next span{font-size:14px;color:var(--muted)}
+.k-sec{margin:26px 0 12px}.k-sec h2{font-size:clamp(26px,7vw,34px);text-transform:none;color:#fff;margin-top:4px}.k-sec h2 i{font-style:normal;color:var(--gold)}
+.k-mc{display:block;border-radius:24px;overflow:hidden;margin-bottom:16px;text-decoration:none;color:inherit;background:linear-gradient(180deg,#2f1707,#1c0e04);border:1px solid rgba(255,178,62,.22);box-shadow:0 8px 0 #120802,0 16px 24px rgba(0,0,0,.4)}
+.k-bn{position:relative;height:210px;overflow:hidden;background:radial-gradient(circle at 72% 105%,rgba(255,178,62,.6),rgba(229,120,31,0) 58%),linear-gradient(rgba(255,178,62,.05) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,rgba(255,178,62,.05) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(180deg,#2a1405,#120802)}
+.k-bn .bd{position:absolute;left:16px;top:16px;padding:4px 11px;border-radius:99px;background:linear-gradient(180deg,#ffb23e,#e5781f);color:#2a1204;font-weight:800;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.k-bn .tt{position:absolute;left:18px;top:54px;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(28px,8vw,38px);line-height:1;color:#fff;text-shadow:0 3px 0 #8f420a,0 6px 10px rgba(0,0,0,.5)}
+.k-bn .tt i{display:block;font-style:normal;color:var(--gold)}
+.k-bn img{position:absolute;right:6px;bottom:0;height:92%;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.k-mi{padding:16px 18px 18px}
+.k-mi .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.k-pp{font-size:12.5px;padding:3px 10px;border-radius:99px;background:rgba(255,178,62,.12);border:1px solid rgba(255,178,62,.25);color:var(--cream)}
+.k-mi h3{font-size:22px;text-transform:none;color:#fff;margin:8px 0 6px;line-height:1.15}
+.k-mi p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.k-mf{display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--muted)}
+.k-mf .bar{flex:1;margin:0}
+.k-bc{font-size:13.5px;color:var(--muted)}.k-bc a{color:var(--gold);text-decoration:none}
+.k-mh h1{font-size:clamp(30px,8vw,42px);text-transform:none;color:#fff;margin:10px 0 8px;text-shadow:0 3px 0 #8f420a,0 6px 10px rgba(0,0,0,.5)}
+.k-mh p{color:var(--muted);font-size:17px;margin:0 0 16px}
+.k-act{display:flex;gap:14px;align-items:center;margin:0 0 18px}
+.k-bit{border-radius:20px;padding:16px 18px;background:rgba(28,14,4,.72);border:1px solid rgba(255,178,62,.28);margin-bottom:18px}
+.k-bit p{margin:6px 0 0;color:var(--cream);font-size:16.5px}
+.k-ls{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;margin-bottom:12px;text-decoration:none;color:inherit;background:linear-gradient(180deg,#3b1f0a,#2a1405);border:1px solid rgba(255,178,62,.18);box-shadow:0 5px 0 #120802,0 9px 14px rgba(0,0,0,.3)}
+.k-ls .no{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(255,178,62,.12);color:var(--gold);font-family:var(--display);font-size:17px}
+.k-ls.ok .no{background:rgba(143,196,111,.18);color:var(--ok)}
+.k-ls .tx{flex:1;min-width:0}.k-ls b{display:block;font-size:17px;color:#fff;line-height:1.25}.k-ls em{font-style:normal;font-size:13.5px;color:var(--muted)}
+.k-ls em u{text-decoration:none;color:var(--gold);font-weight:700}
+.k-sm{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;text-decoration:none;color:var(--cream);margin-top:4px}
+.k-sm:hover,.k-sm.on{background:var(--panel2)}.k-sm.on{box-shadow:inset 3px 0 0 var(--gold)}
+.k-sm small{display:block;font-family:ui-monospace,monospace;letter-spacing:.14em;font-size:11px;color:var(--gold)}
+.k-sm b{font-size:14.5px;font-weight:600;line-height:1.25}.k-sm .p{margin-left:auto;font-size:12px;color:var(--muted)}
+.k-ls2{margin:2px 0 8px 12px;padding-left:8px;border-left:1px solid rgba(255,178,62,.25)}
+.k-sec2{font-family:ui-monospace,monospace;letter-spacing:.18em;font-size:12px;color:var(--muted);margin:18px 6px 4px}
 </style>
 </head>
 <body>
@@ -595,7 +655,53 @@ const $ = s => document.querySelector(s);
 /* Şapkalı Madam yer tutucu çizimi. Kendi karakter görselini bağlayınca bununla değişecek. */
 const HAT = `<img class="av" src="avatar.jpg" alt="Şapkalı Madam">`;
 
+
+const MM = {
+  m0:{l1:"BAŞLA",l2:"BURADAN",poz:"omuz",ack:"Neden satış gelmediğini, benim hatalarımı ve Claude'u çalışanın olarak nasıl kuracağını öğren.",bit:"Satışı engelleyen hataları biliyorsun ve Claude çalışanın olarak hazır."},
+  m1:{l1:"TEK ÜRÜN,",l2:"TEK DEĞİŞİM",poz:"dusun",ack:"Tek bir kişinin tek bir sorununu seç, ürününü yaz, PDF yap ve Shopier'da sat.",bit:"Ürünün, satış cümlen ve ilk mağazan hazır."},
+  m2:{l1:"YÜZSÜZ",l2:"YÜZÜN",poz:"kavus",ack:"Yüzünü göstermeden karakter sayfanı kur: Şapkalı Madam.",bit:"Karakterin ve her görselde aynı yüzün hazır."},
+  m3:{l1:"İNANÇ KURAN",l2:"GÖNDERİLER",poz:"isaret",ack:"Satın almadan önce kişinin ihtiyaç duyduğu inancı kuran gönderiler yaz.",bit:"Her gönderinin tek bir görevi var ve gönderilerini kendi sesinle yazıyorsun."},
+  m4:{l1:"SATIŞ",l2:"YOLU",poz:"telefon",ack:"Profilinden mağazana tek çağrılık satış yolunu kur.",bit:"Profilin, otomatik mesajın ve mağazan satışa hazır."}
+};
+const MI = m => MODS.indexOf(m);
+function mstat(m){ const n = m.l.length, d = m.l.filter(x => S.done[x[0]]).length; return {n, d, v:m.l.filter(x=>x[2]==="Video").length, p:n?Math.round(d/n*100):0}; }
+function nextLesson(){ return ALL.find(x => !S.done[x.id]) || ALL[0]; }
+const dno = id => id.replace("-", ".");
+const TI = {Video:"▶ Video", Slayt:"▪ Slayt", "Yazı":"≡ Yazı"};
+const ring = p => `<div class="k-ring" style="--p:${p}"><i>%${p}</i></div>`;
+function modCard(m){
+  const i = MI(m), mm = MM[m.id], st = mstat(m);
+  return `<a class="k-mc" href="#m-${m.id}"><div class="k-bn"><span class="bd">Modül ${i+1}</span><div class="tt">${mm.l1}<i>${mm.l2}</i></div><img src="pozlar/w_${mm.poz}.png" alt=""></div>
+    <div class="k-mi"><div class="row"><span class="k-eb">MODÜL ${i+1}</span><span class="k-pp">%${st.p} tamamlandı</span></div><h3>${esc(m.t)}</h3><p>${esc(mm.ack)}</p>
+    <div class="k-mf"><span>${st.n} ders · ▶ ${st.v} video</span><div class="bar"><i style="width:${st.p}%"></i></div></div></div></a>`;
+}
+function homeHtml(){
+  const kalsin = ALL.filter(x => S.rev[x.id]?.s === "kalsin").length, degissin = ALL.filter(x => S.rev[x.id]?.s === "degissin").length;
+  const p = pct(), doneN = ALL.filter(x => S.done[x.id]).length, modDone = MODS.filter(m => mstat(m).p === 100).length;
+  const nx = nextLesson(), nm = nx.mod, any = doneN > 0;
+  const hello = S.ad ? `Hoş geldin, ${esc(S.ad)}` : "Hoş geldin";
+  return `<section class="k-hero"><div class="k-art"><img src="pozlar/w_onay.png" alt="Şapkalı Madam"><div class="k-prog">${ring(p)}<div><b>${ALL.length} dersten ${doneN}'i</b><span>Devam et, her seferinde bir ders öğren.</span></div></div></div>
+    <div class="k-body"><span class="k-tag" id="hello">${hello}</span><h1>Yüzünü göstermeden <i>ilk satışına</i></h1>
+    <p>Sıfır üründen ilk dijital ürün satışına kadar, adım adım kısa dersler.</p>
+    <a class="k-cta" href="#d-${nx.id}">${dno(nx.id)} dersine ${any?"devam et":"başla"} →</a>
+    <label class="k-name">Sana nasıl hitap edeyim? <input id="adin" value="${esc(S.ad||"")}" placeholder="Adın" autocomplete="given-name"></label></div></section>
+    <div class="k-stats"><div class="k-st hot"><small>İlerleme</small><b>%${p}</b><em>tamamlanan kurs</em></div><div class="k-st"><small>Dersler</small><b>${doneN}/${ALL.length}</b><em>her biri kısa bir ders</em></div>
+    <div class="k-st"><small>Modüller</small><b>${modDone}/${MODS.length}</b><em>bitti</em></div><div class="k-st"><small>Onay</small><b>${kalsin}<span style="font-size:18px;color:var(--muted)"> kalsın</span></b><em>${degissin} değişsin</em></div></div>
+    <a class="k-next" href="#d-${nx.id}"><div class="th"><img src="pozlar/w_${MM[nm.id].poz}.png" alt=""></div><div><small>${any?"SIRADAKİ":"İLK DERS"} · MODÜL ${MI(nm)+1}</small><b>${dno(nx.id)} ${esc(nx.title)}</b><span>${esc(nm.t)} · ${esc(nx.type)}</span></div></a>
+    <div class="k-sec"><span class="k-eb">KURS</span><h2>Sıfırdan ilk satışa kadar <i>${MODS.length} modül</i></h2></div>
+    ${MODS.map(modCard).join("")}
+    <div class="nav"><button class="btn" id="copy">Onay özetini kopyala</button><span class="small" id="cmsg"></span></div>`;
+}
+function modHtml(m){
+  const i = MI(m), mm = MM[m.id], st = mstat(m), first = m.l.find(x => !S.done[x[0]]) || m.l[0];
+  return `<div class="k-bc"><a href="#ana">Kontrol Paneli</a> / Modül ${i+1}</div>
+    <div class="k-mh"><h1>${esc(m.t)}</h1><p>${esc(mm.ack)}</p></div>
+    <div class="k-act">${ring(st.p)}<a class="k-cta" href="#d-${first[0]}">${st.d?"Devam et":"Başla"} →</a></div>
+    <div class="k-bit"><span class="k-eb">BİTTİĞİNDE</span><p>${esc(mm.bit)}</p></div>
+    ${m.l.map(x => `<a class="k-ls ${S.done[x[0]]?"ok":""}" href="#d-${x[0]}"><span class="no">${S.done[x[0]]?"✓":dno(x[0])}</span><span class="tx"><b>${esc(x[1])}</b><em><u>${TI[x[2]]||x[2]}</u> · ${S.rev[x[0]]?.s==="kalsin"?"Kalsın":S.rev[x[0]]?.s==="degissin"?"Değişsin":"Onay bekliyor"}</em></span></a>`).join("")}`;
+}
 function route(){ const h = location.hash.replace(/^#/, ""); return h.startsWith("d-") ? h.slice(2) : null; }
+function routeMod(){ const h = location.hash.replace(/^#/, ""); return h.startsWith("m-") ? MODS.find(m => m.id === h.slice(2)) || null : null; }
 
 /* ---------- Giriş ---------- */
 function gate(){
@@ -622,12 +728,13 @@ function start(){
 function toggleMenu(on){ const o = on === undefined ? !$("#side").classList.contains("open") : on; $("#side").classList.toggle("open", o); $("#scrim").classList.toggle("on", o); }
 function pct(){ return Math.round(Object.values(S.done).filter(Boolean).length / ALL.length * 100); }
 
-function renderSide(cur){
-  const p = pct();
+function renderSide(cur, curMod){
+  const p = pct(); const cm = curMod || (cur && byId(cur) ? byId(cur).mod : null);
   $("#side").innerHTML = `<a class="brand" href="#ana">${HAT}<div><b>${esc(AYAR.ad)}</b><span>${esc(AYAR.alt)}</span></div></a>
     <div class="small">İlerleme: %${p}</div><div class="bar"><i style="width:${p}%"></i></div>
-    ${MODS.map(m => `<div class="mod"><h3>${esc(m.t)}</h3>${m.l.map(x =>
-      `<a class="lnk ${cur===x[0]?"on":""}" href="#d-${x[0]}"><span class="dot ${S.done[x[0]]?"done":""}"></span><span>${esc(x[1])}</span></a>`).join("")}</div>`).join("")}`;
+    <a class="k-sm ${!cur&&!curMod?"on":""}" href="#ana"><b>Kontrol Paneli</b></a>
+    <div class="k-sec2">MODÜLLER</div>
+    ${MODS.map((m,i) => `<a class="k-sm ${cm===m?"on":""}" href="#m-${m.id}"><span><small>MODÜL ${i+1}</small><b>${esc(m.t)}</b></span><span class="p">%${mstat(m).p}</span></a>${cm===m?`<div class="k-ls2">${m.l.map(x => `<a class="lnk ${cur===x[0]?"on":""}" href="#d-${x[0]}"><span class="dot ${S.done[x[0]]?"done":""}"></span><span>${esc(dno(x[0]))} ${esc(x[1])}</span></a>`).join("")}</div>`:""}`).join("")}`;
   $("#pc").textContent = "%" + p; toggleMenu(false);
 }
 
@@ -637,23 +744,18 @@ function revPill(id){
 }
 
 function render(){
-  const id = route(); renderSide(id);
+  const id = route(), cm = routeMod(); renderSide(id, cm); window.scrollTo(0,0);
   const v = $("#view"); const menu = "";
-  if (!id || !byId(id)) {
-    const kalsin = ALL.filter(x => S.rev[x.id]?.s === "kalsin").length;
-    const degissin = ALL.filter(x => S.rev[x.id]?.s === "degissin").length;
-    v.innerHTML = `${menu}<section class="hero">${HAT}<div><h1>${esc(AYAR.ad)} eğitim iskeleti</h1>
-      <p>Bu sayfa eğitimin boş kalıbı. Her derste video alanı, ders metni ve görev kutuları var. Derse girip "Kalsın" ya da "Değişsin" diye işaretle, notunu yaz. Onayladıklarını eğitimin içine ben doldururum.</p></div></section>
-      <div class="stats"><div class="stat"><b>${MODS.length}</b>modül</div><div class="stat"><b>${ALL.length}</b>ders</div>
-      <div class="stat"><b>${kalsin}</b>kalsın</div><div class="stat"><b>${degissin}</b>değişsin</div></div>
-      <div class="mgrid">${MODS.map(m => `<div class="mcard"><h3>${esc(m.t)}</h3><div class="pills">${m.l.map(x =>
-        `<a class="pill" style="text-decoration:none" href="#d-${x[0]}">${x[0]} · ${esc(x[1].length>34?x[1].slice(0,33)+"…":x[1])}</a>`).join("")}</div></div>`).join("")}</div>
-      <div class="nav"><button class="btn" id="copy">Onay özetini kopyala</button><span class="small" id="cmsg"></span></div>`;
+  if (cm && !id) {
+    v.innerHTML = modHtml(cm); $("#bottom").innerHTML = "";
+  } else if (!id || !byId(id)) {
+    v.innerHTML = homeHtml();
+    const an = $("#adin"); if (an) an.oninput = e => { S.ad = e.target.value.trim(); save(); $("#hello").textContent = S.ad ? "Hoş geldin, " + S.ad : "Hoş geldin"; };
     $("#copy").onclick = copySummary; $("#bottom").innerHTML = "";
   } else {
     const L = byId(id), i = ALL.indexOf(L), prev = ALL[i-1], next = ALL[i+1];
     const r = S.rev[id] || {s:"", n:""};
-    v.innerHTML = `${menu}<div class="crumb">${esc(L.mod.t)} · Ders ${esc(L.id)}</div>
+    v.innerHTML = `${menu}<div class="crumb"><a href="#m-${L.mod.id}" style="color:inherit;text-decoration:none">Modül ${MI(L.mod)+1}: ${esc(L.mod.t)}</a> · Ders ${esc(dno(L.id))}</div>
       <div class="lh"><h1>${esc(L.title)}</h1><span class="chip">${esc(L.type)}</span></div>
       ${vidHtml(L)}
       ${govde(id)}
