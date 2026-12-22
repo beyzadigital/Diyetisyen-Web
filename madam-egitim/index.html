@@ -343,7 +343,7 @@ const MODS = [
     ["1-5","İnsanlar gönderi değil inanç satın alır","Slayt"],
     ["1-6","Neye ihtiyacın var, maliyeti ne?","Slayt"],
     ["1-7","Çalışanını işe al: Claude yapar, sen onaylarsın","Video"],
-    ["1-8","Marka beynin: karakter dosyası","Video"],
+    ["1-8","Marka beynin","Video"],
     ["1-9","Higgsfield, Notion ve Metricool'u Claude'a bağla","Video"],
     ["1-10","Claude'u dürüst yap","Slayt"],
     ["1-11","Beceri paketini yükle: Marka Beyni","Video"]
@@ -397,7 +397,7 @@ const MODS = [
    tur: "karakter" = Şapkalı Madam anlatır (sessiz karakter + Merve sesi), "ekran" = ekran kaydı (tıklayarak gösterim)
    dosya: videoyu bu klasöre koyup adını buraya yaz, örn. "video/1-3.mp4" (afiş: "video/1-3.jpg") */
 const VIDEO = {
-  "1-3":{tur:"karakter",dosya:"video/1-3.mp4",afis:"video/1-3.jpg"},"1-4":{tur:"karakter",dosya:"video/1-4.mp4",afis:"video/1-4.jpg"},"1-7":{tur:"ekran",dosya:"video/1-7.mp4",afis:"video/1-7.jpg"},"1-8":{tur:"ekran"},"1-11":{tur:"ekran"},"1-9":{tur:"ekran",dosya:"video/1-9.mp4",afis:"video/1-9.jpg"},
+  "1-3":{tur:"karakter",dosya:"video/1-3.mp4",afis:"video/1-3.jpg"},"1-4":{tur:"karakter",dosya:"video/1-4.mp4",afis:"video/1-4.jpg"},"1-7":{tur:"ekran",dosya:"video/1-7.mp4",afis:"video/1-7.jpg"},"1-8":{tur:"ekran"},"1-11":{tur:"ekran"},"1-8":{tur:"ekran",dosya:"video/1-8.mp4",afis:"video/1-8.jpg"},"1-9":{tur:"ekran",dosya:"video/1-9.mp4",afis:"video/1-9.jpg"},
   "2-2":{tur:"karakter"},"2-3":{tur:"ekran"},"2-5":{tur:"ekran"},"2-6":{tur:"ekran"},"2-7":{tur:"ekran"},
   "3-1":{tur:"karakter"},"3-3":{tur:"ekran"},"3-7":{tur:"karakter"},
   "4-3":{tur:"karakter"},"4-4":{tur:"karakter"},"4-6":{tur:"ekran"},"4-7":{tur:"karakter"},"4-8":{tur:"ekran"},"4-9":{tur:"karakter"},"4-10":{tur:"karakter"},
@@ -680,21 +680,35 @@ const ICERIK = {
   },
   "1-8": {
     taslak: true,
-    kazanim: ["Karakterini bir dosyaya yazdırırsın","Claude'un her işte o dosyayı okumasını sağlarsın","Renk ve alt yazı stilini de dosyaya bağlarsın"],
+    kazanim: ["Marka beynini bir klasörde toplarsın","Claude'un her işte o dosyaları okumasını sağlarsın","Claude'un yazdığı her dosyayı okuyup onaylarsın"],
+    giris: "**İsteğe bağlı örnek:** Bu video, marka dosyalarını Claude'un Kod sekmesiyle kaydetmenin bir yolunu gösteriyor. 1-7'de klasörünü açtıysan aynı klasörde devam et.",
     hikaye: [
-      ["Claude seni tanısın",[
-        "Claude, seni ne kadar tanırsa o kadar iyi çalışır.",
-        "Bu yüzden ona **her seferinde okuyacağı dosyalar** veriyoruz."],
+      ["Marka beynin",[
+        "Claude'un işi, **senin hakkında bildikleriyle** doğru orantılıdır.",
+        "Bu yüzden ona her seferinde okuyacağı bir klasör veriyoruz: **marka beynin.**"],
        null,
-       [["Karakter dosyası","Karakter tarifini yapıştır, **karakter.md** adıyla kaydettir."],
-        ["Kural ekle","Her görselden önce **karakter.md'yi** okumasını söyle."],
-        ["Diğer dosyalar","**Renk** ve **alt yazı stili** için de ayrı dosya aç."]]],
-      ["Karakter tarifine ne yazılır?",[
-        "Saç, yüz, şapka, kıyafet, renkler. **Değişmemesi gereken her şey.**"]]
+       [["Kime yardım ediyorsun","Tek bir kişi ve **onun sorunu.**"],
+        ["Karakterin","Sabit görünümü. **Değişmemesi gereken her şey.**"],
+        ["Ürünün","Ne sattığın ve **kimin için.**"],
+        ["Ses tonun","Nasıl konuştuğun, **hangi kelimeleri kullanmadığın.**"],
+        ["Gerçek rakamların","Sadece **yaşadığın,** tarihli sayılar."],
+        ["Asla yapmayacakların","**Gelir sözü, uydurma rakam, yüz göstermek.**"]]],
+      ["Tek başına yazmıyorsun",[
+        "Claude **seninle konuşur,** sen cevaplarsın.",
+        "Dosyaları **o yazar.** Her dosyayı **kabul etmeden önce oku.**"],
+       null,
+       [["CLAUDE.md","Claude her işe **bunu okuyarak** başlar. Diğer dosyaların yerini burada öğrenir."],
+        ["karakter.md","Karakterinin **sabit görünümü.**"],
+        ["stil.md","**Renkler** ve görsel stili."],
+        ["ses.md","**Ses tonun** ve yasak kelimelerin."]]],
+      ["Sırada ne var?",[
+        "1-11'de **Marka Beyni becerisini** yükleyeceksin.",
+        "O, aynı röportajı **daha ayrıntılı** yapar ve **marka-beyni.md** dosyanı yazar."]]
     ],
-    komut: "Bu klasörde karakter.md adında bir dosya aç. İçine aşağıdaki karakter tarifini aynen yaz. Bundan sonra her görsel istediğimde önce karakter.md dosyasını oku ve karakteri bu tarife göre çiz. Bilmediğin bir şeyi uydurma, bana sor.\n\nKarakter tarifi: [karakterini buraya yaz]",
+    komutBaslik: "Marka beynini başlat",
+    komut: "Marka klasörümü kur. Önce bana üç soru sor: sayfam ne hakkında ve kimin için, karakterim kim ve hiç değişmeyen üç özelliği ne, üç rengim ne. Cevaplarımdan CLAUDE.md, karakter.md, stil.md ve ses.md dosyalarını yaz. Bilmediğim yerleri uydurma, bana sor.",
     ipucu: "Karakter bozulursa dosyayı değiştirme. Claude'a sadece **\"karakter.md dosyasını yeniden oku\"** de.",
-    gorev: ["Claude için bir klasör aç","Karakter tarifini yazıp karakter.md olarak kaydettir","Claude'dan bir görsel iste ve karakterin aynı kaldığını kontrol et"]
+    gorev: ["Marka beyni konuşmasını yap, üç soruyu yanıtla","Claude'un yazdığı her dosyayı oku, sonra kabul et","Dosyaları Claude'da bir projeye ekle ya da marka klasöründe sakla"]
   },
   "1-9": {
     taslak: true,
