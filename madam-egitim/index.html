@@ -306,6 +306,9 @@ textarea{background:#fff7ea;color:var(--ink);border-color:var(--cardline)}
 .car .cream{background:#fdecd2;color:#2a1405;border-radius:10px;padding:12px 14px;font-weight:800;font-size:17px}
 .car .chips{display:flex;flex-wrap:wrap;gap:8px}
 .car .chips span{background:#fdecd2;color:#2a1405;border-radius:8px;padding:6px 10px;font:700 14px Oswald,sans-serif;text-transform:uppercase}
+.car .g3{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.car .g3 .cd{font-size:13px;padding:10px;gap:3px}
+.car .g3 .cd b{font-size:18px}
 .car .pz{position:absolute;right:4px;bottom:20px;height:120px;width:auto;pointer-events:none}
 .car .dash{position:absolute;left:18px;bottom:14px;display:flex;gap:5px}
 .car .dash i{width:22px;height:3px;border-radius:2px;background:#5a3414}
@@ -401,6 +404,12 @@ const VIDEO = {
 const TUR = {karakter:"Şapkalı Madam anlatır", ekran:"Ekran kaydı"};
 
 const SLAYT = {
+"1-6":[
+ {h:["Ne gerekiyor,","<em>ne kadar tutar?</em>"],body:`<div class="chips"><span>Kamera yok</span><span>Büyük takipçi yok</span><span>Büyük bütçe yok</span></div><div class="cl">Bir telefon ya da bilgisayar <span style="color:var(--gold)">+ beş araç</span></div>`,poz:"omuz",cap:"Önce iyi haberler. Kameraya, büyük bir takipçi kitlesine ya da çok paraya ihtiyacın yok. Bir telefona ya da bilgisayara ve **beş araca** ihtiyacın var. Çoğu başlangıç için **ücretsiz.**"},
+ {h:["Beş araç,","<em>beş iş</em>"],body:`<div class="g3"><div class="cd"><b>Instagram</b>Sayfan</div><div class="cd"><b>Claude</b>Çalışanın</div><div class="cd"><b>Higgsfield</b>Görsellerin</div><div class="cd"><b>Notion</b>Planın</div><div class="cd"><b>Metricool</b>Senin yerine paylaşır</div><div class="cd" style="opacity:.6;border-style:dashed"><b>Ödeme</b>Sonra belirlenecek</div></div>`,poz:"",cap:"Instagram senin sayfan. Claude senin çalışanın: gönderilerini yazar, planlar ve kontrol eder. Higgsfield karakter görsellerini oluşturur. Notion haftalık gönderilerini saklar. Metricool bunları doğru zamanda yayınlar. Ödeme için kullanacağın yeri **sonra belirleyeceğiz.**"},
+ {h:["Ne kadar","<em>tutar?</em>"],body:`<div class="rows" style="max-width:100%"><div class="rw"><b style="min-width:92px">Instagram</b>Ücretsiz</div><div class="rw"><b style="min-width:92px">Claude</b>Pro plan · yaklaşık 1.000 TL/ay</div><div class="rw"><b style="min-width:92px">Higgsfield</b>Ücretli krediler · küçükten başla</div><div class="rw"><b style="min-width:92px">Notion</b>Ücretsiz</div><div class="rw"><b style="min-width:92px">Metricool</b>Ücretsiz plan</div><div class="rw"><b style="min-width:92px">Ödeme</b>Henüz belirlenmedi</div></div>`,poz:"",cap:"İşte her birinin maliyeti. Instagram ve Notion ücretsiz, Metricool'un da ücretsiz bir planı var. Claude için ücretli plan gerekiyor. Higgsfield ücretli kredi kullanıyor, bu yüzden küçük bir miktarla başla. Ödeme tarafını **henüz belirlemedik.**"},
+ {h:["Küçük başla,","<em>gerekince öde</em>"],body:`<div class="cream">Bir araca sadece gerçekten seni yavaşlatıyorsa öde.</div><div class="miss"><b>İlk adım</b>Instagram'ı İçerik Oluşturucu ya da İşletme hesabına geçir.</div>`,poz:"onay",cap:"Ücretsiz planlarla başla. Sadece gerçekten seni yavaşlatıyorsa bir şey için ödeme yap. İlk adımın: Instagram'ı **İçerik Oluşturucu** ya da **İşletme** hesabına geçir. Sonra diğer dört hesabı oluştur ve aşağıda her birini işaretle."}
+],
 "1-5":[
  {h:["Gönderi satmaz,","<em>inanç satar</em>"],body:`<div class="cl">Her gün paylaşıyorsun.</div><div class="cl">İnsanlar beğeniyor.</div><div class="cl g">Ama kimse almıyor.</div>`,poz:"dusun",cap:"Her gün paylaşım yapıyorsun. İnsanlar beğeniyor. Ama satış gelmiyor. Çünkü insanlar gönderiyi değil, **inancı** satın alır."},
  {h:["Satın almadan önce","<em>7 inanç</em>"],body:`<div class="rows"><div class="rw"><b>İ1</b>"Çözmem gereken bir sorunum var."</div><div class="rw"><b>İ2</b>"Bunun bir çözüm yolu var."</div><div class="rw"><b>İ3</b>"Bu kişi konuyu biliyor."</div><div class="rw"><b>İ4</b>"Onun yöntemi gerçekten işe yarıyor."</div><div class="rw"><b>İ5</b>"Bunu ben de yapabilirim."</div><div class="rw"><b>İ6</b>"Bu ürün bana yardım eder."</div><div class="rw"><b>İ7</b>"Fiyatını hak ediyor."</div></div>`,poz:"onay",cap:"İnsanlar, kafalarında birkaç şey doğru olduğunda satın alır. Bu eğitim 7 inanç kullanır. İlk 5 inanç **sorunla, çözümle ve seninle** ilgili. Son 2 inanç **sattığın şeyle** ilgili."},
@@ -409,7 +418,7 @@ const SLAYT = {
  {h:["Daha iyi","<em>bir soru sor</em>"],body:`<div class="strike">"Bugün ne paylaşsam?"</div><div class="cream">"Alıcım almadan önce neye inanmalı?"</div><div class="cl">Sonra: <span style="color:var(--gold)">bu gönderi hangi inancı kuruyor?</span></div>`,poz:"isaret",cap:"**\"Bugün ne paylaşsam?\"** diye sormayı bırak. **\"Alıcım almadan önce neye inanmalı?\"** diye sor. Sonra her gönderiye bak: hangi inancı kuruyor? Her gönderi **en az bir inanç** kurmalı."},
  {h:["Alıcının","<em>sorunlarıyla başla</em>"],body:`<div class="chips"><span>10 sorun</span><span>10 soru</span><span>10 itiraz</span><span>10 istek</span><span>10 hata</span></div><div class="cl g">= 50 gönderi fikri</div>`,poz:"kavus",cap:"İnançlarda mı takıldın? Kendi fikirlerinle değil, **alıcının sorunlarıyla** başla. 10 sorun, 10 soru, 10 itiraz (hayır demelerinin nedenleri), 10 istek ve 10 hata yaz. Bu, alıcının kendi sözleriyle **50 gönderi fikri** demek."}
 ]};
-function carHtml(id){const S=SLAYT[id];if(!S)return "";const sl=S.map((x,i)=>`<div class="cs" data-i="${i}" ${i?'hidden':''}><div class="ck">DERS ${id}</div><h3 class="ch1">${x.h[0]}<br>${x.h[1]}</h3>${x.body}<img class="pz" src="pozlar/w_${x.poz}.png" alt=""><div class="dash">${S.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join("")}</div></div>`).join("");
+function carHtml(id){const S=SLAYT[id];if(!S)return "";const sl=S.map((x,i)=>`<div class="cs" data-i="${i}" ${i?'hidden':''}><div class="ck">DERS ${id}</div><h3 class="ch1">${x.h[0]}<br>${x.h[1]}</h3>${x.body}${x.poz?`<img class="pz" src="pozlar/w_${x.poz}.png" alt="">`:""}<div class="dash">${S.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join("")}</div></div>`).join("");
  return `<div class="car" data-n="${S.length}" data-i="0">${sl}<div class="nav"><button class="cp" aria-label="Önceki" disabled>‹</button><span class="cc">1 / ${S.length}</span><button class="cn" aria-label="Sonraki">›</button></div><div class="cap">${S.map((x,i)=>`<div class="cx" data-i="${i}" ${i?'hidden':''}>${fmt(x.cap)}</div>`).join("")}</div></div>`;}
 document.addEventListener("click",e=>{const b=e.target.closest(".car .cp,.car .cn");if(!b)return;const c=b.closest(".car"),n=+c.dataset.n;let i=+c.dataset.i+(b.classList.contains("cn")?1:-1);i=Math.max(0,Math.min(n-1,i));c.dataset.i=i;c.querySelectorAll(".cs,.cx").forEach(el=>el.hidden=+el.dataset.i!==i);c.querySelector(".cc").textContent=(i+1)+" / "+n;c.querySelector(".cp").disabled=i===0;c.querySelector(".cn").disabled=i===n-1;});
 function vidHtml(L){
@@ -623,22 +632,27 @@ const ICERIK = {
   "1-6": {
     taslak: true,
     kazanim: ["Hangi araçlara ihtiyacın olduğunu bilirsin","Her aracın ne işe yaradığını anlarsın","Aylık maliyetini önceden görürsün"],
+    yapacaksin: "Bu derste kullanacağın **beş hesabı** oluşturacaksın.",
+    ihtiyac: "**Bir telefon ya da dizüstü bilgisayar.** Kamera, geniş bir takipçi kitlesi ya da büyük bir bütçe gerekmiyor.",
     hikaye: [
       ["Hepsini birden alma",[
         "Bu eğitimi uygulamak için birkaç araca ihtiyacın var.",
         "Hepsi ücretli olmak zorunda değil. **Ücretsiz olanlarla başla.**"]]
     ],
     tablo: ["Gerekli araçlar",[
-      ["Claude","Çalışanın. Gönderilerini yazar, dosyalarını okur, planlar.","Pro plan, yaklaşık 1.000 TL/ay","logo-claude.svg"],
-      ["Higgsfield","Karakter ve karusel görsellerini üretir.","Starter plan yeterli, krediler ücretli"],
-      ["Meta Business Suite","Gönderilerini önceden planlar.","Ücretsiz","logo-meta.svg"]]],
+      ["Instagram","Sayfan. Bunu **İçerik Oluşturucu** ya da **İşletme** hesabına geçir.","Ücretsiz","logo-instagram.svg"],
+      ["Claude","Çalışanın. Gönderilerini yazar, planlar ve kontrol eder.","Pro plan, yaklaşık 1.000 TL/ay","logo-claude.svg"],
+      ["Higgsfield","Karakter görsellerini oluşturur. Claude ile bağlantı kurar.","Ücretli krediler, küçükten başla"],
+      ["Notion","Haftalık paylaşımlarının yer aldığı yer.","Ücretsiz","logo-notion.svg"],
+      ["Metricool","Tam zamanında senin yerine paylaşım yapar.","Ücretsiz plan"],
+      ["Ödeme","Ürünü sattığın ve ödemeyi aldığın yer.","Henüz belirlenmedi"]]],
     tablo2: ["Ücretsiz destek",[
-      ["Notion","İçerik takvimin ve haftalık planın burada durur.","Ücretsiz plan yeterli","logo-notion.svg"],
       ["Rakip analizi","3-5 sayfaya bak, en çok ilgi alanları Notion tablona yaz. Claude'a yapıştır, stratejini çıkarsın.","Ücretsiz","logo-instagram.svg"],
       ["Otomatik mesaj","Önce mesajları elle gönder. Sonra ücretsiz planı olan bir araç dene (örneğin ManyChat).","Planın sınırını kontrol et"]]],
-    ipucu: "Önce ücretsiz araçlarla başla. Sadece seni **gerçekten yavaşlatan** şey için ödeme yap.",
+    ipucu: "Önce **ücretsiz planlarla** başla. Sadece seni **gerçekten yavaşlatan** şeyler için ödeme yap.",
     gorev: ["Kullanacağın araçların listesini yaz","Her birinin aylık maliyetini topla","Şimdilik almayacağın araçları ayır"]
   },
+
   "1-7": {
     taslak: true,
     kazanim: ["Claude'un işini ve senin işini ayırırsın","Onaylayan kişi olmayı öğrenirsin","Çalışma klasörünü açarsın"],
@@ -688,7 +702,7 @@ const ICERIK = {
       ["Planlama ve ölçüm",[
         "Bunlar için **ek bağlantı şart değil.** Ücretsiz başla."],
        null,
-       [["Planlama","Gönderileri **Meta Business Suite'te** planla."],
+       [["Planlama","Gönderileri **Metricool'da** planla."],
         ["Ölçüm","1-4'teki **4 sayıyı** (izlenme, yorum, mesaj, satın alma) **Notion** tablona yaz."]]]
     ],
     adres: ["Higgsfield bağlantı adresi","https://mcp.higgsfield.ai/mcp"],
