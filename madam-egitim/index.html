@@ -216,7 +216,13 @@ textarea{background:#fff7ea;color:var(--ink);border-color:var(--cardline)}
 .stepc strong,.tool strong,.stepc span{text-shadow:none}
 .box .cnt{color:#ffd9a0!important;text-shadow:0 2px 0 #4a2205}
 .box.review{border:0!important}
-.box .cmd,.cmd{background:linear-gradient(180deg,#fffbf2 0%,#f7e3c2 100%)!important;color:#2a1405!important;border:1px solid #e6bc84!important;box-shadow:inset 0 2px 0 #fff,0 5px 0 #cf9857,0 9px 14px rgba(70,30,0,.3)!important;text-shadow:none!important;font-weight:600;margin:12px 0 18px}
+.cmdbox{background:linear-gradient(180deg,#1a0c03,#120801);border:1px solid #5a3414;border-radius:14px;margin:12px 0 18px;box-shadow:0 5px 0 #3a1f08,0 9px 14px rgba(0,0,0,.4);overflow:hidden}
+.cmdbox .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid #4a2a10}
+.cmdbox .ct{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.cmdbox .cb{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.cmdbox .cb .btn{padding:7px 12px;font-size:13px;margin:0;white-space:nowrap}
+.cmdbox pre.cmd,.cmdbox .cmd{background:none!important;border:0!important;box-shadow:none!important;color:#fdecd2!important;margin:0!important;padding:14px!important;font-size:14px;line-height:1.7;font-weight:500;white-space:pre-wrap}
+.cmd .ph{background:rgba(255,178,62,.18);color:var(--gold);border-radius:5px;padding:1px 5px}
 .video.vready{padding:0;border:0;background:#000;overflow:hidden;display:block}.video video{width:100%;height:100%;display:block;border-radius:14px;background:#000}
 
 /* ---- uygulama görünümü: kontrol paneli, modül kartları, modül sayfası ---- */
@@ -560,14 +566,9 @@ const ICERIK = {
         "Kendi fikirlerinle değil, **alıcının sorunlarıyla** başla.",
         "10 sorun, 10 soru, 10 itiraz, 10 istek ve 10 hata yaz. Bu, alıcının kendi sözleriyle **50 gönderi fikri** demek."]]
     ],
-    tablo: ["Benim eğitimimi alacak kişinin aklından geçebilecekler",[
-      ["Yüz göstermek","\"Yüzümü göstermeden gelir elde edebilir miyim?\""],
-      ["Teknik bilgi","\"Yapay zekâyı bilmiyorum, çok zor olmasın.\""],
-      ["Zaman","\"Çalışıyorum ya da çocuklarım var, vaktim olmaz.\""],
-      ["Ürün fikri","\"Satacak ürünüm yok, ne satacağımı bilmiyorum.\""],
-      ["Satış","\"Yapsam bile kimse almaz.\""]]],
-    ipucu: "Gönderi yazmadan önce sor: **alıcım neye inanmalı?** Bu tablo bir **tahmin.** Gerçek engelleri gelen mesajlardan ve yorumlardan öğrenirsin.",
-    komut: "Sayfam [yardım ettiğin kişi] için, [çözdüğün sorun] konusunda çalışıyor. Satmayı planladığım ürün: [ilk ürünüm].\nBu kişinin satın almadan önce sahip olması gereken 7 inancı, kendi ağzından ve basit bir dille, birer cümleyle yaz:\n1. Bu benim sorunum. 2. Çözümü var. 3. Bu kişi biliyor. 4. Yöntemi çalışıyor. 5. Ben de yapabilirim. 6. Bu ürün bana uygun. 7. Fiyatı hak ediyor.\nBenim hakkımda uydurma gerçek, sonuç ya da rakam yazma. Bilmediğin bir şey varsa bana sor.",
+    ipucu: "Gönderi yazmadan önce sor: **alıcım neye inanmalı?** Gerçek engelleri gelen mesajlardan ve yorumlardan öğrenirsin.",
+    komutBaslik: "Claude ile yedi inancını yaz",
+    komut: "Sayfam [yardım ettiğin kişi] için, [çözdüğün sorun] konusunda çalışıyor.\nSatmayı planladığım ürün: [ilk ürünüm].\n\nBu kişinin satın almadan önce sahip olması gereken yedi inancı, kendi ağzından ve basit bir dille, birer cümleyle yaz:\n1. Çözmem gereken bir sorunum var.\n2. Bunun bir çözüm yolu var.\n3. Bu kişi konuyu biliyor.\n4. Onun yöntemi gerçekten işe yarıyor.\n5. Bunu ben de yapabilirim.\n6. Bu ürün bana yardım eder.\n7. Fiyatını hak ediyor.\n\nBenim hakkımda uydurma gerçek, sonuç ya da rakam yazma. Bilmediğin bir şey varsa uydurma, bana sor.",
     gorev: ["7 inancı alıcının kendi kelimeleriyle yaz","Son 6 gönderine bak. Her birinin yanına kurduğu inancı yaz. Hiçbir inanç kurmayanlar da olabilir, bunu bilmek faydalı","Henüz gönderin yoksa 4-3 dersinde yazacağın gönderi fikirlerini etiketle"]
   },
   "1-6": {
@@ -731,6 +732,7 @@ function modCard(m){
     <div class="k-mi"><div class="row"><span class="k-eb">MODÜL ${i+1}</span><span class="k-pp">%${st.p} tamamlandı</span></div><h3>${esc(m.t)}</h3><p>${esc(mm.ack)}</p>
     <div class="k-mf"><span>${st.n} ders · ▶ ${st.v} video</span><div class="bar"><i style="width:${st.p}%"></i></div></div></div></a>`;
 }
+function cmdBox(id,title,text,btn){const t=esc(text).replace(/\[[^\]\n]+\]/g,m=>`<span class="ph">${m}</span>`);return `<div class="cmdbox"><div class="ch"><span class="ct">${esc(title)}</span><span class="cb"><span class="small" id="${id}msg"></span><button class="btn ghost" id="${id}copy">${btn}</button></span></div><pre class="cmd" id="${id}">${t}</pre></div>`;}
 function homeHtml(){
   const kalsin = ALL.filter(x => S.rev[x.id]?.s === "kalsin").length, degissin = ALL.filter(x => S.rev[x.id]?.s === "degissin").length;
   const p = pct(), doneN = ALL.filter(x => S.done[x.id]).length, modDone = MODS.filter(m => mstat(m).p === 100).length;
@@ -852,9 +854,9 @@ function govde(id){
   if (c.tablo2) h += `<div class="box"><h2>${esc(c.tablo2[0])}</h2><div class="stepl">${c.tablo2[1].map(r=>r[2]?`<div class="tool"><div class="lt${r[3]?" lg":""}">${r[3]?`<img src="${r[3]}" alt="">`:esc(r[0][0])}</div><div class="tx"><strong>${esc(r[0])}</strong><span>${fmt(r[1])}</span><em class="chip" style="font-style:normal">${esc(r[2])}</em></div></div>`:`<div class="stepc"><span><strong>${esc(r[0])}</strong><br><em class="tg">${fmt(r[1])}</em></span></div>`).join("")}</div></div>`;
   if (c.ipucu) h += `<div class="mdy">${HAT}<div><small>Madam diyor ki</small><p>${fmt(c.ipucu)}</p></div></div>`;
   if (c.icinde) h += `<div class="box"><h2>Eğitimin içinde ne var</h2><div class="kit">${c.icinde.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div></div>`;
-  if (c.adres) h += `<div class="box"><h2>${esc(c.adres[0])}</h2><p class="small">Bu adresi kopyalayıp Claude'un bağlayıcı ekleme kutusuna yapıştır.</p><pre class="cmd" id="cmd3">${esc(c.adres[1])}</pre><button class="btn ghost" id="cmd3copy">Adresi kopyala</button> <span class="small" id="cmd3msg"></span></div>`;
-  if (c.komut) h += `<div class="box"><h2>Claude'a yapıştır</h2><p class="small">Bu komutu kopyalayıp Claude'a yapıştır.</p><pre class="cmd" id="cmd">${esc(c.komut)}</pre><button class="btn ghost" id="cmdcopy">Komutu kopyala</button> <span class="small" id="cmdmsg"></span></div>`;
-  if (c.bilmiyorsan) h += `<div class="box"><h2>${esc(c.bilmiyorsan[0])}</h2><p class="small">${esc(c.bilmiyorsan[1])}</p><pre class="cmd" id="cmd2">${esc(c.bilmiyorsan[2])}</pre><button class="btn ghost" id="cmd2copy">Cümleyi kopyala</button> <span class="small" id="cmd2msg"></span></div>`;
+  if (c.adres) h += `<div class="box"><h2>${esc(c.adres[0])}</h2><p class="small">Bu adresi kopyalayıp Claude'un bağlayıcı ekleme kutusuna yapıştır.</p>${cmdBox("cmd3",c.adres[0],c.adres[1],"Kopyala")}</div>`;
+  if (c.komut) h += `<div class="box"><h2>Claude'a yapıştır</h2><p class="small">Bu komutu kopyalayıp Claude'a yapıştır.</p>${cmdBox("cmd",c.komutBaslik||"Claude'a yapıştır",c.komut,"Kopyala")}</div>`;
+  if (c.bilmiyorsan) h += `<div class="box"><h2>${esc(c.bilmiyorsan[0])}</h2><p class="small">${esc(c.bilmiyorsan[1])}</p>${cmdBox("cmd2",c.bilmiyorsan[0],c.bilmiyorsan[2],"Kopyala")}</div>`;
   if (c.adimlar) h += `<div class="box"><h2>İlk 7 gün</h2><div class="stepl">${c.adimlar.map((x,i)=>`<div class="stepc"><b>${i+1}</b><span><em class="tg">${esc(x)}</em></span></div>`).join("")}</div></div>`;
   if (c.gorev) h += `<div class="box"><h2>Şimdi yap <span class="cnt" id="cnt"></span></h2>${c.gorev.map((x,i)=>`<label class="chk"><input type="checkbox" data-k="${id}:${i}" ${S.chk[id+":"+i]?"checked":""}><span>${esc(x)}</span></label>`).join("")}</div>`;
   if (c.bitti) h += `<div class="box"><h2>Bittiğinde</h2><p>${fmt(c.bitti)}</p></div>`;
