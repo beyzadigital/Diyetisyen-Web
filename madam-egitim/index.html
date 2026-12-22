@@ -345,8 +345,8 @@ const MODS = [
     ["1-7","Çalışanını işe al: Claude yapar, sen onaylarsın","Video"],
     ["1-8","Marka beynin: karakter dosyası","Video"],
     ["1-9","Higgsfield, Notion ve Metricool'u Claude'a bağla","Video"],
-    ["1-10","Beceri paketini yükle: Marka Beyni","Video"],
-    ["1-11","Claude'u dürüst yap: sadece \"güzel olmuş\" demesin","Slayt"]
+    ["1-10","Claude'u dürüst yap","Slayt"],
+    ["1-11","Beceri paketini yükle: Marka Beyni","Video"]
   ]},
   {id:"m1", t:"Tek ürün, tek değişim", l:[
     ["2-1","Tek sorun, tek kişi: ürünü kime satacaksın?","Yazı"],
@@ -397,7 +397,7 @@ const MODS = [
    tur: "karakter" = Şapkalı Madam anlatır (sessiz karakter + Merve sesi), "ekran" = ekran kaydı (tıklayarak gösterim)
    dosya: videoyu bu klasöre koyup adını buraya yaz, örn. "video/1-3.mp4" (afiş: "video/1-3.jpg") */
 const VIDEO = {
-  "1-3":{tur:"karakter",dosya:"video/1-3.mp4",afis:"video/1-3.jpg"},"1-4":{tur:"karakter",dosya:"video/1-4.mp4",afis:"video/1-4.jpg"},"1-7":{tur:"ekran",dosya:"video/1-7.mp4",afis:"video/1-7.jpg"},"1-8":{tur:"ekran"},"1-10":{tur:"ekran"},"1-9":{tur:"ekran",dosya:"video/1-9.mp4",afis:"video/1-9.jpg"},
+  "1-3":{tur:"karakter",dosya:"video/1-3.mp4",afis:"video/1-3.jpg"},"1-4":{tur:"karakter",dosya:"video/1-4.mp4",afis:"video/1-4.jpg"},"1-7":{tur:"ekran",dosya:"video/1-7.mp4",afis:"video/1-7.jpg"},"1-8":{tur:"ekran"},"1-11":{tur:"ekran"},"1-9":{tur:"ekran",dosya:"video/1-9.mp4",afis:"video/1-9.jpg"},
   "2-2":{tur:"karakter"},"2-3":{tur:"ekran"},"2-5":{tur:"ekran"},"2-6":{tur:"ekran"},"2-7":{tur:"ekran"},
   "3-1":{tur:"karakter"},"3-3":{tur:"ekran"},"3-7":{tur:"karakter"},
   "4-3":{tur:"karakter"},"4-4":{tur:"karakter"},"4-6":{tur:"ekran"},"4-7":{tur:"karakter"},"4-8":{tur:"ekran"},"4-9":{tur:"karakter"},"4-10":{tur:"karakter"},
@@ -406,6 +406,12 @@ const VIDEO = {
 const TUR = {karakter:"Şapkalı Madam anlatır", ekran:"Ekran kaydı"};
 
 const SLAYT = {
+"1-10":[
+ {h:["Claude'u","<em>dürüst yap</em>"],body:`<div class="chips"><span>"Bu iyi mi?"</span><span>→ "Evet, harika!"</span></div>`,poz:"omuz",cap:"Claude kibar biridir. Bazen **aşırı kibar.** \"Bu iyi mi?\" diye sorarsan muhtemelen \"evet\" der. Ama sen sana **doğruyu söyleyen** bir çalışan istiyorsun."},
+ {h:["Bilerek","<em>eleştiri iste</em>"],body:`<div class="chips"><span>Zayıf olan ne?</span><span>Yabancı neyi anlamaz?</span><span>Neyi çıkarırdın?</span></div>`,poz:"dusun",cap:"O halde bilerek eleştiri iste. Zayıf olan ne? Yabancı neyi anlamazdı? Neyi çıkarırdın? Claude sorduğun soruyu yanıtlar, bu yüzden **zor olanı sor.**"},
+ {h:["Dürüst","<em>kontrol</em>"],body:`<div class="rows" style="max-width:100%"><div class="rw"><b>Dürüst ol, nazik değil.</b>Kibar \"evet\"i durdurur.</div><div class="rw"><b>Yabancı neden geçer?</b>Gönderine yabancı gibi bakarsın.</div><div class="rw"><b>En zayıf 2 satır.</b>Not değil, düzeltme alırsın.</div></div>`,poz:"",cap:"Aşağıdaki komut bunu senin için yapıyor. Claude'a nazik değil **dürüst** olmasını söylüyor. Bir yabancının gönderini neden geçip gideceğini soruyor. Ve en zayıf iki satırı **yeniden yazmanı** istiyor."},
+ {h:["En zayıf iki satırı","<em>düzelt</em>"],body:`<div class="g3"><div class="cd"><b>1</b>Gönderiyi yapıştır</div><div class="cd"><b>2</b>Kontrolü çalıştır</div><div class="cd"><b>3</b>2 satırı düzelt</div></div>`,poz:"onay",cap:"Şimdi dene. Gönderilerinden birini dürüst kontrole yapıştır. Bulduğu **en zayıf iki satırı** düzelt. Hangilerinin kalacağına yine sen karar verirsin."}
+],
 "1-6":[
  {h:["Ne gerekiyor,","<em>ne kadar tutar?</em>"],body:`<div class="chips"><span>Kamera yok</span><span>Büyük takipçi yok</span><span>Büyük bütçe yok</span></div><div class="cl">Bir telefon ya da bilgisayar <span style="color:var(--gold)">+ beş araç</span></div>`,poz:"omuz",cap:"Önce iyi haberler. Kameraya, büyük bir takipçi kitlesine ya da çok paraya ihtiyacın yok. Bir telefona ya da bilgisayara ve **beş araca** ihtiyacın var. Çoğu başlangıç için **ücretsiz.**"},
  {h:["Beş araç,","<em>beş iş</em>"],body:`<div class="g3"><div class="cd"><b>Instagram</b>Sayfan</div><div class="cd"><b>Claude</b>Çalışanın</div><div class="cd"><b>Higgsfield</b>Görsellerin</div><div class="cd"><b>Notion</b>Planın</div><div class="cd"><b>Metricool</b>Senin yerine paylaşır</div><div class="cd" style="opacity:.6;border-style:dashed"><b>Ödeme</b>Sonra belirlenecek</div></div>`,poz:"",cap:"Instagram senin sayfan. Claude senin çalışanın: gönderilerini yazar, planlar ve kontrol eder. Higgsfield karakter görsellerini oluşturur. Notion haftalık gönderilerini saklar. Metricool bunları doğru zamanda yayınlar. Ödeme için kullanacağın yeri **sonra belirleyeceğiz.**"},
@@ -720,7 +726,7 @@ const ICERIK = {
     ipucu: "Önce **bir uygulamayı** bağla. Diğerini bağlamadan önce **küçük bir istekle** test et.",
     gorev: ["Higgsfield bağlantılı","Notion bağlantılı","Metricool: Şimdilik bunu atla. Modül 6'ya kadar ihtiyacın yok","Test: Claude'dan Higgsfield kredi bakiyeni kontrol etmesini iste. Henüz görsel üretme"]
   },
-  "1-10": {
+  "1-11": {
     taslak: true,
     kazanim: ["Beceri nedir, bilirsin","Marka Beyni becerisini Claude'a yüklersin","marka-beyni.md dosyanı oluşturursun"],
     hikaye: [
@@ -742,29 +748,35 @@ const ICERIK = {
     ipucu: "Dosyayı yazdıktan sonra **kaydet.** Claude'da bir **proje** aç ve dosyayı proje dosyalarına ekle. Sonraki derslerde hep bu dosyayı kullanacağız.",
     gorev: ["Zip'i indir ve Claude'a yükle","Röportajı tamamla, bilmediğin soruyu geç","marka-beyni.md dosyasını kaydet","TODO yazan satırları bir kenara not et"]
   },
-  "1-11": {
+  "1-10": {
     taslak: true,
-    kazanim: ["Claude'dan dürüst eleştiri istersin","Gönderindeki en zayıf iki cümleyi bulursun","Neyin kalacağına kendin karar verirsin"],
+    kazanim: ["Claude'dan dürüst eleştiri istersin","Gönderindeki en zayıf iki satırı bulursun","Neyin kalacağına kendin karar verirsin"],
+    yapacaksin: "Paylaşımlarından birinde **en zayıf iki satırı** bulup düzelteceksin.",
+    ihtiyac: "Daha önce yazdığın bir **gönderi** ve **Claude.**",
     hikaye: [
       ["Claude fazla nazik olabilir",[
-        "\"Güzel mi?\" diye sorarsan **\"evet\"** diyebilir.",
-        "Sen ise **doğruyu söyleyen** bir çalışan istiyorsun."]],
-      ["Zor soruyu sor",[
-        "Claude **sorduğun soruya** cevap verir. O yüzden zor soruyu sor."],
+        "Claude kibar biridir. Bazen **aşırı kibar.**",
+        "\"Bu iyi mi?\" diye sorarsan muhtemelen **\"evet\"** der.",
+        "Sen ise sana **doğruyu söyleyen** bir çalışan istiyorsun."]],
+      ["Bilerek eleştiri iste",[
+        "Claude **sorduğun soruyu** yanıtlar. O yüzden zor olanı sor."],
        null,
-       [["Neresi zayıf?","Gönderinin **en zayıf yerlerini** göstersin."],
-        ["Yabancı ne anlamaz?","Seni tanımayan biri **neyi anlamaz?**"],
-        ["Neyi çıkarırdın?","Gönderiden **neyi silmesi** gerekir?"]]],
-      ["Komut bunu senin yerine yapar",[
-        "Aşağıdaki komut Claude'a **nazik değil, dürüst** olmasını söyler.",
-        "Bir yabancının gönderiyi **neden kaydırıp geçtiğini** sorar.",
-        "**En zayıf 2 cümleyi** yeniden yazdırır."]],
+       [["Zayıf olan ne?","Gönderinin **en zayıf yerlerini** göstersin."],
+        ["Yabancı neyi anlamaz?","Seni tanımayan biri **neyi anlamaz?**"],
+        ["Neyi çıkarırdın?","Gönderiden **neyi silerdi?**"]]],
+      ["Dürüst kontrol",[
+        "Aşağıdaki komut bunu senin yerine yapar.",
+        "Claude'a **nazik değil, dürüst** olmasını söyler.",
+        "Bir yabancının gönderini **neden geçip gideceğini** sorar.",
+        "Ve **en zayıf iki satırı** yeniden yazmasını ister."]],
       ["Karar sende",[
-        "Claude önerir. **Neyin kalacağına sen karar verirsin.**"]]
+        "Claude **önerir.** Hangisinin kalacağına **yine sen karar verirsin.**"]]
     ],
-    komut: "Nazik değil, dürüst ol. İşte [kitlem] için yazdığım gönderi:\n[gönderini buraya yapıştır]\nBir yabancı bu gönderiyi neden kaydırıp geçer? En zayıf 2 cümleyi söyle ve yeniden yaz. Neyin iyi olduğunu anlatma.",
+    komutBaslik: "Dürüst kontrol",
+    komut: "Dürüst ol, kibar olma. İşte benim gönderim. Yardım ettiğim kişi: [yardım ettiğin kişi]\n[gönderini yapıştır]\nBir yabancının bu sayfayı geçip gitmesine neden olacak şey ne olurdu? En zayıf 2 satırı belirle ve yeniden yaz. Bana neyin iyi olduğunu söyleme. Bilmediğin bir şey varsa uydurma, bana sor.",
+    komutNot: "Turuncu yerler senin dolduracağın boşluklar. Köşeli parantezin içini kendi bilginle değiştir.",
     ipucu: "Claude'a **\"güzel mi?\"** diye sorma. **\"Neresi zayıf?\"** diye sor.",
-    gorev: ["Bir gönderini dürüst kontrole sok","En zayıf 2 cümleyi düzelt"]
+    gorev: ["Paylaşımlarından birini dürüst bir şekilde kontrol et","En zayıf 2 satırı düzelt"]
   },
   "2-1": {
     taslak: true,
@@ -796,6 +808,7 @@ let S = {unlocked:false, done:{}, rev:{}, chk:{}};
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e) {}
 try { if (!S.mig2) { const mv = k => k.replace(/^([0-4])-(\d+)/, (m,a,b)=>(+a+1)+"-"+b); for (const f of ["rev","chk","done"]) { const o = {}; for (const k in (S[f]||{})) o[mv(k)] = S[f][k]; S[f] = o; } S.mig2 = true; localStorage.setItem(KEY, JSON.stringify(S)); } } catch(e) {}
 try { if (!S.mig3) { for (const f of ["rev","chk","done"]) { const o = {}; for (const k in (S[f]||{})) o[k==="1-10"?"1-11":(k.startsWith("1-10:")?"1-11"+k.slice(4):k)] = S[f][k]; S[f] = o; } S.mig3 = true; localStorage.setItem(KEY, JSON.stringify(S)); } } catch(e) {}
+try { if (!S.mig4) { const sw = k => k.replace(/^1-1([01])(?=$|:)/, (m,d)=>"1-1"+(d==="0"?"1":"0")); for (const f of ["rev","chk","done"]) { const o = {}; for (const k in (S[f]||{})) o[sw(k)] = S[f][k]; S[f] = o; } S.mig4 = true; localStorage.setItem(KEY, JSON.stringify(S)); } } catch(e) {}
 
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
 
