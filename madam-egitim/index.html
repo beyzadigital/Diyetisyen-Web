@@ -580,6 +580,8 @@ const ICERIK = {
   "1-5": {
     taslak: true,
     kazanim: ["İnsanların neden satın aldığını anlarsın","Satın almadan önce gereken 7 inancı bilirsin","Her gönderine \"hangi inancı kuruyor?\" diye sorarsın"],
+    yapacaksin: "Alıcının satın almadan önce sahip olması gereken **7 inancı**, onun kendi kelimeleriyle yazacaksın. Sonra **son 6 gönderin** için birer etiket oluşturacaksın.",
+    ihtiyac: "**Notların.** Henüz gönderin yok mu? 4-3 dersinde yazacağın gönderi fikirlerini kullan. Henüz ürünün yok mu? Yapmayı planladığın ürünü tek satırda yaz, örneğin \"kısa bir rehber...\".",
     hikaye: [
       ["Gönderi satmaz, inanç satar",[
         "Güzel gönderi insanı **durdurur.** Aldıran şey ise bir **inançtır.**",
@@ -612,10 +614,11 @@ const ICERIK = {
         "Kendi fikirlerinle değil, **alıcının sorunlarıyla** başla.",
         "10 sorun, 10 soru, 10 itiraz, 10 istek ve 10 hata yaz. Bu, alıcının kendi sözleriyle **50 gönderi fikri** demek."]]
     ],
-    ipucu: "Gönderi yazmadan önce sor: **alıcım neye inanmalı?** Gerçek engelleri gelen mesajlardan ve yorumlardan öğrenirsin.",
+    ipucu: "**\"Bugün ne paylaşsam?\"** diye sormayı bırak. Bunun yerine **\"Alıcım almadan önce neye inanmalı?\"** diye sor. Sonra her gönderiyi kontrol et: **hangi inancı kuruyor?** Her gönderi yedi inançtan **en az birini** kurmalı.",
+    komutNot: "Turuncu **[köşeli parantez]** = senin dolduracağın yerler. Bilmediğin yeri uydurma, boş bırak ya da Claude'a sana sormasını söyle.",
     komutBaslik: "Claude ile yedi inancını yaz",
     komut: "Sayfam [yardım ettiğin kişi] için, [çözdüğün sorun] konusunda çalışıyor.\nSatmayı planladığım ürün: [ilk ürünüm].\n\nBu kişinin satın almadan önce sahip olması gereken yedi inancı, kendi ağzından ve basit bir dille, birer cümleyle yaz:\n1. Çözmem gereken bir sorunum var.\n2. Bunun bir çözüm yolu var.\n3. Bu kişi konuyu biliyor.\n4. Onun yöntemi gerçekten işe yarıyor.\n5. Bunu ben de yapabilirim.\n6. Bu ürün bana yardım eder.\n7. Fiyatını hak ediyor.\n\nBenim hakkımda uydurma gerçek, sonuç ya da rakam yazma. Bilmediğin bir şey varsa uydurma, bana sor.",
-    gorev: ["7 inancı alıcının kendi kelimeleriyle yaz","Son 6 gönderine bak. Her birinin yanına kurduğu inancı yaz. Hiçbir inanç kurmayanlar da olabilir, bunu bilmek faydalı","Henüz gönderin yoksa 4-3 dersinde yazacağın gönderi fikirlerini etiketle"]
+    gorev: ["7 inancı alıcının kendi kelimeleriyle yaz. 1. inançla başla. Örnek (uydurma): \"Akşam atıştırmalıklarını kontrol edemiyorum ve bundan bıktım.\" Sonra kalanını aynı şekilde yaz","Son 6 gönderine bak (daha azsa hepsini etiketle). Her birinin yanına kurduğu inancı yaz. Bazıları hiçbir inanç kurmayabilir, bunu bilmek faydalı","Henüz gönderin yok mu? Onun yerine 4-3 dersinde yazacağın gönderi fikirlerini etiketle"]
   },
   "1-6": {
     taslak: true,
@@ -894,6 +897,7 @@ function govde(id){
   const ul = a => `<ul class="plain">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
   let h = c.taslak ? `<p class="small">Taslak: aşağıda onayını bekleyen metinler var.</p>` : "";
   if (c.kazanim) h += `<div class="box"><h2>Bu derste öğreneceksin</h2>${ul(c.kazanim)}</div>`;
+  if (c.yapacaksin) h += `<div class="box"><h2>Şunları yapacaksın</h2><p>${fmt(c.yapacaksin)}</p>${c.ihtiyac?`<h2 style="margin-top:14px">İhtiyacın olanlar</h2><p>${fmt(c.ihtiyac)}</p>`:""}</div>`;
   if (c.giris) h += `<div class="box"><h2>Giriş</h2>${c.giris.split(/(?<=[.!?])\s+/).map(t=>`<p>${fmt(t)}</p>`).join("")}</div>`;
   if (c.hikaye) h += c.hikaye.map(x=>`<section class="story"><h2>${esc(x[0])}</h2>${x[2]?`<img class="sheet" src="${x[2]}" alt="Şapkalı Madam karakter sayfası">`:""}${x[1].map(t=>`<div class="para">${t.split(/(?<=[.!?])\s+/).map(c2=>`<p>${fmt(c2)}</p>`).join("")}</div>`).join("")}${x[3]?`<div class="stepl">${x[3].map((y,i)=>`<div class="stepc"><b>${i+1}</b><span><strong>${esc(y[0])}</strong><br><em class="tg">${fmt(y[1])}</em></span></div>`).join("")}</div>`:""}</section>`).join("");
   if (c.tablo) h += `<div class="box"><h2>${esc(c.tablo[0])}</h2><div class="stepl">${c.tablo[1].map(r=>r[2]?`<div class="tool"><div class="lt${r[3]?" lg":""}">${r[3]?`<img src="${r[3]}" alt="">`:esc(r[0][0])}</div><div class="tx"><strong>${esc(r[0])}</strong><span>${fmt(r[1])}</span><em class="chip" style="font-style:normal">${esc(r[2])}</em></div></div>`:`<div class="stepc"><span><strong>${esc(r[0])}</strong><br><em class="tg">${fmt(r[1])}</em></span></div>`).join("")}</div></div>`;
@@ -901,7 +905,7 @@ function govde(id){
   if (c.ipucu) h += `<div class="mdy">${HAT}<div><small>Madam diyor ki</small><p>${fmt(c.ipucu)}</p></div></div>`;
   if (c.icinde) h += `<div class="box"><h2>Eğitimin içinde ne var</h2><div class="kit">${c.icinde.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div></div>`;
   if (c.adres) h += `<div class="box"><h2>${esc(c.adres[0])}</h2><p class="small">Bu adresi kopyalayıp Claude'un bağlayıcı ekleme kutusuna yapıştır.</p>${cmdBox("cmd3",c.adres[0],c.adres[1],"Kopyala")}</div>`;
-  if (c.komut) h += `<div class="box"><h2>Claude'a yapıştır</h2><p class="small">Bu komutu kopyalayıp Claude'a yapıştır.</p>${cmdBox("cmd",c.komutBaslik||"Claude'a yapıştır",c.komut,"Kopyala")}</div>`;
+  if (c.komut) h += `<div class="box"><h2>Claude'a yapıştır</h2><p class="small">Bu komutu kopyalayıp Claude'a yapıştır.</p>${cmdBox("cmd",c.komutBaslik||"Claude'a yapıştır",c.komut,"Kopyala")}${c.komutNot?`<p class="small">${fmt(c.komutNot)}</p>`:""}</div>`;
   if (c.bilmiyorsan) h += `<div class="box"><h2>${esc(c.bilmiyorsan[0])}</h2><p class="small">${esc(c.bilmiyorsan[1])}</p>${cmdBox("cmd2",c.bilmiyorsan[0],c.bilmiyorsan[2],"Kopyala")}</div>`;
   if (c.adimlar) h += `<div class="box"><h2>İlk 7 gün</h2><div class="stepl">${c.adimlar.map((x,i)=>`<div class="stepc"><b>${i+1}</b><span><em class="tg">${esc(x)}</em></span></div>`).join("")}</div></div>`;
   if (c.gorev) h += `<div class="box"><h2>Şimdi yap <span class="cnt" id="cnt"></span></h2>${c.gorev.map((x,i)=>`<label class="chk"><input type="checkbox" data-k="${id}:${i}" ${S.chk[id+":"+i]?"checked":""}><span>${esc(x)}</span></label>`).join("")}</div>`;
