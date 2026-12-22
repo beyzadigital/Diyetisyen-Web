@@ -343,7 +343,7 @@ const MODS = [
     ["1-6","Neye ihtiyacın var, maliyeti ne?","Slayt"],
     ["1-7","Çalışanını işe al: Claude yapar, sen onaylarsın","Video"],
     ["1-8","Marka beynin: karakter dosyası","Video"],
-    ["1-9","Araçları bağla (görsel, planlama, ölçüm)","Video"],
+    ["1-9","Higgsfield, Notion ve Metricool'u Claude'a bağla","Video"],
     ["1-10","Claude'u dürüst yap: sadece \"güzel olmuş\" demesin","Slayt"]
   ]},
   {id:"m1", t:"Tek ürün, tek değişim", l:[
@@ -691,7 +691,12 @@ const ICERIK = {
   "1-9": {
     taslak: true,
     kazanim: ["Higgsfield ve Notion'ı Claude'a bağlarsın","Bağlantının çalıştığını test edersin","Planlama ve ölçüm için neyi nerede tutacağını bilirsin"],
+    giris: "Bağlantılar, Claude'un diğer araçlarını senin yerine kullanmasını sağlar. Bağlantı kurulduktan sonra sadece istemen yeterli. **Higgsfield:** Claude karakter görsellerini oluşturur. **Notion:** Claude haftalık planını yazar. **Metricool:** Claude gönderilerinin zamanlamasına yardımcı olur. Bunları Claude'da tek tek bağla. Videoda Higgsfield ve Notion için örnek ekranlar kullanıldı, bu yüzden seninkiler biraz farklı görünebilir. Metricool henüz videoda yok.",
     hikaye: [
+      ["Higgsfield'a bağlanmadan önce",[
+        "Higgsfield'ın web sitesinde **hangi plana** ihtiyacın olduğunu ve **maliyetini** kontrol et.",
+        "Claude üzerinden görsel üretmek **Higgsfield kredilerini** kullanır.",
+        "Görsel üretmeden önce hesabında **neyin göründüğünü** kontrol et."]],
       ["Claude görsel üretsin",[
         "Higgsfield'ı Claude'a bağlarsan **görsel işini Claude'dan** istersin.",
         "Karakter dosyan (karakter.md) da burada işe yarar: Claude **önce onu okur,** sonra görseli üretir."],
@@ -710,8 +715,8 @@ const ICERIK = {
     ],
     adres: ["Higgsfield bağlantı adresi","https://mcp.higgsfield.ai/mcp"],
     komut: "Higgsfield hesabımdaki kredi bakiyemi göster.",
-    ipucu: "Cevap gelmediyse bağlantı kopmuştur. Bağlayıcıyı **kaldırıp yeniden ekle.**",
-    gorev: ["Higgsfield ve Notion'ı Claude'a bağla","Aşağıdaki bakiye komutuyla bağlantıyı test et","Claude'dan karakter.md'yi okuyup bir görsel iste"]
+    ipucu: "Önce **bir uygulamayı** bağla. Diğerini bağlamadan önce **küçük bir istekle** test et.",
+    gorev: ["Higgsfield bağlantılı","Notion bağlantılı","Metricool: Şimdilik bunu atla. Modül 6'ya kadar ihtiyacın yok","Test: Claude'dan Higgsfield kredi bakiyeni kontrol etmesini iste. Henüz görsel üretme"]
   },
   "1-10": {
     taslak: true,
