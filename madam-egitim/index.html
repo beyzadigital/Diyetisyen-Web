@@ -375,13 +375,39 @@ const ICERIK = {
   },
   "0-4": {
     taslak: true,
-    kazanim: ["Görüntülenme ile satışın aynı şey olmadığını anlarsın","Hangi sayılara bakman gerektiğini bilirsin","Yanlış kitleyi çekmemek için ne yapacağını öğrenirsin"],
+    kazanim: ["Görüntülenme ile satışın aynı şey olmadığını anlarsın","Hangi sayılara bakman gerektiğini bilirsin","Yorumları ve beğenileri doğru okursun","Yanlış kitleyi çekmemek için ne yapacağını öğrenirsin"],
     hikaye: [
-      ["Çok izlenen video satış getirmeyebilir",[
+      ["Hangi gönderi daha iyi ipucu?",[
+        "Örnek: iki gönderi var.",
+        "Biri **binlerce beğeni** aldı. Diğeri **20 beğeni** aldı, ama altına **rehberi soran 2 yorum** geldi.",
+        "İkincisi **daha iyi ipucu.** Henüz satış değil, ama ürünü **merak eden var.**"]],
+      ["İzlenme kimin aldığını söylemez",[
         "Bir videom **280.000 kez izlendi.** Bana **1.300 takipçi** getirdi.",
         "O kişiler benim sattığım şeyi **aramıyordu.**",
-        "İzlenme, videoyu **gördüklerini** gösterir. **Almak istediklerini** göstermez."]],
-      ["Bu 4 sayıya bak",[],
+        "İzlenme, videoyu **gördüklerini** gösterir. **Almak istediklerini** göstermez."],
+       null,
+       [["İzlenme","**280.000**"],["Takipçi","**+1.300**"],["Satın alan","**Bilinmiyor**"]]],
+      ["Beğeni, müşteri demek değildir",[
+        "Beğeniyi görmek **kolay.** Bu yüzden onu satış gibi saymak da **kolay.**",
+        "Ama beğenen kişi **satın alacak kişi** olmayabilir."]],
+      ["Yorumlara dikkat",[],
+       null,
+       [["Ücretsiz bir şey istedi","O kişi **ücretsiz şeyi** istiyor."],
+        ["Ücretli ürün","Ürününü isteyip istemediğini **henüz bilmiyorsun.**"]]],
+      ["İki liste tut",[],
+       null,
+       [["Ücretsiz olanı isteyenler","Ücretsiz bir şey için **yorum yazanlar.**"],
+        ["Ücretli olanı soranlar","Ürününün **fiyatını ya da içeriğini** soranlar."]]],
+      ["Yolu takip et",[
+        "Her kişi için şunlara bak: sayfayı **açtı mı?** Satın aldı mı?",
+        "Bunu göremiyorsan **“bilinmiyor”** yaz. **Tahmin etme.**"]],
+      ["İzlenme ne zaman işe yarar?",[],
+       null,
+       [["Doğru kişiler görüyor","Ürününü alacak kişilere **ulaşıyor.**"],
+        ["Teklif işe yarıyor","Sunduğun şey **gerçekten** işine yarıyor."],
+        ["Bağlantı çalışıyor","Tıklayan kişi **sayfaya ulaşıyor.**"]]],
+      ["Bu 4 sayıya bak",[
+        "Yanlış teklifi ya da **bozuk bağlantıyı** izlenme düzeltmez."],
        null,
        [["İzlenme","Videoyu **kaç kişi** gördü?"],
         ["Yorum","**Kimler** ne soruyor?"],
@@ -393,7 +419,7 @@ const ICERIK = {
         "Takipçin az olsa da **doğru kişiler** gelsin."]]
     ],
     ipucu: "İzlenmeye değil, **mesaja ve satın almaya** bak.",
-    gorev: ["Son 3 gönderine bak: hangisi seni en çok sevindirdi?","O gönderi ürününü alacak kişiye mi hitap ediyordu? Evet ya da hayır yaz"]
+    gorev: ["0-3'teki 6 adımın her birinin yanına yaz: çalışıyor, bozuk ya da bilinmiyor","Kendi gönderinde önce bozuk ya da bilinmeyen adımı kontrol et","Son 3 gönderine bak: hangisi ürününü alacak kişiye hitap ediyordu? Evet ya da hayır yaz"]
   },
   "0-5": {
     taslak: true,
