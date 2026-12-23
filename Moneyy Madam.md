@@ -5,6 +5,8 @@ Son güncelleme: 2026-11-29 (yeni sohbete devam notu eklendi; EN ÜSTTEKİ "YEN�
 
 ---
 
+> **GÜNCEL GÖRSEL KURALLARI İÇİN `GORSEL_URETIM_KURALLARI.md` DOSYASINA BAK (2026-12-23).** O dosya, bu dosyadaki eski renk/karakter/panel/yazı notlarının yerine geçer; çelişkide o kazanır. Aşağısı geçmiş kayıt olarak durur.
+
 ## >>> YENİ SOHBET İÇİN DEVAM NOTU (2026-11-29) — ÖNCE BUNU OKU <<<
 
 **Çalışma dalı:** `ccr-b9ba2115-35vh38` (depo `beyzadigital/Diyetisyen-Web`). PR açma, kullanıcı istemedikçe. Commit mesajlarının sonuna oturumun attribution satırları eklenir. Her üretimden sonra dosya depoya kaydedilip push edilir; kullanıcıya görseller sohbetten de gönderilir.
