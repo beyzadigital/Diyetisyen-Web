@@ -475,13 +475,20 @@ const ICERIK = {
     gorev: ["Bu haftanın 4 sorusunu cevapla","Gelecek hafta değiştireceğin tek şeyi yaz"]
   },
   "1-1": {
-    kazanim: ["Eğitimin 5 modülde nasıl ilerlediğini bilirsin","İlk 7 günde ne yapacağını bilirsin","İlk komutunu Claude'a yapıştırıp ürün fikrini bulmaya başlarsın"],
-    giris: "Hoş geldin! Bu eğitim, **yüzünü göstermeden Instagram'dan gelir elde etmek isteyen kadınlar** için hazırlandı. Burada **yüzünü göstermeden** kendi karakterini oluşturarak **kendi dijital ürününü** oluşturmayı ve ürününü **satışa çevirmeyi** öğreneceksin. 5 modül var. Dersleri **sırayla** yap. Her dersin sonunda küçük bir görev var.",
-    komut: "Ben yüzümü göstermeden evden içerik üretip kendi dijital ürünümü satmak istiyorum. Bana tek tek 3 soru sor. Cevaplarıma göre bana uygun bir ürün fikri ve bu ürünü alacak tek bir kişi öner.",
-    bilmiyorsan: ["Henüz karar vermedin mi? Claude'a söyle.","Bir alanı doldurmayı bilmiyorsan boş bırakma. Şu cümleyi yapıştır:","Bunu henüz kararlaştırmadım. Uydurma, bana sorular sorarak karar vermeme yardım et."],
-    adimlar: ["Ürünü kime satacağını seç","Ürün fikrini seç ve test et","Karakterini oluştur","İlk 3 gönderiyi hazırla","Ürünü PDF olarak yaz","Satış mağazanı aç","İlk satış çağrını paylaş"],
-    ipucu: "Dersleri **sırayla** yap. Atlarsan sistem yarım kalır.",
-    gorev: ["Eğitimin sonunda ulaşmak istediğin tek hedefi bir cümleyle yaz","Her gün eğitime ayıracağın saati belirle"]
+    kazanim: ["Eğitimin nasıl ilerlediğini göreceksin.","İlk 7 günde neler yapacağını öğreneceksin.","Claude'a ilk komutunu vererek ürün fikrini bulmaya başlayacaksın."],
+    girisBaslik: "Hoş geldin!",
+    giris: "Öncelikle hoş geldin! 👑\nBu eğitim, yüzünü göstermeden içerik üretmek ve kendi dijital ürününü satmak isteyenler için hazırlandı.\nKendi karakterini oluşturacak, Instagram içeriklerini hazırlayacak ve satabileceğin bir dijital ürün geliştireceksin.\nÜstelik bunları yaparken Claude'dan yardım alacağız. Fikir bulmaktan içerik yazmaya kadar birçok işini birlikte halledeceğiz.\nHadi, ilk adımla başlayalım!",
+    adimlarBaslik: "İlk 7 günde neler yapacaksın?",
+    adimlarOnce: true,
+    adimlar: [["Hedef kitleni belirle.","Ürününü kime satacağını seç."],["Ürün fikrini bul.","Ne satabileceğine karar ver ve fikrini test et."],["Karakterini oluştur.","İçeriklerinde kullanacağın karakteri tasarla."],["İlk 3 gönderini hazırla.","Instagram sayfan için içeriklerini oluştur."],["Ürününü hazırla.","İçeriğini yaz ve PDF'e dönüştür."],["Mağazanı aç.","Ürününü satışa sunabileceğin bir yer belirle."],["İlk satış çağrını yap.","Artık ürününü insanlarla buluşturma zamanı!"]],
+    komutH: "Claude'a ilk komutunu ver",
+    komutAcik: "Henüz ne satacağına karar vermedin mi? Hiç sorun değil. Claude sana bu konuda yardımcı olacak. Aşağıdaki metni kopyala ve Claude'a gönder:",
+    komutBaslik: "Komut",
+    komut: "Ben yüzümü göstermeden, evden içerik üretip kendi dijital ürünümü satmak istiyorum.\n\nBana sırayla 3 soru sor. Cevaplarıma göre bana uygun bir dijital ürün fikri ve bu ürünü satın alabilecek tek bir hedef müşteri öner.",
+    bilmiyorsan: ["Henüz karar veremediysen…","Bazı soruların cevabını bilmiyor olabilirsin. Tahmin yürütmek zorunda değilsin. Claude'a şu cümleyi yazman yeterli:","Bunu henüz kararlaştırmadım. Benim yerime karar verme. Doğru seçimi yapabilmem için bana sorular sorarak yardımcı ol."],
+    gorev: ["Bu eğitimin sonunda ulaşmak istediğin hedefi bir cümleyle yaz.","Her gün eğitime ayırabileceğin zamanı belirle."],
+    ipucuSon: true,
+    ipucu: "Öyle sadece izleyip geçmek yok! 😏\nHer dersin sonunda küçük bir görevin var. Onları da yap.\nUnutma, burada sadece bilgi toplamıyoruz. Kendi sayfamızı ve ürünümüzü adım adım oluşturuyoruz.\nHadi, başlayalım! 💅"
   },
   "1-2": {
     kazanim: ["Neden bu yola çıktığımı ve ilk hatalarımı bilirsin","Takipçi ile müşteri arasındaki farkı anlarsın","Satışı engelleyen hataları kendi sayfanda tanırsın"],
@@ -978,22 +985,26 @@ function govde(id){
       <div class="box"><h2>Ders metni</h2><p class="todo">Bu alana senin anlatımın gelecek.</p></div>
       <div class="box"><h2>Görev</h2><p class="todo">Öğrencinin bu derste yapacağı tek iş burada yazacak.</p></div>`;
   const ul = a => `<ul class="plain">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  const adH = () => `<div class="box"><h2>${esc(c.adimlarBaslik||"İlk 7 gün")}</h2><div class="stepl">${c.adimlar.map((x,i)=>`<div class="stepc"><b>${i+1}</b><span>${Array.isArray(x)?`<strong>${esc(x[0])}</strong> ${esc(x[1])}`:`<em class="tg">${esc(x)}</em>`}</span></div>`).join("")}</div></div>`;
+  const mdyH = () => `<div class="mdy">${HAT}<div><small>Madam diyor ki</small>${c.ipucu.split("\n").map(t=>`<p>${fmt(t)}</p>`).join("")}</div></div>`;
   let h = c.taslak ? `<p class="small">Taslak: aşağıda onayını bekleyen metinler var.</p>` : "";
   if (c.kazanim) h += `<div class="box"><h2>Bu derste öğreneceksin</h2>${ul(c.kazanim)}</div>`;
   if (c.yapacaksin) h += `<div class="box"><h2>Şunları yapacaksın</h2><p>${fmt(c.yapacaksin)}</p>${c.ihtiyac?`<h2 style="margin-top:14px">İhtiyacın olanlar</h2><p>${fmt(c.ihtiyac)}</p>`:""}</div>`;
-  if (c.giris) h += `<div class="box"><h2>Giriş</h2>${c.giris.split(/(?<=[.!?])\s+/).map(t=>`<p>${fmt(t)}</p>`).join("")}</div>`;
+  if (c.giris) h += `<div class="box"><h2>${esc(c.girisBaslik||"Giriş")}</h2>${c.giris.split(c.giris.includes("\n")?"\n":/(?<=[.!?])\s+/).map(t=>`<p>${fmt(t)}</p>`).join("")}</div>`;
   if (c.hikaye) h += c.hikaye.map(x=>`<section class="story"><h2>${esc(x[0])}</h2>${x[2]?`<img class="sheet" src="${x[2]}" alt="Şapkalı Madam karakter sayfası">`:""}${x[1].map(t=>`<div class="para">${t.split(/(?<=[.!?])\s+/).map(c2=>`<p>${fmt(c2)}</p>`).join("")}</div>`).join("")}${x[3]?`<div class="stepl">${x[3].map((y,i)=>`<div class="stepc"><b>${i+1}</b><span><strong>${esc(y[0])}</strong><br><em class="tg">${fmt(y[1])}</em></span></div>`).join("")}</div>`:""}</section>`).join("");
   if (c.tablo) h += `<div class="box"><h2>${esc(c.tablo[0])}</h2><div class="stepl">${c.tablo[1].map(r=>r[2]?`<div class="tool"><div class="lt${r[3]?" lg":""}">${r[3]?`<img src="${r[3]}" alt="">`:esc(r[0][0])}</div><div class="tx"><strong>${esc(r[0])}</strong><span>${fmt(r[1])}</span><em class="chip" style="font-style:normal">${esc(r[2])}</em></div></div>`:`<div class="stepc"><span><strong>${esc(r[0])}</strong><br><em class="tg">${fmt(r[1])}</em></span></div>`).join("")}</div></div>`;
   if (c.tablo2) h += `<div class="box"><h2>${esc(c.tablo2[0])}</h2><div class="stepl">${c.tablo2[1].map(r=>r[2]?`<div class="tool"><div class="lt${r[3]?" lg":""}">${r[3]?`<img src="${r[3]}" alt="">`:esc(r[0][0])}</div><div class="tx"><strong>${esc(r[0])}</strong><span>${fmt(r[1])}</span><em class="chip" style="font-style:normal">${esc(r[2])}</em></div></div>`:`<div class="stepc"><span><strong>${esc(r[0])}</strong><br><em class="tg">${fmt(r[1])}</em></span></div>`).join("")}</div></div>`;
-  if (c.ipucu) h += `<div class="mdy">${HAT}<div><small>Madam diyor ki</small><p>${fmt(c.ipucu)}</p></div></div>`;
+  if (c.adimlar && c.adimlarOnce) h += adH();
+  if (c.ipucu && !c.ipucuSon) h += mdyH();
   if (c.icinde) h += `<div class="box"><h2>Eğitimin içinde ne var</h2><div class="kit">${c.icinde.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div></div>`;
   if (c.adres) h += `<div class="box"><h2>${esc(c.adres[0])}</h2><p class="small">Bu adresi kopyalayıp Claude'un bağlayıcı ekleme kutusuna yapıştır.</p>${cmdBox("cmd3",c.adres[0],c.adres[1],"Kopyala")}</div>`;
   if (c.indirler) h += `<div class="box"><h2>Becerileri indir</h2><p class="small">Zip dosyalarını açma. Her birini Claude'a olduğu gibi yükle.</p>${c.indirler.map(x=>`<div class="dlr"><div><b>${esc(x[0])}</b><span class="small"> ${esc(x[2])}</span></div><a class="btn dl" href="${x[1]}" download>İndir</a></div>`).join("")}<span class="small" id="dlmsg"></span></div>`;
   if (c.indir) h += `<div class="box"><h2>${esc(c.indir[0])}</h2><p class="small">${esc(c.indir[2])}</p><a class="btn" id="dl" href="${c.indir[1]}" download>Zip dosyasını indir</a> <span class="small" id="dlmsg"></span></div>`;
-  if (c.komut) h += `<div class="box"><h2>Claude'a yapıştır</h2><p class="small">Bu komutu kopyalayıp Claude'a yapıştır.</p>${cmdBox("cmd",c.komutBaslik||"Claude'a yapıştır",c.komut,"Kopyala")}${c.komutNot?`<p class="small">${fmt(c.komutNot)}</p>`:""}</div>`;
+  if (c.komut) h += `<div class="box"><h2>${esc(c.komutH||"Claude'a yapıştır")}</h2><p class="small">${esc(c.komutAcik||"Bu komutu kopyalayıp Claude'a yapıştır.")}</p>${cmdBox("cmd",c.komutBaslik||"Claude'a yapıştır",c.komut,"Kopyala")}${c.komutNot?`<p class="small">${fmt(c.komutNot)}</p>`:""}</div>`;
   if (c.bilmiyorsan) h += `<div class="box"><h2>${esc(c.bilmiyorsan[0])}</h2><p class="small">${esc(c.bilmiyorsan[1])}</p>${cmdBox("cmd2",c.bilmiyorsan[0],c.bilmiyorsan[2],"Kopyala")}</div>`;
-  if (c.adimlar) h += `<div class="box"><h2>İlk 7 gün</h2><div class="stepl">${c.adimlar.map((x,i)=>`<div class="stepc"><b>${i+1}</b><span><em class="tg">${esc(x)}</em></span></div>`).join("")}</div></div>`;
+  if (c.adimlar && !c.adimlarOnce) h += adH();
   if (c.gorev) h += `<div class="box"><h2>Şimdi yap <span class="cnt" id="cnt"></span></h2>${c.gorev.map((x,i)=>`<label class="chk"><input type="checkbox" data-k="${id}:${i}" ${S.chk[id+":"+i]?"checked":""}><span>${esc(x)}</span></label>`).join("")}</div>`;
+  if (c.ipucu && c.ipucuSon) h += mdyH();
   if (c.bitti) h += `<div class="box"><h2>Bittiğinde</h2><p>${fmt(c.bitti)}</p></div>`;
   return h;
 }
