@@ -1,18 +1,16 @@
 """words.json -> tokens.json (kucuk harf, noktasiz, '?' ayri, +0.06 sn gecikme, Whisper yazim duzeltmeleri)"""
 import json, re
-FIX = {"hala": "hâlâ", "mademın": "madamın", "madem": "madam", "almış": "kalmış", "derantisi": "garantisi", "etleştir": "netleştir", "kağıda": "kâğıda", "kağıt": "kâğıt", "hedefinin": "hedefini", "videonu": "videon"}
-SPLIT = {"hikayemi": ("hikâye", "mi")}
+FIX = {}
+SPLIT = {"getirisağlamaya": ("getiri", "sağlamaya")}
 LAG = 0.06
 W = json.load(open("words.json"))
 def clean(t):
     t = t.replace("I", "ı").replace("İ", "i").lower().replace(".", "").replace(",", "")
     return re.sub(r"\s*\?", " ?", t).strip()
 W = [w for w in W if w["w"] != ".000"]
-for w in W:
-    if w["w"] == "280": w["w"] = "280 bin"; w["e"] = 7.14
 for i, w in enumerate(W):
-    if w["w"] == "karakterin" and W[i+1]["w"] == "ne":
-        w["w"] = "karakterinle"; w["e"] = W[i+1]["e"]; W[i+1]["w"] = ""
+    if w["w"] == "zam" and W[i+1]["w"] == "mı":
+        w["w"] = "zammı"; w["e"] = W[i+1]["e"]; W[i+1]["w"] = ""
 W = [w for w in W if w["w"]]
 raw = []
 for w in W:
