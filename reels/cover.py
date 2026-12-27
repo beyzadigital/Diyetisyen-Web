@@ -26,11 +26,13 @@ for y in range(0, GRAD_L):   # yaziyi okutan yumusak koyu gecis (COVER_GRAD / CO
 cv = Image.alpha_composite(cv, gr)
 # metin
 big = font(130)
-while big.getlength(BIG) > 980: big = font(big.size - 2)
+BIGS = BIG.split("|")   # BIG icinde '|' varsa birden fazla buyuk satir
+for _b in BIGS:
+    while big.getlength(_b) > 980: big = font(big.size - 2)
 small = font(96)
 while small.getlength(B) > 940: small = font(small.size - 2)
 while big.getlength(A) > 980: big = font(big.size - 2)
-lines = [(A, big, 2), (B, small, 0), (BIG, big, 2)]   # satir 1 ve 3: buyuk altin degrade, satir 2: kucuk acik amber
+lines = [(A, big, 2), (B, small, 0)] + [(_b, big, 2) for _b in BIGS]   # satir 1 ve 3: buyuk altin degrade, satir 2: kucuk acik amber
 y = 255; shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); body = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 ds = ImageDraw.Draw(shadow); db = ImageDraw.Draw(body)
 for text, f, k in lines:
