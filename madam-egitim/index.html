@@ -346,8 +346,9 @@ const MODS = [
     ["1-7","Çalışanını işe al: Claude yapar, sen onaylarsın","Video"],
     ["1-8","Marka beynin","Video"],
     ["1-9","Higgsfield, Notion ve Metricool'u Claude'a bağla","Video"],
-    ["1-10","Beceri paketini yükle","Video"],
-    ["1-11","Claude'u dürüst yap","Slayt"]
+    ["1-10","Yapay zekâyla neler yapabilirsin?","Yazı"],
+    ["1-11","Beceri paketini yükle","Video"],
+    ["1-12","Claude'u dürüst yap","Slayt"]
   ]},
   {id:"m1", t:"Tek ürün, tek değişim", l:[
     ["2-1","Tek sorun, tek kişi: ürünü kime satacaksın?","Yazı"],
@@ -398,7 +399,7 @@ const MODS = [
    tur: "karakter" = Şapkalı Madam anlatır (sessiz karakter + Merve sesi), "ekran" = ekran kaydı (tıklayarak gösterim)
    dosya: videoyu bu klasöre koyup adını buraya yaz, örn. "video/1-3.mp4" (afiş: "video/1-3.jpg") */
 const VIDEO = {
-  "1-3":{tur:"karakter",dosya:"video/1-3.mp4",afis:"video/1-3.jpg"},"1-4":{tur:"karakter",dosya:"video/1-4.mp4",afis:"video/1-4.jpg"},"1-7":{tur:"ekran",dosya:"video/1-7.mp4",afis:"video/1-7.jpg"},"1-8":{tur:"ekran"},"1-10":{tur:"ekran",dosya:"video/1-10.mp4",afis:"video/1-10.jpg"},"1-8":{tur:"ekran",dosya:"video/1-8.mp4",afis:"video/1-8.jpg"},"1-9":{tur:"ekran",dosya:"video/1-9.mp4",afis:"video/1-9.jpg"},
+  "1-3":{tur:"karakter",dosya:"video/1-3.mp4",afis:"video/1-3.jpg"},"1-4":{tur:"karakter",dosya:"video/1-4.mp4",afis:"video/1-4.jpg"},"1-7":{tur:"ekran",dosya:"video/1-7.mp4",afis:"video/1-7.jpg"},"1-8":{tur:"ekran"},"1-11":{tur:"ekran",dosya:"video/1-10.mp4",afis:"video/1-10.jpg"},"1-8":{tur:"ekran",dosya:"video/1-8.mp4",afis:"video/1-8.jpg"},"1-9":{tur:"ekran",dosya:"video/1-9.mp4",afis:"video/1-9.jpg"},
   "2-2":{tur:"karakter"},"2-3":{tur:"ekran"},"2-5":{tur:"ekran"},"2-6":{tur:"ekran"},"2-7":{tur:"ekran"},
   "3-1":{tur:"karakter",dosya:"video/3-1.mp4",afis:"video/3-1.jpg"},"3-3":{tur:"ekran"},"3-7":{tur:"karakter"},
   "4-3":{tur:"karakter"},"4-4":{tur:"karakter"},"4-6":{tur:"ekran"},"4-7":{tur:"karakter"},"4-8":{tur:"ekran"},"4-9":{tur:"karakter"},"4-10":{tur:"karakter"},
@@ -407,7 +408,7 @@ const VIDEO = {
 const TUR = {karakter:"Şapkalı Madam anlatır", ekran:"Ekran kaydı"};
 
 const SLAYT = {
-"1-11":[
+"1-12":[
  {h:["Claude'u","<em>dürüst yap</em>"],body:`<div class="chips"><span>"Bu iyi mi?"</span><span>→ "Evet, harika!"</span></div>`,poz:"omuz",cap:"Claude kibar biridir. Bazen **aşırı kibar.** \"Bu iyi mi?\" diye sorarsan muhtemelen \"evet\" der. Ama sen sana **doğruyu söyleyen** bir çalışan istiyorsun."},
  {h:["Bilerek","<em>eleştiri iste</em>"],body:`<div class="chips"><span>Zayıf olan ne?</span><span>Yabancı neyi anlamaz?</span><span>Neyi çıkarırdın?</span></div>`,poz:"dusun",cap:"O halde bilerek eleştiri iste. Zayıf olan ne? Yabancı neyi anlamazdı? Neyi çıkarırdın? Claude sorduğun soruyu yanıtlar, bu yüzden **zor olanı sor.**"},
  {h:["Dürüst","<em>kontrol</em>"],body:`<div class="rows" style="max-width:100%"><div class="rw"><b>Dürüst ol, nazik değil.</b>Kibar \"evet\"i durdurur.</div><div class="rw"><b>Yabancı neden geçer?</b>Gönderine yabancı gibi bakarsın.</div><div class="rw"><b>En zayıf 2 satır.</b>Not değil, düzeltme alırsın.</div></div>`,poz:"",cap:"Aşağıdaki komut bunu senin için yapıyor. Claude'a nazik değil **dürüst** olmasını söylüyor. Bir yabancının gönderini neden geçip gideceğini soruyor. Ve en zayıf iki satırı **yeniden yazmanı** istiyor."},
@@ -692,7 +693,7 @@ const ICERIK = {
         ["stil.md","**Renkler** ve görsel stili."],
         ["ses.md","**Ses tonun** ve yasak kelimelerin."]]],
       ["Sırada ne var?",[
-        "1-10'da **Marka Beyni becerisini** yükleyeceksin.",
+        "1-11'de **Marka Beyni becerisini** yükleyeceksin.",
         "O, aynı röportajı **daha ayrıntılı** yapar ve **marka-beyni.md** dosyanı yazar."]]
     ],
     komutBaslik: "Marka beynini başlat",
@@ -730,6 +731,31 @@ const ICERIK = {
     gorev: ["Higgsfield bağlantılı","Notion bağlantılı","Metricool: Şimdilik bunu atla. Modül 6'ya kadar ihtiyacın yok","Test: Claude'dan Higgsfield kredi bakiyeni kontrol etmesini iste. Henüz görsel üretme"]
   },
   "1-10": {
+    kazanim: ["Yapay zekânın hangi işlerde sana yardım ettiğini bilirsin","Fikir başlatıcı istemini kendi sayfana göre çalıştırırsın","Seçen ve düzelten kişinin sen olduğunu bilirsin"],
+    giris: "İyi kullanıldığında yapay zekâ boş sayfa korkusunu alır. Sana hızlıca taslak ve seçenek verir. **Seçen, düzelten ve kendi bakış açını katan sen olursun.**",
+    hikaye: [
+      ["Yapay zekâ ile 9 iş",[
+        "Aşağıdaki işlerin hepsinde yapay zekâ **taslak çıkarır.** Karar yine **sende** kalır."],
+       null,
+       [["Sayfa fikirleri","Aklına gelmeyen yönleri keşfet."],
+        ["İçerik temaları","Tekrar edebileceğin konu başlıkları bul."],
+        ["Fikir yağmuru","Kısa sürede onlarca konu seçeneği çıkar."],
+        ["Giriş cümleleri","Karşılaştırmak için birkaç açılış yaz."],
+        ["Gönderi akışı","Fikirleri kaydırma sırasına diz."],
+        ["Görsel planı","Her slaytta ne görüneceğini anlat."],
+        ["Çağrı cümleleri","Farklı kapanış cümleleri dene."],
+        ["Açıklama metni","Alt yazıyı taslakla ve toparla."],
+        ["İçerik takvimi","Ne zaman ne paylaşacağını planla."]]]
+    ],
+    komutH: "Fikir başlatıcı istemi",
+    komutAcik: "Claude'a yapıştır. Köşeli parantezlerin içini kendi sayfana göre doldur.",
+    komutBaslik: "Komut",
+    komut: "Sen, yüzünü göstermeyen ve karakterle konuşan Instagram sayfaları için içerik planlayan deneyimli bir stratejistsin.\n\nSAYFAMIN KONUSU: [konunu tek cümleyle yaz]\nKİTLEM: [kim olduğu, yaşı, ne istediği]\n\n1. ANLA: Bu kitlenin nelerde zorlandığını, neye inandığını ve ne görmekten sıkıldığını 3 kısa satırda yaz.\n2. AÇILAR: 5 özgün içerik açısı öner. Sıradan listeler ve bu alandaki her sayfanın yazacağı şeyler olmasın. Her biri için kitlenin neden umursayacağını tek satırda söyle.\n3. SEÇ: En güçlü açıyı seç ve nedenini açıkla.\n4. GİRİŞ: 1. slayt için 5 giriş cümlesi yaz, her biri en fazla 12 kelime. Merak, tanıdık bir an ya da içeriğin karşılayabileceği iddialı bir söz kullan.\n5. YAPI: 8 slaytlık bir gönderi taslağı çıkar. 1. slayt giriş, 2-7. slaytların her biri tek fikir, 8. slayt tek bir çağrı. Her slayta kısa bir başlık ve ne anlattığını söyleyen tek cümle yaz.\n6. ÇAĞRI: 3 çağrı cümlesi öner: biri kaydettirmek, biri paylaştırmak, biri takip ettirmek için.\n\nKURALLAR: Basit sözcükler ve kısa cümleler kullan. Dolgu cümle yazma. Aynı fikri tekrar etme. Rakam ya da bilgi uydurma.",
+    ipucu: "İki köşeli parantezi doldur, istemi çalıştır. Sonra en iyi açıyı ve girişi **kendin seç.** Seçtiğini yapay zekâdan geliştirmesini iste.",
+    gorev: ["Köşeli parantezleri kendi sayfana göre doldur","İstemi Claude'a yapıştır","5 açıdan birini, 5 girişten birini kendin seç"]
+  },
+
+  "1-11": {
     taslak: true,
     kazanim: ["Beceri nedir, bilirsin","8 beceriyi Claude'a yüklersin","Bir beceriyi çalıştırıp denersin"],
     giris: "**İsteğe bağlı örnek:** Bu video kendi becerini nasıl yapacağını gösteriyor. Dersi tamamlamak için bunu yapman gerekmiyor. Aşağıdaki adımlarla kursun 8 becerisini yükle. Bir beceriyi proje klasöründe kendin oluşturursan, Claude Code onu videodaki yolda değil, **.claude/skills/karusel/SKILL.md** adresinde arar.",
@@ -777,7 +803,7 @@ const ICERIK = {
     ipucu: "Önce **Marka Beyni'ni** kur. Diğer beceriler onu okur.",
     gorev: ["8 zip dosyasını indir","8 beceriyi Claude'a yükle","Yukarıdaki komutu çalıştır, 3 kanca iste"]
   },
-  "1-11": {
+  "1-12": {
     kazanim: ["Claude'dan dürüst eleştiri istersin","Gönderindeki en zayıf iki satırı bulursun","Neyin kalacağına kendin karar verirsin"],
     yapacaksin: "Paylaşımlarından birinde **en zayıf iki satırı** bulup düzelteceksin.",
     ihtiyac: "Daha önce yazdığın bir **gönderi** ve **Claude.**",
@@ -838,6 +864,8 @@ try { if (!S.mig2) { const mv = k => k.replace(/^([0-4])-(\d+)/, (m,a,b)=>(+a+1)
 try { if (!S.mig3) { for (const f of ["rev","chk","done"]) { const o = {}; for (const k in (S[f]||{})) o[k==="1-10"?"1-11":(k.startsWith("1-10:")?"1-11"+k.slice(4):k)] = S[f][k]; S[f] = o; } S.mig3 = true; localStorage.setItem(KEY, JSON.stringify(S)); } } catch(e) {}
 try { if (!S.mig4) { const sw = k => k.replace(/^1-1([01])(?=$|:)/, (m,d)=>"1-1"+(d==="0"?"1":"0")); for (const f of ["rev","chk","done"]) { const o = {}; for (const k in (S[f]||{})) o[sw(k)] = S[f][k]; S[f] = o; } S.mig4 = true; localStorage.setItem(KEY, JSON.stringify(S)); } } catch(e) {}
 try { if (!S.mig5) { const sw = k => k.replace(/^1-1([01])(?=$|:)/, (m,d)=>"1-1"+(d==="0"?"1":"0")); for (const f of ["rev","chk","done"]) { const o = {}; for (const k in (S[f]||{})) o[sw(k)] = S[f][k]; S[f] = o; } S.mig5 = true; localStorage.setItem(KEY, JSON.stringify(S)); } } catch(e) {}
+
+try { if (!S.mig6) { const sw = k => k.replace(/^1-1([01])(?=$|:)/, (m,d)=>"1-1"+(+d+1)); for (const f of ["rev","chk","done"]) { const o = {}; for (const k in (S[f]||{})) o[sw(k)] = S[f][k]; S[f] = o; } S.mig6 = true; localStorage.setItem(KEY, JSON.stringify(S)); } } catch(e) {}
 
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
 
