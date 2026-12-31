@@ -81,6 +81,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .box h2{font-size:16px;color:var(--gold);margin-bottom:8px}
 .todo{color:var(--muted);font-style:italic;margin:0}
 .mtn h2{margin:22px 0 8px}.mtn h2:first-child{margin-top:0}.mtn table.dar th:nth-child(2),.mtn table.dar td:nth-child(2),.mtn table.dar th:nth-child(3),.mtn table.dar td:nth-child(3){min-width:0}.mtn table.dar td.t0{min-width:84px}.mtn table.dar{font-size:13px}
+.k3,.k3 *,.nk,.nk *{text-shadow:none!important}
+.k3{display:flex;flex-direction:column;gap:14px;margin:14px 0 18px}.k3>div{display:grid;grid-template-columns:44px 1fr;border-radius:16px;overflow:hidden;background:#fff6e6;color:#2a1405;box-shadow:0 0 0 2px #120802,0 5px 0 #120802}.k3 i{display:grid;place-items:center;background:#ffb23e;color:#2a1204;font-weight:800;font-style:normal;font-size:20px}.k3.kirmizi i{background:#e07f24}.k3 span{padding:10px 12px;line-height:1.3;font-size:14.5px;color:#2a1405}.k3 b{display:block;font-size:16px;margin-bottom:2px;color:#2a1405}
+.nk{display:flex;flex-direction:column;gap:14px;margin:14px 0 18px}.nk>div{border-radius:16px;overflow:hidden;background:#fff6e6;box-shadow:0 0 0 2px #120802,0 5px 0 #120802}.nk h4{margin:0;padding:9px 14px;background:#2a1405;color:#ffb23e;font-size:16px}.mtn .nk p{margin:0;padding:7px 14px;font-size:14px;line-height:1.3;color:#2a1405!important}.mtn .nk p+p{border-top:1px dashed #c99a5c}.mtn .nk p b{color:#c25d0b!important}.k3 span,.k3 b{color:#2a1405!important}
 .uyari{display:flex;gap:12px;align-items:flex-start;margin:12px 0;padding:12px 14px;border-radius:14px;background:rgba(255,178,62,.14);box-shadow:inset 0 0 0 2px var(--gold)}.uyari b{flex:0 0 26px;height:26px;border-radius:50%;background:var(--gold);color:#2a1204;display:grid;place-items:center;font-weight:800}.uyari p{margin:0;line-height:1.45}
 .nis{margin:10px 0;border-radius:14px;background:var(--panel2);box-shadow:inset 0 0 0 1.5px var(--line)}.nis summary{cursor:pointer;list-style:none;padding:14px 44px 14px 14px;font-weight:800;font-size:16px;color:var(--gold);position:relative}.nis summary::-webkit-details-marker{display:none}.nis summary::after{content:'+';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--cream)}.nis[open] summary::after{content:'−'}.nis .nb{padding:0 14px 8px}.mtn h3{font-size:16px;margin:18px 0 6px;color:var(--gold)}.mtn p{margin:0 0 10px;line-height:1.55}.mtn ul,.mtn ol{margin:0 0 12px;padding-left:20px;font-style:normal!important;color:var(--cream)!important}.mtn li{margin:0 0 6px;line-height:1.5}
 .twrap{overflow-x:auto;margin:10px 0 14px;border-radius:12px;box-shadow:0 0 0 1px var(--line,#6b401c)}.mtn table{border-collapse:collapse;min-width:0;width:100%;font-size:13.5px}.mtn th{background:var(--gold);color:#2a1204;text-align:left;padding:8px 10px}.mtn td{color:var(--cream)!important;font-style:normal!important;padding:8px 10px;border-top:1px solid rgba(255,255,255,.12);vertical-align:top;line-height:1.4}.mtn td.t0{font-weight:700;min-width:105px;color:var(--gold)!important}.mtn th:nth-child(2),.mtn td:nth-child(2){min-width:170px}.mtn th:nth-child(3),.mtn td:nth-child(3){min-width:290px}
@@ -519,31 +522,26 @@ const ICERIK = {
   "0-1": {
     taslak: true,
     metin: [
-      ["h2","Niş (Niche) Nedir ve Neden Önemlidir?"],
-      ["p","Niş, belirli bir konu ile belirli bir hedef kitlenin birleşimidir."],
-      ["p","Örneğin, **\"Finans\"** bir konudur. Ancak **\"Yeni para kazanmaya başlamış 20'li yaşlarının başındaki kişiler için basit para yönetimi alışkanlıkları\"** bir niştir. Çünkü kime hitap ettiğini, bu kişilerin hangi sorunlarla karşılaştığını ve hangi içerikleri kaydetmek isteyeceğini açıkça belirtir."],
-      ["p","Net bir niş belirlemek sana şu avantajları sağlar:"],
-      ["ul",["**Netlik:** Sayfanı ziyaret eden kişiler, birkaç saniye içinde ne anlattığını anlar.","**Birikimli büyüme:** Her paylaşımın aynı hedef kitleye hitap eder ve zamanla sayfanın büyümesine katkı sağlar.","**Sürekli içerik fikri:** Belirlediğin niş doğrultusunda düzenli olarak yeni içerikler üretebilirsin.","**Kazanca dönüşme potansiyeli:** İçeriklerinden gelir elde edebileceğin inandırıcı ve sürdürülebilir bir yol oluşturursun."]],
-      ["p","Rastgele seçilmiş bir niş genellikle üç nedenden dolayı başarısız olur:"],
-      ["ol",["Konuya karşı gerçek bir ilgin yoktur.","İnsanların dikkatini çekmez.","Çok genel olduğu için sayfanın kendine özgü bir kimliği oluşmaz."]],
-      ["h2","Geniş Niş ve Odaklanmış Konumlandırma"],
-      ["p","Her geniş niş, birkaç aşamada daha spesifik hâle getirilebilir."],
-      ["p","Son konumlandırman ne kadar odaklı olursa öne çıkman o kadar kolaylaşır. Ayrıca \"herkese\" hitap etmek yerine tek bir kişinin ihtiyaçlarına yönelik içerik hazırlayabilirsin."],
-      ["tablo",["Geniş niş","Daha odaklı","Spesifik konumlandırma"],[
-        ["Finans","Genç yetişkinler için kişisel finans","18-25 yaş arasındaki kişiler için basit para yönetimi, yatırımın temelleri ve finansal alışkanlıkların görsel anlatımlarla açıklanması."],
-        ["Yapay zekâ ve teknoloji","İş hayatında yapay zekâ araçları","Ofis çalışanlarının zamandan tasarruf etmesini sağlayan pratik yapay zekâ iş akışlarının, teknik terimler kullanılmadan anlatılması."],
-        ["İş dünyası","Küçük işletme temelleri","Yerel işletmelerin arkasındaki iş fikirleri, fiyatlandırma hataları ve satış derslerinin kısa hikâyelerle anlatılması."],
-        ["Sağlık ve fitness","Yeni başlayanlar için fitness","Egzersize yeniden başlayan yoğun kişiler için gerçekçi ev antrenmanları ve alışkanlık takibi."],
-        ["Kişisel gelişim","Verimlilik","Odaklanma sorunu yaşayan öğrenciler ve kariyerinin başındaki profesyoneller için ders ve iş rutinleri."]]],
-      ["h2","Ticari Potansiyeli Yüksek En İyi 5 Yüz Göstermeden İçerik Üretme Nişi"],
-      ["p","Bu beş nişin popüler olmasının belirli nedenleri var: Geniş kitlelere hitap ediyorlar, insanların sorunları günlük olarak tekrar ediyor ve bu alanlarda gelir elde etmek için belirgin fırsatlar bulunuyor."],
-      ["p","**\"Ticari potansiyel\" kolay para kazanmak anlamına gelmez.** Yalnızca o alanda gelir elde etmeye yönelik bir yol bulunduğunu ifade eder. Çünkü her niş bu imkâna sahip değildir."],
-      ["p","Her niş için iş modeli, hedef kitlenin büyüklüğünden daha önemlidir."],
-      ["h3","1. Niş · Finans ve Para"],
-      ["p","**Ticari açıdan neden cazip olabilir?**"],
-      ["p","Para içerikleri; tasarruf, harcama, yatırım, borçlanma ve gelir elde etme gibi insanların zaten sürekli karar vermek zorunda olduğu konularla bağlantılıdır."],
-      ["p","Bu alandaki hedef kitlenin genellikle belirli bir amacı vardır. İnsanlar bir şeyleri nasıl yapabileceklerini öğrenmek ister. Bu da onları araçlara, eğitimlere, hazır şablonlara ve e-posta bültenlerine daha açık hâle getirir."],
-      ["p","Finans şirketleri reklamlara önemli bütçeler ayırdığı için sponsorluk fırsatları da bulunur. Ancak bu alan düzenlemelere tabidir ve reklam içerikleri dikkatli şekilde incelenir."],
+      ["h2", "Niş (Niche) Nedir ve Neden Önemlidir?"],
+      ["p", "Niş, belirli bir konu ile belirli bir hedef kitlenin birleşimidir."],
+      ["p", "Örneğin, **\"Finans\"** bir konudur. Ancak **\"Yeni para kazanmaya başlamış 20'li yaşlarının başındaki kişiler için basit para yönetimi alışkanlıkları\"** bir niştir. Çünkü kime hitap ettiğini, bu kişilerin hangi sorunlarla karşılaştığını ve hangi içerikleri kaydetmek isteyeceğini açıkça belirtir."],
+      ["p", "Net bir niş sana şunları kazandırır:"],
+      ["k3", [["1", "Net ol", "Sayfanı gören kişi, sayfanda ne bulacağını hemen anlasın."], ["2", "Üst üste büyü", "Her gönderin aynı kişiye seslensin. Sayfan zamanla birikerek büyür."], ["3", "Fikrin hiç bitmesin", "Seçtiğin nişte yeni içerik fikri hep çıkar."], ["4", "Gelire dönüştür", "İçeriklerinden para kazanabileceğin sağlam ve sürdürülebilir bir yol kur."]]],
+      ["p", "Rastgele seçilen niş genelde üç nedenle tutmaz:"],
+      ["k3", [["1", "Konuya ilgin yok", "İçinden gelmeyen konuyu uzun süre anlatamazsın."], ["2", "İnsanın dikkatini çekmiyor", "Kimsenin durup bakmadığı konuda büyümek zor."], ["3", "Çok genel", "Herkese seslenince sayfanın kendine özgü bir yüzü olmaz."]], "kirmizi"],
+      ["h2", "Geniş Niş ve Odaklanmış Konumlandırma"],
+      ["p", "Her geniş niş, birkaç aşamada daha spesifik hâle getirilebilir."],
+      ["p", "Son konumlandırman ne kadar odaklı olursa öne çıkman o kadar kolaylaşır. Ayrıca \"herkese\" hitap etmek yerine tek bir kişinin ihtiyaçlarına yönelik içerik hazırlayabilirsin."],
+      ["niskart", [["Finans", "Genç yetişkinler için kişisel finans", "18-25 yaş için basit para yönetimi, yatırım temelleri ve finansal alışkanlıklar. Görsel anlatımla."], ["Yapay zekâ ve teknoloji", "İş hayatında yapay zekâ araçları", "Ofis çalışanlarına zaman kazandıran pratik yapay zekâ iş akışları. Teknik terim yok."], ["İş dünyası", "Küçük işletme temelleri", "Yerel işletmelerin iş fikirleri, fiyatlandırma hataları ve satış dersleri. Kısa hikâyelerle."], ["Sağlık ve fitness", "Yeni başlayanlar için fitness", "Egzersize yeniden başlayan yoğun kişiler için gerçekçi ev antrenmanları ve alışkanlık takibi."], ["Kişisel gelişim", "Verimlilik", "Odaklanma sorunu yaşayan öğrenciler ve yeni çalışanlar için ders ve iş rutinleri."]]],
+      ["h2", "Ticari Potansiyeli Yüksek En İyi 5 Yüz Göstermeden İçerik Üretme Nişi"],
+      ["p", "Bu beş nişin popüler olmasının belirli nedenleri var: Geniş kitlelere hitap ediyorlar, insanların sorunları günlük olarak tekrar ediyor ve bu alanlarda gelir elde etmek için belirgin fırsatlar bulunuyor."],
+      ["p", "**\"Ticari potansiyel\" kolay para kazanmak anlamına gelmez.** Yalnızca o alanda gelir elde etmeye yönelik bir yol bulunduğunu ifade eder. Çünkü her niş bu imkâna sahip değildir."],
+      ["p", "Her niş için iş modeli, hedef kitlenin büyüklüğünden daha önemlidir."],
+      ["h3", "1. Niş · Finans ve Para"],
+      ["p", "**Ticari açıdan neden cazip olabilir?**"],
+      ["p", "Para içerikleri; tasarruf, harcama, yatırım, borçlanma ve gelir elde etme gibi insanların zaten sürekli karar vermek zorunda olduğu konularla bağlantılıdır."],
+      ["p", "Bu alandaki hedef kitlenin genellikle belirli bir amacı vardır. İnsanlar bir şeyleri nasıl yapabileceklerini öğrenmek ister. Bu da onları araçlara, eğitimlere, hazır şablonlara ve e-posta bültenlerine daha açık hâle getirir."],
+      ["p", "Finans şirketleri reklamlara önemli bütçeler ayırdığı için sponsorluk fırsatları da bulunur. Ancak bu alan düzenlemelere tabidir ve reklam içerikleri dikkatli şekilde incelenir."],
       ["p", "**İlgi Alanları ve Problemler**"],
       ["p", "Bütçe yönetimi, tasarruf, borçlar, yatırımın temelleri, kredi, başlangıç seviyesinde vergiler, ek gelir elde etme, finansal özgürlük ve ekonomik haberleri sade bir dille anlama."],
       ["p", "**Alt Nişler**"],
@@ -643,13 +641,7 @@ const ICERIK = {
       ["p", "**Zorluklar ve Riskler**"],
       ["ul", ["Genel motivasyon içerikleri nedeniyle rekabet son derece yüksektir.", "Sadece motivasyon sözleri paylaşan sayfaların farklılaşması ve gelir elde etmesi zordur.", "Bilimsel temeli olmayan bilgilerden ve mucize vaatlerinden kaçınılmalıdır.", "Terapi niteliğinde tavsiyeler verilmemeli, ciddi konularda uzmanlara yönlendirme yapılmalıdır."]],
       ["p", "**Yeni Başlayan Biri Nasıl Farklılaşabilir?**"],
-      ["p", "Genel motivasyon cümleleri yerine belirli bir hedef kitlenin sorunlarına yönelik uygulanabilir sistemler oluştur ve bunları örneklerle göster."],
-      ["h2", "Beş Nişin Ortak Noktasındaki Temel Mantık"],
-      ["p", "Bu beş nişin cazip olmasının nedeni yalnızca popüler olmaları değildir."],
-      ["p", "Asıl önemli olan üç temel unsurun bir arada bulunmasıdır:"],
-      ["ol", ["**Tekrarlayan bir problem:** Hedef kitlenin sürekli karşılaştığı bir sorun olmalı.", "**Güvenilir bir kaynak:** İnsanların bilgi almak için güvenebileceği bir içerik kaynağı olmalısın.", "**Gelire dönüşebilen bir yol:** İçeriklerden ilgili bir ürün veya hizmete geçiş yapılabilmeli."]],
-      ["p", "Bu üç unsurdan yoksun bir niş, bir iş modelinden ziyade yalnızca bir hobi olarak kalır."],
-      ["p", "Değerlendirmeyi düşündüğün her nişi bu üç temel kritere göre kontrol et."]
+      ["p", "Genel motivasyon cümleleri yerine belirli bir hedef kitlenin sorunlarına yönelik uygulanabilir sistemler oluştur ve bunları örneklerle göster."]
     ]
   },
   "6-1": {
@@ -1229,7 +1221,7 @@ function govde(id){
       <div class="box"><h2>Ders metni</h2><p class="todo">Bu alana senin anlatımın gelecek.</p></div>
       <div class="box"><h2>Görev</h2><p class="todo">Öğrencinin bu derste yapacağı tek iş burada yazacak.</p></div>`;
   let km = 0;
-  const bl = b => b[0]==="kopya"?cmdBox("km"+(++km),b[1],b[2],"Kopyala"):b[0]==="uyari"?`<div class="uyari"><b>!</b><p>${fmt(b[1])}</p></div>`:b[0]==="h2"?`<h2>${esc(b[1])}</h2>`:b[0]==="p"?`<p>${fmt(b[1])}</p>`:b[0]==="ul"||b[0]==="ol"?`<${b[0]}>${b[1].map(t=>`<li>${fmt(t)}</li>`).join("")}</${b[0]}>`:`<div class="twrap"><table${b[3]?' class="dar"':''}><thead><tr>${b[1].map(t=>`<th>${esc(t)}</th>`).join("")}</tr></thead><tbody>${b[2].map(r=>`<tr>${r.map((t,i)=>`<td${i===0?' class="t0"':''}>${esc(t)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const bl = b => b[0]==="k3"?`<div class="k3${b[2]?" "+b[2]:""}">${b[1].map(r=>`<div><i>${esc(r[0])}</i><span><b>${esc(r[1])}</b>${esc(r[2])}</span></div>`).join("")}</div>`:b[0]==="niskart"?`<div class="nk">${b[1].map(r=>`<div><h4>${esc(r[0])}</h4><p><b>Daha odaklı:</b> ${esc(r[1])}</p><p><b>Konumlandırma:</b> ${esc(r[2])}</p></div>`).join("")}</div>`:b[0]==="kopya"?cmdBox("km"+(++km),b[1],b[2],"Kopyala"):b[0]==="uyari"?`<div class="uyari"><b>!</b><p>${fmt(b[1])}</p></div>`:b[0]==="h2"?`<h2>${esc(b[1])}</h2>`:b[0]==="p"?`<p>${fmt(b[1])}</p>`:b[0]==="ul"||b[0]==="ol"?`<${b[0]}>${b[1].map(t=>`<li>${fmt(t)}</li>`).join("")}</${b[0]}>`:`<div class="twrap"><table${b[3]?' class="dar"':''}><thead><tr>${b[1].map(t=>`<th>${esc(t)}</th>`).join("")}</tr></thead><tbody>${b[2].map(r=>`<tr>${r.map((t,i)=>`<td${i===0?' class="t0"':''}>${esc(t)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   let mt = "";
   if (c.metin) { let o = false; mt = `<div class="box mtn">`; for (const b of c.metin) { if (b[0]==="bitir") { if (o) { mt += "</div></details>"; o = false; } continue; } if (b[0]==="h3") { if (o) mt += "</div></details>"; mt += `<details class="nis"><summary>${esc(b[1])}</summary><div class="nb">`; o = true; } else { if (o && b[0]==="h2") { mt += "</div></details>"; o = false; } mt += bl(b); } } if (o) mt += "</div></details>"; mt += "</div>"; }
   const ul = a => `<ul class="plain">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
