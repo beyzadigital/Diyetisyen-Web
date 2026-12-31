@@ -81,7 +81,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .box h2{font-size:16px;color:var(--gold);margin-bottom:8px}
 .todo{color:var(--muted);font-style:italic;margin:0}
 .mtn h2{margin:22px 0 8px}.mtn h2:first-child{margin-top:0}.nis{margin:10px 0;border-radius:14px;background:var(--panel2);box-shadow:inset 0 0 0 1.5px var(--line)}.nis summary{cursor:pointer;list-style:none;padding:14px 44px 14px 14px;font-weight:800;font-size:16px;color:var(--gold);position:relative}.nis summary::-webkit-details-marker{display:none}.nis summary::after{content:'+';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--cream)}.nis[open] summary::after{content:'−'}.nis .nb{padding:0 14px 8px}.mtn h3{font-size:16px;margin:18px 0 6px;color:var(--gold)}.mtn p{margin:0 0 10px;line-height:1.55}.mtn ul,.mtn ol{margin:0 0 12px;padding-left:20px;font-style:normal!important;color:var(--cream)!important}.mtn li{margin:0 0 6px;line-height:1.5}
-.twrap{overflow-x:auto;margin:10px 0 14px;border-radius:12px;box-shadow:0 0 0 1px var(--line,#6b401c)}.mtn table{border-collapse:collapse;min-width:640px;width:100%;font-size:13.5px}.mtn th{background:var(--gold);color:#2a1204;text-align:left;padding:8px 10px}.mtn td{color:var(--cream)!important;font-style:normal!important;padding:8px 10px;border-top:1px solid rgba(255,255,255,.12);vertical-align:top;line-height:1.4}.mtn td.t0{font-weight:700;white-space:nowrap;color:var(--gold)!important}.mtn th:nth-child(2),.mtn td:nth-child(2){min-width:170px}.mtn th:nth-child(3),.mtn td:nth-child(3){min-width:290px}
+.twrap{overflow-x:auto;margin:10px 0 14px;border-radius:12px;box-shadow:0 0 0 1px var(--line,#6b401c)}.mtn table{border-collapse:collapse;min-width:0;width:100%;font-size:13.5px}.mtn th{background:var(--gold);color:#2a1204;text-align:left;padding:8px 10px}.mtn td{color:var(--cream)!important;font-style:normal!important;padding:8px 10px;border-top:1px solid rgba(255,255,255,.12);vertical-align:top;line-height:1.4}.mtn td.t0{font-weight:700;min-width:105px;color:var(--gold)!important}.mtn th:nth-child(2),.mtn td:nth-child(2){min-width:170px}.mtn th:nth-child(3),.mtn td:nth-child(3){min-width:290px}
 .box ul{margin:0;padding-left:20px;color:var(--muted);font-style:italic}
 .review{border-color:var(--copper)}
 .seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
@@ -451,6 +451,23 @@ function vidHtml(L){
 
 /* ---------- Ders içerikleri (onaylanan metinler buraya işlenir) ---------- */
 const ICERIK = {
+  "0-2": {
+    taslak: true,
+    metin: [
+      ["h2", "Niş keşfi: tahmin etme, keşfet"],
+      ["p", "Nişi trend listelerinden seçme. **Sekiz adımlı bir süreçle** keşfet: ilgi alanın, kitlenin sorunu, talep, para kazanma ve rekabet."],
+      ["h2", "Bu bölümün sonunda neler yapabileceksin?"],
+      ["ul", ["8 adımlı niş keşfini uygularsın.", "Yapay zekâyla niş fikirleri üretir ve sıralarsın.", "Yapay zekânın önerilerini kendi araştırmanla doğrularsın.", "Niş doğrulama çalışma sayfasını doldurursun."]],
+      ["h2", "Tahmin etme, keşfet"],
+      ["p", "Yeni başlayanlar genelde hızlı büyüyen bir sayfanın nişini kopyalar."],
+      ["p", "Ama yalnızca **kazananı** görürsün. Aynı nişte büyüyemeyen onlarca sayfayı görmezsin. O kişinin sahip olduğu avantajları da görmezsin."],
+      ["p", "Bu çerçeve tahmin yerine, küçük de olsa **somut kanıta** dayanır."],
+      ["h2", "8 adımlı niş keşif süreci"],
+      ["tablo", ["Adım", "Ne yapmalısın?"], [["1. Kendini tanı", "İlgi alanlarını, becerilerini ve deneyimlerini yaz. Bir yıl boyunca öğrenmekten keyif alacağın konuları işaretle."], ["2. Tekrarlayan sorunları bul", "Her konu için sor: Kimler hep aynı sorunu yaşıyor? Bu grup senin kitlen."], ["3. Talebi araştır", "Instagram aramalarına, Google önerilerine, YouTube yorumlarına, Reddit ve Quora'ya bak. Tek bir popüler gönderi değil, insanların sorduğu çok sayıda özel soru güçlü işarettir."], ["4. İçerik derinliğini test et", "10 gönderi başlığı yaz. Beşincide tıkanırsan niş dar olabilir ya da konuya yeterince hâkim değilsindir."], ["5. Para kazanma potansiyelini kontrol et", "Kitlenin zaten neye para verdiğine bak: kitap, eğitim, araç. Hiçbir şeye para vermiyorlarsa gelir zorlaşır (Bölüm 20)."], ["6. Rekabeti incele", "Rekabet, talep demektir. Öndeki sayfaların kitlesine, diline ve eksiklerine bak. Hangi sorular iyi cevaplanmıyor?"], ["7. Kendi açını bul", "Kitle, format, dil, derinlik, görsel kimlik ya da bakış açısıyla ayrış."], ["8. İçeriklerle test et", "2-3 açıdan 9-12 gönderi paylaş. Kaydetme, paylaşım, profil ziyareti ve takip sayılarını izle. Denemeyi küçük ve süreli tut."]]],
+      ["p", "**Temel kural:** Üç şeyi birleştiren nişi seç: gerçek bir kitle sorunu, sürdürebileceğin bir üretim düzeni ve inandırıcı bir gelir modeli."],
+      ["p", "İki niş birbirine yakınsa, büyümenin yavaş olduğu dönemde de üretmekten keyif alacağın nişi seç."]
+    ]
+  },
   "0-1": {
     taslak: true,
     metin: [
