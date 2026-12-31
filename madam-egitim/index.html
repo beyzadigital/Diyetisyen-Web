@@ -796,6 +796,7 @@ const ICERIK = {
     komutNot: "Turuncu **[köşeli parantez]** = senin dolduracağın yerler. Bilmediğin yeri uydurma, boş bırak ya da Claude'a sana sormasını söyle.",
     komutBaslik: "Claude ile yedi inancını yaz",
     komut: "Sayfam [yardım ettiğin kişi] için, [çözdüğün sorun] konusunda çalışıyor.\nSatmayı planladığım ürün: [ilk ürünüm].\n\nBu kişinin satın almadan önce sahip olması gereken yedi inancı, kendi ağzından ve basit bir dille, birer cümleyle yaz:\n1. Çözmem gereken bir sorunum var.\n2. Bunun bir çözüm yolu var.\n3. Bu kişi konuyu biliyor.\n4. Onun yöntemi gerçekten işe yarıyor.\n5. Bunu ben de yapabilirim.\n6. Bu ürün bana yardım eder.\n7. Fiyatını hak ediyor.\n\nBenim hakkımda uydurma gerçek, sonuç ya da rakam yazma. Bilmediğin bir şey varsa uydurma, bana sor.",
+    komutUyari: "**Önce doldur:** Komutu yapıştırmadan önce köşeli parantez [ ] içindeki alanları **kendi bilgilerinle** doldur. Doldurmadan yapıştırırsan Claude senin için doğru cevabı veremez.",
     gorev: ["7 inancı alıcının kendi kelimeleriyle yaz. 1. inançla başla. Örnek (uydurma): \"Akşam atıştırmalıklarını kontrol edemiyorum ve bundan bıktım.\" Sonra kalanını aynı şekilde yaz","Son 6 gönderine bak (daha azsa hepsini etiketle). Her birinin yanına kurduğu inancı yaz. Bazıları hiçbir inanç kurmayabilir, bunu bilmek faydalı","Henüz gönderin yok mu? Onun yerine 5-3 dersinde yazacağın gönderi fikirlerini etiketle"]
   },
   "1-6": {
@@ -919,6 +920,7 @@ const ICERIK = {
     komutAcik: "Claude'a yapıştır. Köşeli parantezlerin içini kendi sayfana göre doldur.",
     komutBaslik: "Komut",
     komut: "Sen, yüzünü göstermeyen ve karakterle konuşan Instagram sayfaları için içerik planlayan deneyimli bir stratejistsin.\n\nSAYFAMIN KONUSU: [konunu tek cümleyle yaz]\nKİTLEM: [kim olduğu, yaşı, ne istediği]\n\n1. ANLA: Bu kitlenin nelerde zorlandığını, neye inandığını ve ne görmekten sıkıldığını 3 kısa satırda yaz.\n2. AÇILAR: 5 özgün içerik açısı öner. Sıradan listeler ve bu alandaki her sayfanın yazacağı şeyler olmasın. Her biri için kitlenin neden umursayacağını tek satırda söyle.\n3. SEÇ: En güçlü açıyı seç ve nedenini açıkla.\n4. GİRİŞ: 1. slayt için 5 giriş cümlesi yaz, her biri en fazla 12 kelime. Merak, tanıdık bir an ya da içeriğin karşılayabileceği iddialı bir söz kullan.\n5. YAPI: 8 slaytlık bir gönderi taslağı çıkar. 1. slayt giriş, 2-7. slaytların her biri tek fikir, 8. slayt tek bir çağrı. Her slayta kısa bir başlık ve ne anlattığını söyleyen tek cümle yaz.\n6. ÇAĞRI: 3 çağrı cümlesi öner: biri kaydettirmek, biri paylaştırmak, biri takip ettirmek için.\n\nKURALLAR: Basit sözcükler ve kısa cümleler kullan. Dolgu cümle yazma. Aynı fikri tekrar etme. Rakam ya da bilgi uydurma.",
+    komutUyari: "**Önce doldur:** Komutu yapıştırmadan önce köşeli parantez [ ] içindeki alanları **kendi bilgilerinle** doldur. Doldurmadan yapıştırırsan Claude senin için doğru cevabı veremez.",
     ipucu: "İki köşeli parantezi doldur, istemi çalıştır. Sonra en iyi açıyı ve girişi **kendin seç.** Seçtiğini yapay zekâdan geliştirmesini iste.",
     gorev: ["Köşeli parantezleri kendi sayfana göre doldur","İstemi Claude'a yapıştır","5 açıdan birini, 5 girişten birini kendin seç"]
   },
@@ -996,6 +998,7 @@ const ICERIK = {
     ],
     komutBaslik: "Dürüst kontrol",
     komut: "Dürüst ol, kibar olma. İşte benim gönderim. Yardım ettiğim kişi: [yardım ettiğin kişi]\n[gönderini yapıştır]\nBir yabancının bu sayfayı geçip gitmesine neden olacak şey ne olurdu? En zayıf 2 satırı belirle ve yeniden yaz. Bana neyin iyi olduğunu söyleme. Bilmediğin bir şey varsa uydurma, bana sor.",
+    komutUyari: "**Önce doldur:** Komutu yapıştırmadan önce köşeli parantez [ ] içindeki alanları **kendi bilgilerinle** doldur. Doldurmadan yapıştırırsan Claude senin için doğru cevabı veremez.",
     komutNot: "Turuncu yerler senin dolduracağın boşluklar. Köşeli parantezin içini kendi bilginle değiştir.",
     ipucu: "Claude'a **\"güzel mi?\"** diye sorma. **\"Neresi zayıf?\"** diye sor.",
     gorev: ["Paylaşımlarından birini dürüst bir şekilde kontrol et","En zayıf 2 satırı düzelt"]
@@ -1020,6 +1023,7 @@ const ICERIK = {
     ],
     ipucu: "**Küçük** satmak kolaydır. \"Sağlıklı yaşam\" yerine **\"ilk maaşını planlamak\"** gibi dar bir konu seç.",
     komut: "Benim sık sorulan konularım ve zor yoldan öğrendiğim şeyler: [10 şeyi yaz].\nHer biri için, en çok kimin istediğini, o kişinin hayatının önce ve sonra nasıl olduğunu yaz.\nSonra önce ve sonrası en net olan 2 tanesini seç ve \"Ben ___ için ___ ile ___ arasındaki yolu gösteriyorum\" cümlesine çevir.\nSade kelimeler kullan. Hakkımda bilmediğin bir şeyi uydurma, bana sor.",
+    komutUyari: "**Önce doldur:** Komutu yapıştırmadan önce köşeli parantez [ ] içindeki alanları **kendi bilgilerinle** doldur. Doldurmadan yapıştırırsan Claude senin için doğru cevabı veremez.",
     gorev: ["Sana sorulan ya da zor yoldan öğrendiğin 10 şeyi yaz","Komutu çalıştır ve TEK bir cümle seç","Cümleyi bir arkadaşına yüksek sesle söyle. \"Bu kim için?\" diye sorarsa kişiyi daha net yaz"]
   }
 };
