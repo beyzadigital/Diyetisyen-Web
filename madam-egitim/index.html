@@ -80,7 +80,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
 .box h2{font-size:16px;color:var(--gold);margin-bottom:8px}
 .todo{color:var(--muted);font-style:italic;margin:0}
-.mtn h2{margin:22px 0 8px}.mtn h2:first-child{margin-top:0}.uyari{display:flex;gap:12px;align-items:flex-start;margin:12px 0;padding:12px 14px;border-radius:14px;background:rgba(255,178,62,.14);box-shadow:inset 0 0 0 2px var(--gold)}.uyari b{flex:0 0 26px;height:26px;border-radius:50%;background:var(--gold);color:#2a1204;display:grid;place-items:center;font-weight:800}.uyari p{margin:0;line-height:1.45}
+.mtn h2{margin:22px 0 8px}.mtn h2:first-child{margin-top:0}.mtn table.dar th:nth-child(2),.mtn table.dar td:nth-child(2),.mtn table.dar th:nth-child(3),.mtn table.dar td:nth-child(3){min-width:0}.mtn table.dar td.t0{min-width:84px}.mtn table.dar{font-size:13px}
+.uyari{display:flex;gap:12px;align-items:flex-start;margin:12px 0;padding:12px 14px;border-radius:14px;background:rgba(255,178,62,.14);box-shadow:inset 0 0 0 2px var(--gold)}.uyari b{flex:0 0 26px;height:26px;border-radius:50%;background:var(--gold);color:#2a1204;display:grid;place-items:center;font-weight:800}.uyari p{margin:0;line-height:1.45}
 .nis{margin:10px 0;border-radius:14px;background:var(--panel2);box-shadow:inset 0 0 0 1.5px var(--line)}.nis summary{cursor:pointer;list-style:none;padding:14px 44px 14px 14px;font-weight:800;font-size:16px;color:var(--gold);position:relative}.nis summary::-webkit-details-marker{display:none}.nis summary::after{content:'+';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--cream)}.nis[open] summary::after{content:'−'}.nis .nb{padding:0 14px 8px}.mtn h3{font-size:16px;margin:18px 0 6px;color:var(--gold)}.mtn p{margin:0 0 10px;line-height:1.55}.mtn ul,.mtn ol{margin:0 0 12px;padding-left:20px;font-style:normal!important;color:var(--cream)!important}.mtn li{margin:0 0 6px;line-height:1.5}
 .twrap{overflow-x:auto;margin:10px 0 14px;border-radius:12px;box-shadow:0 0 0 1px var(--line,#6b401c)}.mtn table{border-collapse:collapse;min-width:0;width:100%;font-size:13.5px}.mtn th{background:var(--gold);color:#2a1204;text-align:left;padding:8px 10px}.mtn td{color:var(--cream)!important;font-style:normal!important;padding:8px 10px;border-top:1px solid rgba(255,255,255,.12);vertical-align:top;line-height:1.4}.mtn td.t0{font-weight:700;min-width:105px;color:var(--gold)!important}.mtn th:nth-child(2),.mtn td:nth-child(2){min-width:170px}.mtn th:nth-child(3),.mtn td:nth-child(3){min-width:290px}
 .box ul{margin:0;padding-left:20px;color:var(--muted);font-style:italic}
@@ -452,6 +453,54 @@ function vidHtml(L){
 
 /* ---------- Ders içerikleri (onaylanan metinler buraya işlenir) ---------- */
 const ICERIK = {
+  "0-3": {
+    taslak: true,
+    metin: [
+      ["p", "Çekici içerik dikkat çeker. Faydalı, alakalı ve duygusal olarak doğru içerik ise **takip edilir.** Bu bölüm, insanların nasıl düşündüğünü anlamanı ve sayfanı doğru kişilerin \"burası bana göre\" diyeceği şekilde konumlandırmanı sağlar."],
+      ["h2", "Bu bölümün sonunda neler yapabileceksin?"],
+      ["ul", ["İnsanların neden durduğunu, kaydettiğini, paylaştığını ve takip ettiğini anlarsın.", "Kitlenin sorunlarını ve itirazlarını belirlersin.", "Net bir konumlandırma cümlesi yazarsın.", "Kitle profili çıkarırsın.", "Öncelikli bir kitle seçersin."]],
+      ["h2", "1. Kitleyi anlamak, güzel tasarımdan önemlidir"],
+      ["p", "Yeni başlayanlar enerjisini görsele harcar. Tasarım içeriğin fark edilmesine yardım eder ama insanı önemsetmez."],
+      ["p", "İnsan, bir gönderi **kendi sorununa veya hedefine** hitap edince önemser."],
+      ["p", "Güzel görünen ama işe yaramayan içerik, sade ama işe yarayan içerikten çoğu zaman daha az başarılıdır."],
+      ["p", "Psikolog olman gerekmiyor. İnsanların neyi fark ettiğine bak ve dürüstçe test et."],
+      ["h2", "2. İnsanlar neden belirli davranışlarda bulunur?"],
+      ["h3", "İnsanlar neden kaydırmayı bırakır?"],
+      ["p", "Bir şey dikkatlerini böldüğünde:"],
+      ["ul", ["Net bir vaat.", "Şaşırtıcı bir ifade.", "Tanıdık bir sorun.", "Dikkat çekici bir sahne."]],
+      ["p", "Okuyucu kendine şunu sorar: **\"Bu benim için mi?\"** Cevap evetse durur."],
+      ["h3", "İnsanlar neden gönderileri kaydeder?"],
+      ["p", "**\"Bu bana daha sonra lazım olacak.\"** dedikleri için."],
+      ["p", "Kontrol listeleri, çerçeveler, adım adım rehberler, referans listeleri ve tekrar bakmak isteyecekleri içerikler kaydedilir. Kaydetme, içeriğin pratik değer taşıdığını gösterir."],
+      ["h3", "İnsanlar neden gönderileri paylaşır?"],
+      ["p", "Paylaşmak sosyal bir davranıştır. İnsanlar kendilerini bilgili, eğlenceli, yardımsever ya da konuyla ilgili gösteren içerikleri paylaşır."],
+      ["p", "Gönderi, insanların kendilerini ifade etmesine yardım ediyorsa paylaşılır. Örneğin:"],
+      ["ul", ["\"Bu tam senlik.\"", "\"Bunu görmelisin.\"", "\"Aynen böyle düşünüyorum.\""]],
+      ["h3", "İnsanlar neden bir sayfayı takip eder?"],
+      ["p", "Tek bir iyi gönderi yetmez. Takip etmek, **gelecekte de değerli içerik göreceğine** dair bir bahistir."],
+      ["p", "Bir gönderiden daha önemlisi, konunun ve içerik kalitesinin sürekliliğidir."],
+      ["h3", "İnsanlar içerik üreticilerine neden güvenir?"],
+      ["p", "Güven; doğruluk, tutarlılık, açıklık, dürüstlük ve tanınabilir bir bakış açısıyla kurulur."],
+      ["p", "Yüzünü göstermeyen bir sayfa da açıklamalarının kalitesiyle ve kimliğinin güvenilirliğiyle güven kurabilir."],
+      ["h3", "İnsanlar dijital ürünleri neden satın alır?"],
+      ["ul", ["Belirli bir sorunları vardır.", "İçerik üreticisinin kendilerini anladığına inanırlar.", "Ücretsiz içeriklerin kalitesine güvenirler.", "Ürünü, sorunu çözmenin daha hızlı bir yolu olarak görürler.", "Ürünün fiyatına değeceğini düşünürler."]],
+      ["h2", "3. Psikolojik etki unsurları (etik kullanım)"],
+      ["tablo", ["Unsur", "Nasıl işler?", "Etik kullanım"], [["Merak", "Bildikleriyle öğrenmek istedikleri arasındaki boşluk.", "Boşluğu gerçek bir cevapla kapat. Tıklama tuzağı kurma."], ["Kaçırma korkusu (FOMO)", "İnsan değerli bir şeyi kaçırmak istemez.", "Bilmemenin gerçek maliyetini söyle. Sahte aciliyet yaratma."], ["Hedef ve arzu", "İnsanlar olmak istediği kişiyi yansıtan içeriği takip eder.", "Küçük adımları büyük bir hedefe bağla."], ["Sorun noktaları", "Sorunu dile getirmek, \"anlaşıldım\" hissi verir.", "Kitlenin kendi kelimelerini kullan."], ["Kimlik ve aidiyet", "İnsan kendini yansıtan içeriği benimser.", "Kimseyi aşağılamadan özdeşleşebileceği içerik üret."], ["Sadelik", "Beyin çabadan kaçınır.", "Her slaytta tek fikir, sade kelime, bir sonraki adım."]], "dar"],
+      ["h2", "4. Kavramlar arasındaki farkı öğren"],
+      ["tablo", ["Kavram", "Anlamı", "Örnekler"], [["Pain point (Sorun noktası)", "Mevcut ve belirli bir problem.", "\"Maaşım ayın 20'sinde bitiyor.\" / \"İşime nasıl fiyat vereceğimi bilmiyorum.\""], ["Desire (İstek)", "Kişinin istediği bir şey.", "Güvenlik ağı, kârlı bir yan iş, daha fazla zaman, tutarlı bir rutin."], ["Aspiration (Hedeflenen kimlik)", "Kişinin olmak istediği kişi.", "Finansal bağımsız, girişimci, en yetkin çalışan, disiplinli."], ["Objection (İtiraz)", "Kişinin neden tereddüt ettiği.", "\"Yatırım yapmak riskli.\" / \"Bir iş fikrim yok.\" / \"Yapay zekâ benim yerimi alacak.\""], ["Curiosity (Merak)", "Kişinin cevaplamak istediği soru veya öğrenmek istediği konu.", "\"99 TL'lik bir sokak kahvesi nasıl kâr sağlar?\""], ["Emotional trigger (Duygusal tetikleyici)", "Harekete geçiren duygu.", "Kaygı, gurur, rahatlama, umut, hayal kırıklığı, aidiyet."], ["Audience identity (Hedef kitle kimliği)", "Kişinin kendisini nasıl gördüğü.", "\"Dikkatli bir tasarrufçu.\" / \"İlk kez girişim kuran biri.\" / \"Yapay zekâ öğrenen biri.\""]], "dar"],
+      ["h2", "5. Konumlandırma: Kime hitap ediyorsun ve onun için ne yapıyorsun?"],
+      ["p", "Konumlandırma, şu soruya verilen net cevaptır: **\"Bu sayfayı neden takip etmeliyim ve bu sayfa benim için ne yapıyor?\"**"],
+      ["p", "Herkese hitap etmeye çalışan sayfa belirgin bir kimlik geliştiremez. Belirli bir kişiye net hitap eden sayfa ise o kişiye **kendisi için yapılmış** gibi hissettirir."],
+      ["uyari", "**Önce doldur:** Aşağıdaki cümleyi kopyala ve [içerik yaklaşımı] yerine kendi yaklaşımını yaz. Örneğin: kısa hikâyeler, kontrol listeleri, resimli anlatımlar."],
+      ["kopya", "Konumlandırma formülü", "Belirli bir hedef kitlenin, belirli bir sonucu elde etmesine veya anlamasına [içerik yaklaşımı] aracılığıyla yardımcı oluyorum."],
+      ["h3", "10 konumlandırma cümlesi örneği"],
+      ["ul", ["Yeni mezunların, kısa ve resimli hikâyeler aracılığıyla para yönetiminin temellerini anlamalarına yardımcı oluyorum.", "Küçük işletme sahiplerinin, basit vaka çalışmalarıyla yaygın fiyatlandırma hatalarını düzeltmelerine yardımcı oluyorum.", "Ofis çalışanlarının, adım adım iş akışı içerikleriyle yapay zekâ kullanarak zaman kazanmalarına yardımcı oluyorum.", "Yeni başlayanların, gerçekçi 15 dakikalık rutinlerle egzersize yeniden başlamalarına yardımcı oluyorum.", "Serbest çalışanların, sade dilli kontrol listeleriyle vergi ve faturalandırma konularını anlamalarına yardımcı oluyorum.", "İlk kez girişim kuranların, iş hikâyeleri şeklinde sunulan başlangıç rehberleriyle yaygın hatalardan kaçınmalarına yardımcı oluyorum.", "Yoğun ebeveynlerin, basit planlama sistemleriyle haftalarını düzenlemelerine yardımcı oluyorum.", "İş arayanların, hikâyeleştirilmiş senaryolarla mülakat psikolojisini anlamalarına yardımcı oluyorum.", "Gençlerin ve ebeveynlerin, sakin ve gerçeklere dayalı açıklamalarla çevrim içi güvenliği anlamalarına yardımcı oluyorum.", "İçerik üreticilerinin, pratik şablonlar ve yapay zekâ iş akışlarıyla içeriklerini daha hızlı planlamalarına yardımcı oluyorum."]],
+      ["h2", "6. Hedef kitle profili oluşturma"],
+      ["p", "Hedef kitle profili (persona), kitlendeki tipik bir kişinin çalışma amaçlı tanımıdır."],
+      ["p", "Kesin bir gerçek değildir. Yorumlar, mesajlar ve analizlerle zamanla geliştirdiğin bir **varsayımdır.**"],
+      ["p", "**Bu bölümün sana mesajı:** Sayfanı yalnızca güzel görsellere kurma. İnsanların hangi sorunu yaşadığını, neyi istediğini, neden tereddüt ettiğini ve neyi kaydetmeye değer bulduğunu anla. Böylece içeriklerin de ürünün de aynı ihtiyaca hizmet eder."]
+    ]
+  },
   "0-2": {
     taslak: true,
     metin: [
@@ -1170,6 +1219,7 @@ function render(){
     const cc = $("#cmdcopy"); if (cc) cc.onclick = () => { try { navigator.clipboard.writeText($("#cmd").textContent).then(() => { $("#cmdmsg").textContent = "Kopyalandı."; }, () => { $("#cmdmsg").textContent = "Kopyalanamadı."; }); } catch(e) { $("#cmdmsg").textContent = "Kopyalanamadı."; } };
     const c3 = $("#cmd3copy"); if (c3) c3.onclick = () => { try { navigator.clipboard.writeText($("#cmd3").textContent).then(() => { $("#cmd3msg").textContent = "Kopyalandı."; }, () => { $("#cmd3msg").textContent = "Kopyalanamadı."; }); } catch(e) { $("#cmd3msg").textContent = "Kopyalanamadı."; } };
     const c2 = $("#cmd2copy"); if (c2) c2.onclick = () => { try { navigator.clipboard.writeText($("#cmd2").textContent).then(() => { $("#cmd2msg").textContent = "Kopyalandı."; }, () => { $("#cmd2msg").textContent = "Kopyalanamadı."; }); } catch(e) { $("#cmd2msg").textContent = "Kopyalanamadı."; } };
+    v.querySelectorAll('button[id^="km"][id$="copy"]').forEach(btn => { const id = btn.id.slice(0,-4); btn.onclick = () => { const m = $("#"+id+"msg"); try { navigator.clipboard.writeText($("#"+id).textContent).then(() => { m.textContent = "Kopyalandı."; }, () => { m.textContent = "Kopyalanamadı."; }); } catch(e) { m.textContent = "Kopyalanamadı."; } }; });
     const upd = () => { const n = v.querySelectorAll("input[data-k]"); const e = $("#cnt"); if (e) e.textContent = [...n].filter(i=>i.checked).length + "/" + n.length; };
     v.querySelectorAll("input[data-k]").forEach(i => i.onchange = () => { S.chk[i.dataset.k] = i.checked; save(); upd(); }); upd();
     $("#done").onclick = () => { S.done[id] = !S.done[id]; save(); render(); };
@@ -1185,7 +1235,8 @@ function govde(id){
   if (!c) return `<div class="box"><h2>Bu derste öğreneceksin</h2><ul><li>Kazanım 1: doldurulacak</li><li>Kazanım 2: doldurulacak</li><li>Kazanım 3: doldurulacak</li></ul></div>
       <div class="box"><h2>Ders metni</h2><p class="todo">Bu alana senin anlatımın gelecek.</p></div>
       <div class="box"><h2>Görev</h2><p class="todo">Öğrencinin bu derste yapacağı tek iş burada yazacak.</p></div>`;
-  const bl = b => b[0]==="h2"?`<h2>${esc(b[1])}</h2>`:b[0]==="p"?`<p>${fmt(b[1])}</p>`:b[0]==="ul"||b[0]==="ol"?`<${b[0]}>${b[1].map(t=>`<li>${fmt(t)}</li>`).join("")}</${b[0]}>`:`<div class="twrap"><table><thead><tr>${b[1].map(t=>`<th>${esc(t)}</th>`).join("")}</tr></thead><tbody>${b[2].map(r=>`<tr>${r.map((t,i)=>`<td${i===0?' class="t0"':''}>${esc(t)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  let km = 0;
+  const bl = b => b[0]==="kopya"?cmdBox("km"+(++km),b[1],b[2],"Kopyala"):b[0]==="uyari"?`<div class="uyari"><b>!</b><p>${fmt(b[1])}</p></div>`:b[0]==="h2"?`<h2>${esc(b[1])}</h2>`:b[0]==="p"?`<p>${fmt(b[1])}</p>`:b[0]==="ul"||b[0]==="ol"?`<${b[0]}>${b[1].map(t=>`<li>${fmt(t)}</li>`).join("")}</${b[0]}>`:`<div class="twrap"><table${b[3]?' class="dar"':''}><thead><tr>${b[1].map(t=>`<th>${esc(t)}</th>`).join("")}</tr></thead><tbody>${b[2].map(r=>`<tr>${r.map((t,i)=>`<td${i===0?' class="t0"':''}>${esc(t)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   let mt = "";
   if (c.metin) { let o = false; mt = `<div class="box mtn">`; for (const b of c.metin) { if (b[0]==="h3") { if (o) mt += "</div></details>"; mt += `<details class="nis"><summary>${esc(b[1])}</summary><div class="nb">`; o = true; } else { if (o && b[0]==="h2") { mt += "</div></details>"; o = false; } mt += bl(b); } } if (o) mt += "</div></details>"; mt += "</div>"; }
   const ul = a => `<ul class="plain">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
