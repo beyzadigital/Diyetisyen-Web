@@ -112,6 +112,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 a.g14.gec{display:block;padding:18px 16px;border-radius:16px;background:#fff6e6;color:#2a1405;text-decoration:none;box-shadow:0 6px 0 #b4560f}.gec .bas{display:block;font-size:20px;text-transform:uppercase}.gec span{display:block;margin-top:8px;line-height:1.4}.gec .son{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:12px 14px;border-radius:12px;background:#e5781f}.gec i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#2a1405;color:#ffb23e}
 .sirali{display:flex;flex-direction:column;gap:10px}.sirali>div{padding:14px;background:#fff6e6;border-radius:16px}.sirali i{display:inline-block;padding:2px 11px;border-radius:99px;background:#e5781f;color:#2a1204;font-weight:800;font-size:13px}.sirali b{display:block;margin:8px 0 3px;font-size:16.5px;line-height:1.3}.mtn .sirali p{font-size:14.5px;line-height:1.4}
 .g14.kitlek{background:#fff6e6;color:#2a1405;border-radius:16px;padding:16px}.kitlek small{display:flex;gap:8px;align-items:center;font-weight:800;font-size:13px;text-transform:uppercase;color:#9a4708}.kitlek .bas{display:block;margin-top:8px;font-size:19px;line-height:1.3}.kitlek .alt{display:block;margin-top:14px;font-size:15.5px}.kitlek ul{margin:6px 0 0;padding-left:20px}.mtn .kitlek li{margin-top:4px;line-height:1.4;color:#2a1405!important}.kitlek em{display:inline-block;margin-top:14px;padding:6px 12px;border-radius:99px;background:#e5781f;font-weight:800;font-size:13.5px}
+.pdfs{display:flex;flex-direction:column;gap:14px;margin:12px 0 22px}.pdfs-s{display:block;padding:0;border:0;border-radius:10px;overflow:hidden;background:#fbf2e1;box-shadow:0 0 0 2px #120802,0 5px 0 #120802}.pdfs-s img{display:block;width:100%;height:auto}.pdfs .btn{display:block;text-align:center;text-decoration:none}
+.buyut{position:fixed;inset:0;z-index:99;overflow:auto;background:#1c0e04;-webkit-overflow-scrolling:touch}.buyut img{display:block;width:1100px;max-width:none}.buyut button{position:fixed;right:12px;bottom:16px;z-index:1;padding:12px 18px;border:0;border-radius:99px;background:#e5781f;color:#2a1204;font-weight:800;box-shadow:0 4px 12px #0008}
 .huni p{margin-top:6px!important}
 .oz{display:grid;grid-template-columns:1fr 1fr;gap:10px}.oz>div{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px 12px}.oz svg{stroke:#e5781f}.oz>div:nth-child(even) svg{stroke:#2a1405}.oz b{font-size:16px;line-height:1.2}.mtn .oz p{font-size:13.5px;line-height:1.35}.oz em{margin-top:auto;padding:5px 9px;border-radius:12px;background:#ffe0b0;color:#7a3a06;font-size:12.5px;font-weight:700;line-height:1.3}
 .g14.hata,.g14.netles{background:#fff6e6;color:#2a1405;border-radius:16px;padding:4px 16px}.hata section{padding:12px 0}.hata section+section{border-top:1px solid #e6cb9e}.hata b{display:flex;gap:10px;align-items:center;font-size:16px}.hata i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid #c4281c;color:#c4281c;font-size:13px}.mtn .hata p{margin-top:4px;font-size:14.5px}
@@ -513,6 +515,7 @@ const IKON = {
   canta:'<path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/>'
 };
 const GORSEL = {
+  sayfalar: b => `<div class="pdfs">${b[1].map((u,i)=>`<button type="button" class="pdfs-s" data-src="${u}" aria-label="Sayfa ${i+1}: büyüt"><img src="${u}" alt="30 niş fikri tablosu, sayfa ${i+1}" loading="lazy" width="1191" height="1684"></button>`).join("")}<a class="btn dl" href="${b[2]}" download>PDF'i indir</a><span class="small" id="dlmsg"></span></div>`,
   sirali: b => `<div class="g14 sirali">${b[1].map(r=>`<div><i>${esc(r[0])}</i><b>${esc(r[1])}</b><p>${esc(r[2])}</p></div>`).join("")}</div>`,
   kitlek: b => `<div class="g14 kitlek"><small>${IK(IKON.grup)}${esc(b[1])}</small><b class="bas">${esc(b[2])}</b>${b[3].map(g=>`${g[0]?`<b class="alt">${esc(g[0])}</b>`:""}<ul>${g[1].map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`).join("")}${b[4]?`<em>${esc(b[4])}</em>`:""}</div>`,
   formul: b => `<div class="g14 formul"><b class="bas">${esc(b[1])}</b><p>${esc(b[2])}</p><div class="uc">${b[3].map(r=>`<span>${IK(IKON[r[0]])}<b>${esc(r[1])}</b><em>${esc(r[2])}</em></span>`).join("")}</div><div class="son"><small>Sonuç: nişin</small><b>${esc(b[4])}</b></div></div>`,
@@ -534,6 +537,17 @@ const GORSEL = {
 
 /* ---------- Ders içerikleri (onaylanan metinler buraya işlenir) ---------- */
 const ICERIK = {
+  "0-5": {
+    taslak: true,
+    metin: [
+      ["p","Sayfaya dokun, büyüsün."],
+      ["sayfalar",["nis/sayfa-1.jpg","nis/sayfa-2.jpg","nis/sayfa-3.jpg"],"nis/30-nis-fikir-havuzu.pdf"],
+      ["h2","30 yeni niş fikri oluştur"],
+      ["p","Aşağıdaki metni kopyala ve yapay zekâdan sana özel 30 yeni niş fikri iste."],
+      ["uyari","**Önce doldur:** Köşeli parantez [ ] içindeki açıklamaları kendi bilgilerinle değiştir. Henüz karar vermediğin bir alan varsa \"henüz net değil\" yazabilirsin."],
+      ["kopya","30 yeni niş fikri promptu","Yüz göstermeden içerik üreten Instagram sayfaları konusunda uzmanlaşmış yaratıcı bir içerik stratejistisin. İlgi alanlarıma ve hedeflerime dayanarak 30 spesifik, birbirinden farklı niş fikri oluştur.\n\nİLGİ ALANLARIM: [İlgi alanlarını listele]\nBECERİLERİM VE DENEYİMİM: [Becerilerini veya deneyimini listele]\nSAYFA HEDEFLERİM: [Örn. dijital ürün, hizmet, sponsorluk, reklam geliri]\nHEDEF KİTLE DİLİ VE KONUMU: [Hedef kitlenin dili ve ülkesi]\nDAHA ÖNCE DÜŞÜNDÜĞÜM VEYA KAÇINMAK İSTEDİĞİM NİŞLER: [Listele veya “Yok” yaz]\n\n30 niş fikrinin her biri için:\n• Niş adı (genel kategori değil, spesifik konu)\n• Hedef kitle\n• Sayfanın paylaşacağı içerik türleri\n• Üç örnek içerik konusu\n• Olası para kazanma yöntemleri\n• Neden işe yarayabileceği\n• Farklılaştırıcı yaklaşım\n• Bir risk veya sınırlama\n\nKURALLAR: Genel ve tekrarlayan fikirlerden kaçın. İki fikir aynı hedef kitleye ve aynı vaade sahip olmasın. Fikirleri kategorilere ayır. Gerçekçi olmayan istatistikler, kazançlar veya takipçi sayıları uydurma. Sonunda bana en uygun üç fikri nedenleriyle seç."]
+    ]
+  },
   "0-4": {
     taslak: true,
     metin: [
@@ -1235,6 +1249,8 @@ function copySummary(){
 }
 
 addEventListener("hashchange", () => { if (S.unlocked) render(); });
+document.addEventListener("click", e => { const s = e.target.closest(".pdfs-s"); if (s) { const o = document.createElement("div"); o.className = "buyut"; o.innerHTML = `<button type="button">✕ Kapat</button><img src="${s.dataset.src}" alt="">`; document.body.append(o); return; } const k = e.target.closest(".buyut button"); if (k) k.parentElement.remove(); });
+addEventListener("hashchange", () => document.querySelectorAll(".buyut").forEach(o => o.remove()));
 if (S.unlocked) start(); else gate();
 </script>
 </body>
