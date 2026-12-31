@@ -80,6 +80,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
 .box h2{font-size:16px;color:var(--gold);margin-bottom:8px}
 .todo{color:var(--muted);font-style:italic;margin:0}
+.mtn h2{margin:22px 0 8px}.mtn h2:first-child{margin-top:0}.mtn h3{font-size:16px;margin:18px 0 6px;color:var(--gold)}.mtn p{margin:0 0 10px;line-height:1.55}.mtn ul,.mtn ol{margin:0 0 12px;padding-left:20px;font-style:normal!important;color:var(--cream)!important}.mtn li{margin:0 0 6px;line-height:1.5}
+.twrap{overflow-x:auto;margin:10px 0 14px;border-radius:12px;box-shadow:0 0 0 1px var(--line,#6b401c)}.mtn table{border-collapse:collapse;min-width:640px;width:100%;font-size:13.5px}.mtn th{background:var(--gold);color:#2a1204;text-align:left;padding:8px 10px}.mtn td{color:var(--cream)!important;font-style:normal!important;padding:8px 10px;border-top:1px solid rgba(255,255,255,.12);vertical-align:top;line-height:1.4}.mtn td.t0{font-weight:700;white-space:nowrap;color:var(--gold)!important}.mtn th:nth-child(2),.mtn td:nth-child(2){min-width:170px}.mtn th:nth-child(3),.mtn td:nth-child(3){min-width:290px}
 .box ul{margin:0;padding-left:20px;color:var(--muted);font-style:italic}
 .review{border-color:var(--copper)}
 .seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
@@ -336,6 +338,13 @@ const AYAR = {
 
 /* ---------- Müfredat iskeleti (başlıklar taslaktır, birlikte değiştireceğiz) ---------- */
 const MODS = [
+  {id:"m6", t:"Temel: Niş seçimi", l:[
+    ["0-1","Karlı Bir Yüzsüz Niş Seçimi","Yazı"],
+    ["0-2","Niş Keşfetme Çerçevesi","Yazı"],
+    ["0-3","Kitle Psikolojisi ve İçerik Konumlandırma","Yazı"],
+    ["0-4","Ziyaretçiyi Müşteriye Çeviren Profil Kurmak","Yazı"],
+    ["0-5","30 Nişlik Fikir Kasası","Yazı"]
+  ]},
   {id:"m0", t:"Başlangıç: Neden satış gelmiyor?", l:[
     ["1-1","Eğitimi nasıl kullanacaksın + ilk 7 gün","Yazı"],
     ["1-2","Benim hikâyem ve yaptığım hatalar","Yazı"],
@@ -442,6 +451,36 @@ function vidHtml(L){
 
 /* ---------- Ders içerikleri (onaylanan metinler buraya işlenir) ---------- */
 const ICERIK = {
+  "0-1": {
+    taslak: true,
+    metin: [
+      ["h2","Niş (Niche) Nedir ve Neden Önemlidir?"],
+      ["p","Niş, belirli bir konu ile belirli bir hedef kitlenin birleşimidir."],
+      ["p","Örneğin, **\"Finans\"** bir konudur. Ancak **\"Yeni para kazanmaya başlamış 20'li yaşlarının başındaki kişiler için basit para yönetimi alışkanlıkları\"** bir niştir. Çünkü kime hitap ettiğini, bu kişilerin hangi sorunlarla karşılaştığını ve hangi içerikleri kaydetmek isteyeceğini açıkça belirtir."],
+      ["p","Net bir niş belirlemek sana şu avantajları sağlar:"],
+      ["ul",["**Netlik:** Sayfanı ziyaret eden kişiler, birkaç saniye içinde ne anlattığını anlar.","**Birikimli büyüme:** Her paylaşımın aynı hedef kitleye hitap eder ve zamanla sayfanın büyümesine katkı sağlar.","**Sürekli içerik fikri:** Belirlediğin niş doğrultusunda düzenli olarak yeni içerikler üretebilirsin.","**Kazanca dönüşme potansiyeli:** İçeriklerinden gelir elde edebileceğin inandırıcı ve sürdürülebilir bir yol oluşturursun."]],
+      ["p","Rastgele seçilmiş bir niş genellikle üç nedenden dolayı başarısız olur:"],
+      ["ol",["Konuya karşı gerçek bir ilgin yoktur.","İnsanların dikkatini çekmez.","Çok genel olduğu için sayfanın kendine özgü bir kimliği oluşmaz."]],
+      ["h2","Geniş Niş ve Odaklanmış Konumlandırma"],
+      ["p","Her geniş niş, birkaç aşamada daha spesifik hâle getirilebilir."],
+      ["p","Son konumlandırman ne kadar odaklı olursa öne çıkman o kadar kolaylaşır. Ayrıca \"herkese\" hitap etmek yerine tek bir kişinin ihtiyaçlarına yönelik içerik hazırlayabilirsin."],
+      ["tablo",["Geniş niş","Daha odaklı","Spesifik konumlandırma"],[
+        ["Finans","Genç yetişkinler için kişisel finans","18-25 yaş arasındaki kişiler için basit para yönetimi, yatırımın temelleri ve finansal alışkanlıkların görsel anlatımlarla açıklanması."],
+        ["Yapay zekâ ve teknoloji","İş hayatında yapay zekâ araçları","Ofis çalışanlarının zamandan tasarruf etmesini sağlayan pratik yapay zekâ iş akışlarının, teknik terimler kullanılmadan anlatılması."],
+        ["İş dünyası","Küçük işletme temelleri","Yerel işletmelerin arkasındaki iş fikirleri, fiyatlandırma hataları ve satış derslerinin kısa hikâyelerle anlatılması."],
+        ["Sağlık ve fitness","Yeni başlayanlar için fitness","Egzersize yeniden başlayan yoğun kişiler için gerçekçi ev antrenmanları ve alışkanlık takibi."],
+        ["Kişisel gelişim","Verimlilik","Odaklanma sorunu yaşayan öğrenciler ve kariyerinin başındaki profesyoneller için ders ve iş rutinleri."]]],
+      ["h2","Ticari Potansiyeli Yüksek En İyi 5 Yüz Göstermeden İçerik Üretme Nişi"],
+      ["p","Bu beş nişin popüler olmasının belirli nedenleri var: Geniş kitlelere hitap ediyorlar, insanların sorunları günlük olarak tekrar ediyor ve bu alanlarda gelir elde etmek için belirgin fırsatlar bulunuyor."],
+      ["p","**\"Ticari potansiyel\" kolay para kazanmak anlamına gelmez.** Yalnızca o alanda gelir elde etmeye yönelik bir yol bulunduğunu ifade eder. Çünkü her niş bu imkâna sahip değildir."],
+      ["p","Her niş için iş modeli, hedef kitlenin büyüklüğünden daha önemlidir."],
+      ["h3","1. Niş · Finans ve Para"],
+      ["p","**Ticari açıdan neden cazip olabilir?**"],
+      ["p","Para içerikleri; tasarruf, harcama, yatırım, borçlanma ve gelir elde etme gibi insanların zaten sürekli karar vermek zorunda olduğu konularla bağlantılıdır."],
+      ["p","Bu alandaki hedef kitlenin genellikle belirli bir amacı vardır. İnsanlar bir şeyleri nasıl yapabileceklerini öğrenmek ister. Bu da onları araçlara, eğitimlere, hazır şablonlara ve e-posta bültenlerine daha açık hâle getirir."],
+      ["p","Finans şirketleri reklamlara önemli bütçeler ayırdığı için sponsorluk fırsatları da bulunur. Ancak bu alan düzenlemelere tabidir ve reklam içerikleri dikkatli şekilde incelenir."]
+    ]
+  },
   "6-1": {
     taslak: true,
     kazanim: ["Günde 1 saatte ne yapacağını bilirsin","Claude'un hangi işi yaptığını, senin neyi onayladığını ayırırsın"],
@@ -512,14 +551,14 @@ const ICERIK = {
         "Gönderileri bu düşünceye göre hazırlarsan **ikna edici** olur."]],
       ["Bu yüzden ne yaptım?",[],
        null,
-       [["Tek ürün, tek kişi","Ürünü **kimin için** yaptığını netleştir. (Modül 2)"],
-        ["Değişimi göster","Kendi iç dünyanı değil, ürünü alan kişinin **değişimden sonraki hayatını** göster. (Modül 2)"],
-        ["Gönderiyi inanca göre hazırla","Kişinin **neden alacağını** düşün, gönderiyi ona göre yaz. (Modül 4)"],
-        ["Yüzünü göstermeden yap","Ben de yüzümü göstermek istemedim. Bu yüzden **Şapkalı Madam**'ı yarattım. (Modül 3)"]]]
+       [["Tek ürün, tek kişi","Ürünü **kimin için** yaptığını netleştir. (Modül 3)"],
+        ["Değişimi göster","Kendi iç dünyanı değil, ürünü alan kişinin **değişimden sonraki hayatını** göster. (Modül 3)"],
+        ["Gönderiyi inanca göre hazırla","Kişinin **neden alacağını** düşün, gönderiyi ona göre yaz. (Modül 5)"],
+        ["Yüzünü göstermeden yap","Ben de yüzümü göstermek istemedim. Bu yüzden **Şapkalı Madam**'ı yarattım. (Modül 4)"]]]
     ],
     ipucu: "Başlamak için her şeyi çözmüş olmana gerek yok. **Bu hataları tekrarlamamak** yeter.",
-    gorev: ["Daha önce başlattığın her sayfayı, ürünü ya da fikri yaz. İnsanların en çok sorduğunu daire içine al","En büyük 3 hatanı dürüstçe yaz. Bunlar 4-2 dersindeki hikâyenin parçası olacak","Bir sonraki derse geç"],
-    bitti: "Satışı engelleyen hataları **biliyorsun.** Kendi hikâyen 4-2 dersinde kanıtına dönüşecek."
+    gorev: ["Daha önce başlattığın her sayfayı, ürünü ya da fikri yaz. İnsanların en çok sorduğunu daire içine al","En büyük 3 hatanı dürüstçe yaz. Bunlar 5-2 dersindeki hikâyenin parçası olacak","Bir sonraki derse geç"],
+    bitti: "Satışı engelleyen hataları **biliyorsun.** Kendi hikâyen 5-2 dersinde kanıtına dönüşecek."
   },
   "1-3": {
     kazanim: ["Bir satışın baştan sona hangi adımlardan geçtiğini görürsün","Hangi adımları kurman gerektiğini anlarsın","Kendi ürünün için eksiklerini fark edersin"],
@@ -586,12 +625,12 @@ const ICERIK = {
         "Takipçin az olsa da **doğru kişiler** gelsin."]]
     ],
     ipucu: "İzlenmeye değil, **mesaja ve satın almaya** bak.",
-    gorev: ["1-3'teki 6 adımın her birinin yanına yaz: çalışıyor, bozuk ya da bilinmiyor","Kendi gönderinde önce bozuk ya da bilinmeyen adımı kontrol et","Son 3 gönderine bak: hangisi ürününü alacak kişiye hitap ediyordu? Evet ya da hayır yaz"]
+    gorev: ["2-3'teki 6 adımın her birinin yanına yaz: çalışıyor, bozuk ya da bilinmiyor","Kendi gönderinde önce bozuk ya da bilinmeyen adımı kontrol et","Son 3 gönderine bak: hangisi ürününü alacak kişiye hitap ediyordu? Evet ya da hayır yaz"]
   },
   "1-5": {
     kazanim: ["İnsanların neden satın aldığını anlarsın","Satın almadan önce gereken 7 inancı bilirsin","Her gönderine \"hangi inancı kuruyor?\" diye sorarsın"],
     yapacaksin: "Alıcının satın almadan önce sahip olması gereken **7 inancı**, onun kendi kelimeleriyle yazacaksın. Sonra **son 6 gönderin** için birer etiket oluşturacaksın.",
-    ihtiyac: "**Notların.** Henüz gönderin yok mu? 4-3 dersinde yazacağın gönderi fikirlerini kullan. Henüz ürünün yok mu? Yapmayı planladığın ürünü tek satırda yaz, örneğin \"kısa bir rehber...\".",
+    ihtiyac: "**Notların.** Henüz gönderin yok mu? 5-3 dersinde yazacağın gönderi fikirlerini kullan. Henüz ürünün yok mu? Yapmayı planladığın ürünü tek satırda yaz, örneğin \"kısa bir rehber...\".",
     hikaye: [
       ["Gönderi satmaz, inanç satar",[
         "Güzel gönderi insanı **durdurur.** Aldıran şey ise bir **inançtır.**",
@@ -628,7 +667,7 @@ const ICERIK = {
     komutNot: "Turuncu **[köşeli parantez]** = senin dolduracağın yerler. Bilmediğin yeri uydurma, boş bırak ya da Claude'a sana sormasını söyle.",
     komutBaslik: "Claude ile yedi inancını yaz",
     komut: "Sayfam [yardım ettiğin kişi] için, [çözdüğün sorun] konusunda çalışıyor.\nSatmayı planladığım ürün: [ilk ürünüm].\n\nBu kişinin satın almadan önce sahip olması gereken yedi inancı, kendi ağzından ve basit bir dille, birer cümleyle yaz:\n1. Çözmem gereken bir sorunum var.\n2. Bunun bir çözüm yolu var.\n3. Bu kişi konuyu biliyor.\n4. Onun yöntemi gerçekten işe yarıyor.\n5. Bunu ben de yapabilirim.\n6. Bu ürün bana yardım eder.\n7. Fiyatını hak ediyor.\n\nBenim hakkımda uydurma gerçek, sonuç ya da rakam yazma. Bilmediğin bir şey varsa uydurma, bana sor.",
-    gorev: ["7 inancı alıcının kendi kelimeleriyle yaz. 1. inançla başla. Örnek (uydurma): \"Akşam atıştırmalıklarını kontrol edemiyorum ve bundan bıktım.\" Sonra kalanını aynı şekilde yaz","Son 6 gönderine bak (daha azsa hepsini etiketle). Her birinin yanına kurduğu inancı yaz. Bazıları hiçbir inanç kurmayabilir, bunu bilmek faydalı","Henüz gönderin yok mu? Onun yerine 4-3 dersinde yazacağın gönderi fikirlerini etiketle"]
+    gorev: ["7 inancı alıcının kendi kelimeleriyle yaz. 1. inançla başla. Örnek (uydurma): \"Akşam atıştırmalıklarını kontrol edemiyorum ve bundan bıktım.\" Sonra kalanını aynı şekilde yaz","Son 6 gönderine bak (daha azsa hepsini etiketle). Her birinin yanına kurduğu inancı yaz. Bazıları hiçbir inanç kurmayabilir, bunu bilmek faydalı","Henüz gönderin yok mu? Onun yerine 5-3 dersinde yazacağın gönderi fikirlerini etiketle"]
   },
   "1-6": {
     kazanim: ["Hangi araçlara ihtiyacın olduğunu bilirsin","Her aracın ne işe yaradığını anlarsın","Aylık maliyetini önceden görürsün"],
@@ -672,7 +711,7 @@ const ICERIK = {
   },
   "1-8": {
     kazanim: ["Marka beynini bir klasörde toplarsın","Claude'un her işte o dosyaları okumasını sağlarsın","Claude'un yazdığı her dosyayı okuyup onaylarsın"],
-    giris: "**İsteğe bağlı örnek:** Bu video, marka dosyalarını Claude'un Kod sekmesiyle kaydetmenin bir yolunu gösteriyor. 1-7'de klasörünü açtıysan aynı klasörde devam et.",
+    giris: "**İsteğe bağlı örnek:** Bu video, marka dosyalarını Claude'un Kod sekmesiyle kaydetmenin bir yolunu gösteriyor. 2-7'de klasörünü açtıysan aynı klasörde devam et.",
     hikaye: [
       ["Marka beynin",[
         "Claude'un işi, **senin hakkında bildikleriyle** doğru orantılıdır.",
@@ -693,7 +732,7 @@ const ICERIK = {
         ["stil.md","**Renkler** ve görsel stili."],
         ["ses.md","**Ses tonun** ve yasak kelimelerin."]]],
       ["Sırada ne var?",[
-        "1-11'de **Marka Beyni becerisini** yükleyeceksin.",
+        "2-11'de **Marka Beyni becerisini** yükleyeceksin.",
         "O, aynı röportajı **daha ayrıntılı** yapar ve **marka-beyni.md** dosyanı yazar."]]
     ],
     komutBaslik: "Marka beynini başlat",
@@ -723,12 +762,12 @@ const ICERIK = {
         "Bunlar için **ek bağlantı şart değil.** Ücretsiz başla."],
        null,
        [["Planlama","Gönderileri **Metricool'da** planla."],
-        ["Ölçüm","1-4'teki **4 sayıyı** (izlenme, yorum, mesaj, satın alma) **Notion** tablona yaz."]]]
+        ["Ölçüm","2-4'teki **4 sayıyı** (izlenme, yorum, mesaj, satın alma) **Notion** tablona yaz."]]]
     ],
     adres: ["Higgsfield bağlantı adresi","https://mcp.higgsfield.ai/mcp"],
     komut: "Higgsfield hesabımdaki kredi bakiyemi göster.",
     ipucu: "Önce **bir uygulamayı** bağla. Diğerini bağlamadan önce **küçük bir istekle** test et.",
-    gorev: ["Higgsfield bağlantılı","Notion bağlantılı","Metricool: Şimdilik bunu atla. Modül 6'ya kadar ihtiyacın yok","Test: Claude'dan Higgsfield kredi bakiyeni kontrol etmesini iste. Henüz görsel üretme"]
+    gorev: ["Higgsfield bağlantılı","Notion bağlantılı","Metricool: Şimdilik bunu atla. Modül 7'ye kadar ihtiyacın yok","Test: Claude'dan Higgsfield kredi bakiyeni kontrol etmesini iste. Henüz görsel üretme"]
   },
   "1-10": {
     kazanim: ["Yapay zekânın hangi işlerde sana yardım ettiğini bilirsin","Fikir başlatıcı istemini kendi sayfana göre çalıştırırsın","Seçen ve düzelten kişinin sen olduğunu bilirsin"],
@@ -879,6 +918,7 @@ const HAT = `<img class="av" src="avatar.jpg" alt="Şapkalı Madam">`;
 
 
 const MM = {
+  m6:{l1:"NİŞİNİ",l2:"SEÇ",poz:"dusun",ack:"Nişini seç, kitleni anla, konumunu belirle ve profilini kur.",bit:"Nişin, kitlen ve konumlandırman hazır."},
   m0:{l1:"BAŞLA",l2:"BURADAN",poz:"omuz",ack:"Neden satış gelmediğini, benim hatalarımı ve Claude'u çalışanın olarak nasıl kuracağını öğren.",bit:"Satışı engelleyen hataları biliyorsun ve Claude çalışanın olarak hazır."},
   m1:{l1:"TEK ÜRÜN,",l2:"TEK DEĞİŞİM",poz:"dusun",ack:"Tek bir kişinin tek bir sorununu seç, ürününü yaz, PDF yap ve satış sayfanda sat.",bit:"Ürünün, satış cümlen ve ilk mağazan hazır."},
   m2:{l1:"YÜZSÜZ",l2:"YÜZÜN",poz:"kavus",ack:"Yüzünü göstermeden karakter sayfanı kur: Şapkalı Madam.",bit:"Karakterin ve her görselde aynı yüzün hazır."},
@@ -889,7 +929,7 @@ const MM = {
 const MI = m => MODS.indexOf(m);
 function mstat(m){ const n = m.l.length, d = m.l.filter(x => S.done[x[0]]).length; return {n, d, v:m.l.filter(x=>x[2]==="Video").length, p:n?Math.round(d/n*100):0}; }
 function nextLesson(){ return ALL.find(x => !S.done[x.id]) || ALL[0]; }
-const dno = id => id.replace("-", ".");
+const dno = id => { const x = byId(id); return x ? (MI(x.mod)+1)+"."+(x.mod.l.findIndex(l=>l[0]===id)+1) : id.replace("-", "."); };
 const TI = {Video:"▶ Video", Slayt:"▪ Slayt", "Yazı":"≡ Yazı"};
 const ring = p => `<div class="k-ring" style="--p:${p}"><i>%${p}</i></div>`;
 function modCard(m){
@@ -1012,10 +1052,12 @@ function govde(id){
   if (!c) return `<div class="box"><h2>Bu derste öğreneceksin</h2><ul><li>Kazanım 1: doldurulacak</li><li>Kazanım 2: doldurulacak</li><li>Kazanım 3: doldurulacak</li></ul></div>
       <div class="box"><h2>Ders metni</h2><p class="todo">Bu alana senin anlatımın gelecek.</p></div>
       <div class="box"><h2>Görev</h2><p class="todo">Öğrencinin bu derste yapacağı tek iş burada yazacak.</p></div>`;
+  const mt = c.metin ? `<div class="box mtn">${c.metin.map(b=>b[0]==="h2"?`<h2>${esc(b[1])}</h2>`:b[0]==="h3"?`<h3>${esc(b[1])}</h3>`:b[0]==="p"?`<p>${fmt(b[1])}</p>`:b[0]==="ul"||b[0]==="ol"?`<${b[0]}>${b[1].map(t=>`<li>${fmt(t)}</li>`).join("")}</${b[0]}>`:`<div class="twrap"><table><thead><tr>${b[1].map(t=>`<th>${esc(t)}</th>`).join("")}</tr></thead><tbody>${b[2].map(r=>`<tr>${r.map((t,i)=>`<td${i===0?' class="t0"':''}>${esc(t)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`).join("")}</div>` : "";
   const ul = a => `<ul class="plain">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
   const adH = () => `<div class="box"><h2>${esc(c.adimlarBaslik||"İlk 7 gün")}</h2><div class="stepl">${c.adimlar.map((x,i)=>`<div class="stepc"><b>${i+1}</b><span>${Array.isArray(x)?`<strong>${esc(x[0])}</strong> ${esc(x[1])}`:`<em class="tg">${esc(x)}</em>`}</span></div>`).join("")}</div></div>`;
   const mdyH = () => `<div class="mdy">${HAT}<div><small>Madam diyor ki</small>${c.ipucu.split("\n").map(t=>`<p>${fmt(t)}</p>`).join("")}</div></div>`;
   let h = c.taslak ? `<p class="small">Taslak: aşağıda onayını bekleyen metinler var.</p>` : "";
+  h += mt;
   if (c.kazanim) h += `<div class="box"><h2>Bu derste öğreneceksin</h2>${ul(c.kazanim)}</div>`;
   if (c.yapacaksin) h += `<div class="box"><h2>Şunları yapacaksın</h2><p>${fmt(c.yapacaksin)}</p>${c.ihtiyac?`<h2 style="margin-top:14px">İhtiyacın olanlar</h2><p>${fmt(c.ihtiyac)}</p>`:""}</div>`;
   if (c.giris) h += `<div class="box"><h2>${esc(c.girisBaslik||"Giriş")}</h2>${c.giris.split(c.giris.includes("\n")?"\n":/(?<=[.!?])\s+/).map(t=>`<p>${fmt(t)}</p>`).join("")}</div>`;
@@ -1040,7 +1082,7 @@ function govde(id){
 function copySummary(){
   const lines = ALL.filter(x => S.rev[x.id] && (S.rev[x.id].s || S.rev[x.id].n)).map(x => {
     const r = S.rev[x.id];
-    return `${x.id} ${x.title} → ${r.s==="kalsin"?"KALSIN":r.s==="degissin"?"DEĞİŞSİN":"-"}${r.n?"\n   Not: "+r.n:""}`;
+    return `${dno(x.id)} ${x.title} → ${r.s==="kalsin"?"KALSIN":r.s==="degissin"?"DEĞİŞSİN":"-"}${r.n?"\n   Not: "+r.n:""}`;
   });
   const t = lines.length ? lines.join("\n") : "Henüz onay verilmedi.";
   const done = () => { $("#cmsg").textContent = "Kopyalandı. Bana yapıştır."; };
