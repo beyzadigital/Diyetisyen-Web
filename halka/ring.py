@@ -3,8 +3,8 @@ from PIL import Image, ImageDraw, ImageFilter
 W,H=1080,1920; FPS=30
 T0=38.95; T1=45.85
 CX,CY=540,770
-RX,RY=215,50
-BASEW=720; MAXH=700; R=34; PAD=8
+RX,RY=290,50
+BASEW=520; MAXH=500; R=34; PAD=8
 ROT_START=39.0; ROT_END=45.55
 CROPS={1:(18,20,935,1015),2:(10,0,935,845),3:(16,14,948,815),4:(14,10,821,560),5:(34,38,930,452),6:(24,44,928,1212),7:(14,14,898,848)}
 ORDER=[1,7,3,5,2,6,4]
@@ -13,9 +13,9 @@ STEP=(ROT_END-ROT_START)/N
 def card(k):
     im=Image.open(f"src/k{k}.jpg").convert("RGB").crop(CROPS[k])
     w,h=im.size; asp=w/h
-    mh=840 if asp<0.9 else MAXH
+    mh=600 if asp<0.9 else MAXH
     cw=min(BASEW,round(mh*asp)); ch=round(cw/asp)
-    im=im.resize((cw,ch),Image.LANCZOS)
+    im=im.resize((cw,ch),Image.LANCZOS).filter(ImageFilter.GaussianBlur(2.6))
     c=Image.new("RGBA",(cw+2*PAD,ch+2*PAD),(0,0,0,0))
     d=ImageDraw.Draw(c); d.rounded_rectangle((0,0,c.width-1,c.height-1),R+PAD,fill=(42,24,14,240),outline=(255,193,94,255),width=4)
     m=Image.new("L",(cw,ch),0); ImageDraw.Draw(m).rounded_rectangle((0,0,cw-1,ch-1),R,fill=255)
