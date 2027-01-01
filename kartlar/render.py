@@ -8,7 +8,7 @@ CW,CH=950,434
 R=38
 CY=890            # kart merkezi: dudakların üstü (güvenli alan 280-1250)
 cards=[("master",15.52),("ilk_gorsel",16.72),("ilk_video",17.32),("animasyon",18.38),("ikiz",19.50),
-("sosyal",21.54),("meta",22.84),("claude",23.86),("youtube",25.06),("musteri",26.18),("dijital",27.34),
+("sosyal",21.54),("meta",22.84),("one_cikan",23.86),("youtube",25.06),("musteri",26.18),("dijital",27.34),
 ("marka",29.48),("film",30.78),("instagram",33.08),("satis",36.46)]
 IN=0.50; OUT=0.38; MAXHOLD=1.9
 def ease_spring(x):
