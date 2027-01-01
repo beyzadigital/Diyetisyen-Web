@@ -22,7 +22,7 @@ def spring(x):
 PW,PH=620,None
 def prof():
     im=Image.open("profil.jpg").convert("RGB"); w,h=im.size
-    im=im.crop((0,0,w,int(h*0.212)))   # avatar, isim, istatistik, bio
+    im=im.crop((0,0,w,int(h*0.203)))   # avatar, isim, istatistik, bio
     ch=round(PW*im.height/im.width); im=im.resize((PW,ch),Image.LANCZOS)
     P=8; c=Image.new("RGBA",(PW+2*P,ch+2*P),(0,0,0,0)); d=ImageDraw.Draw(c)
     d.rounded_rectangle((0,0,c.width-1,c.height-1),34+P,fill=(42,24,14,240),outline=(255,193,94,255),width=4)
