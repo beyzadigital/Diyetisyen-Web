@@ -2,21 +2,25 @@ import math, sys
 from PIL import Image, ImageDraw, ImageFilter
 W,H=1080,1920; FPS=30
 T0=38.95; T1=45.85
-CX,CY=540,790
-RX,RY=215,60
+CX,CY=540,770
+RX,RY=215,50
 BASEW=720; MAXH=700; R=34; PAD=8
 ROT_START=39.0; ROT_END=45.55
-CROPS={1:(18,20,935,1015),2:(10,0,935,845),3:(16,14,948,815),4:(14,10,821,560)}
+CROPS={1:(18,20,935,1015),2:(10,0,935,845),3:(16,14,948,815),4:(14,10,821,560),5:(34,38,930,452),6:(24,44,928,1212),7:(14,14,898,848)}
+ORDER=[1,7,3,5,2,6,4]
+N=len(ORDER)
+STEP=(ROT_END-ROT_START)/N
 def card(k):
     im=Image.open(f"src/k{k}.jpg").convert("RGB").crop(CROPS[k])
     w,h=im.size; asp=w/h
-    cw=min(BASEW,round(MAXH*asp)); ch=round(cw/asp)
+    mh=840 if asp<0.9 else MAXH
+    cw=min(BASEW,round(mh*asp)); ch=round(cw/asp)
     im=im.resize((cw,ch),Image.LANCZOS)
     c=Image.new("RGBA",(cw+2*PAD,ch+2*PAD),(0,0,0,0))
     d=ImageDraw.Draw(c); d.rounded_rectangle((0,0,c.width-1,c.height-1),R+PAD,fill=(42,24,14,240),outline=(255,193,94,255),width=4)
     m=Image.new("L",(cw,ch),0); ImageDraw.Draw(m).rounded_rectangle((0,0,cw-1,ch-1),R,fill=255)
     c.paste(im,(PAD,PAD),m); return c
-cards={k:card(k) for k in (1,2,3,4)}
+cards={k:card(k) for k in ORDER}
 def spring(x):
     if x<=0: return 0.0
     if x>=1: return 1.0
@@ -25,8 +29,11 @@ def frame(t):
     can=Image.new("RGBA",(W,H),(0,0,0,0))
     IN=0.55; OUT=0.35
     if t<T0 or t>T1: return can
-    prog=(t-ROT_START)/(ROT_END-ROT_START)
-    ang=2*math.pi*prog
+    u_=max(0.0,(t-ROT_START)/STEP); i_=min(int(u_),N-1); f_=u_-i_
+    e_=0.0
+    if i_<N-1 and f_>0.55:
+        x_=(f_-0.55)/0.45; e_=x_*x_*(3-2*x_)
+    ang=(i_+e_)*2*math.pi/N
     if t-T0<IN: g=spring((t-T0)/IN); spin=(1-g)*math.pi*0.9
     else: g=1.0; spin=0
     if t>ROT_END+0.0:
@@ -34,8 +41,8 @@ def frame(t):
         g=g*(1-q*q*q)
     if g<=0.001: return can
     items=[]
-    for k in (1,2,3,4):
-        phi=math.pi/2+ang+spin+(k-1)*math.pi/2   # k=1 başta önde
+    for idx,k in enumerate(ORDER):
+        phi=math.pi/2+ang+spin+idx*2*math.pi/N   # k=1 başta önde
         d=math.sin(phi)                           # 1 = önde
         x=CX+RX*math.cos(phi)*g; y=CY+RY*d*g+ (1-g)*0
         u=(d+1)/2

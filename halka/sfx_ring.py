@@ -21,7 +21,8 @@ def tap(vol):
 def put(sig,t):
     i=max(0,int((t-T0)*SR)); out[i:i+len(sig)]+=sig[:len(out)-i]
 put(whoosh(0.6,400,3500,0.6),38.95)
-for t in (40.64,42.28,43.91): put(tap(0.35),t-0.05)
+STEP=(45.55-39.0)/7
+for i in range(1,7): put(tap(0.35),39.0+i*STEP-0.05)
 put(whoosh(0.4,2600,900,0.3),45.5)
 out=out/np.max(np.abs(out))*0.8*0.2
 with wave.open("ring_sfx_dusuk.wav","wb") as w:
