@@ -1,7 +1,7 @@
 import math, sys
 from PIL import Image, ImageDraw, ImageFilter
 W,H=1080,1920; FPS=30
-T0=38.95; T1=45.85
+T0=38.95; T1=45.75
 CX,CY=540,770
 RX,RY=290,50
 BASEW=520; MAXH=500; R=34; PAD=8
