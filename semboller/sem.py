@@ -3,8 +3,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 W,H=1080,1920; FPS=24; DUR=15.25
 # (başlangıç sn, emoji, x, y)
 ITEMS=[(0.40,"🌐",180,1010),(0.92,"📈",900,1010),(1.50,"🙂",200,420),(3.60,"🤖",880,420),
-       (6.66,"🧠",900,1010),(8.62,"🎉",200,420),(11.10,"🎥",880,420),
-       (11.70,"⭐",180,1010),(13.50,"💡",900,1010),(14.56,"✅",200,420)]
+       (6.66,"🧠",900,1010),(8.62,"🎉",200,420)]
 HOLD=1.15; IN=0.42; OUT=0.25; D=190
 font=ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf",109)
 def emo(e):
@@ -27,6 +26,41 @@ def prof():
     P=8; c=Image.new("RGBA",(PW+2*P,ch+2*P),(0,0,0,0)); d=ImageDraw.Draw(c)
     d.rounded_rectangle((0,0,c.width-1,c.height-1),34+P,fill=(42,24,14,240),outline=(255,193,94,255),width=4)
     m=Image.new("L",(PW,ch),0); ImageDraw.Draw(m).rounded_rectangle((0,0,PW-1,ch-1),34,fill=255); c.paste(im,(P,P),m); return c
+FB=ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf",58)
+FW,FH=780,260; FCX,FCY=540,430; FT0=10.32
+def ease(x): x=max(0,min(1,x)); return x*x*(3-2*x)
+def fark(t):
+    a=t-FT0
+    if a<0: return None
+    g=spring(a/0.5); al=min(1,a/0.12)
+    c=Image.new("RGBA",(FW,FH),(0,0,0,0)); d=ImageDraw.Draw(c)
+    d.rounded_rectangle((0,0,FW-1,FH-1),38,fill=(42,24,14,238),outline=(255,193,94,255),width=4)
+    def txt(x,y,text,fill,al2=1.0,dy=0):
+        if al2<=0: return
+        L=Image.new("RGBA",(FW,FH),(0,0,0,0)); ImageDraw.Draw(L).text((x,y+dy),text,font=FB,fill=fill+(255,),anchor="lm")
+        L.putalpha(L.split()[3].point(lambda v:int(v*al2))); c.alpha_composite(L)
+    W1=d.textlength("Güzel kamera",font=FB); W2=d.textlength("Deneyim",font=FB)
+    # aşama 1: iki satır, çizgiyle iptal
+    out1=ease((t-12.70)/0.30)
+    r1=ease((t-10.60)/0.25); r2=ease((t-11.70)/0.25)
+    dim1=1-0.45*ease((t-12.20)/0.2)
+    if out1<1:
+        txt(FW/2-W1/2,90,"Güzel kamera",(255,255,255),r1*dim1*(1-out1),-14*out1)
+        txt(FW/2-W2/2,172,"Deneyim",(255,255,255),r2*dim1*(1-out1),-14*out1)
+        # çizgiler
+        for (yy,ww,t0) in ((90,W1,12.04),(172,W2,12.30)):
+            p=ease((t-t0)/0.25)
+            if p>0:
+                ov=Image.new("RGBA",(FW,FH),(0,0,0,0)); ImageDraw.Draw(ov).line((FW/2-ww/2-10,yy+2,FW/2-ww/2-10+(ww+20)*p,yy+2),fill=(255,107,94,255),width=8)
+                ov.putalpha(ov.split()[3].point(lambda v:int(v*(1-out1)))); c.alpha_composite(ov)
+    # aşama 2: altın vurgu
+    WA=d.textlength("Yapay zekâyı",font=FB); WB=d.textlength("doğru kullanmak",font=FB)
+    p1=ease((t-13.02)/0.30); p2=ease((t-14.00)/0.30)
+    txt(FW/2-WA/2,90,"Yapay zekâyı",(255,193,94),p1,18*(1-p1))
+    txt(FW/2-WB/2,172,"doğru kullanmak",(255,193,94),p2,18*(1-p2))
+    if g<1: c=c.resize((max(2,int(FW*g)),max(2,int(FH*g))),Image.LANCZOS)
+    c.putalpha(c.split()[3].point(lambda v:int(v*al)))
+    return c
 PC=prof(); PT0=5.50; PHOLD=1.55; PX,PY=540,430
 def frame(t):
     can=Image.new("RGBA",(W,H),(0,0,0,0))
@@ -38,6 +72,11 @@ def frame(t):
         sh=Image.new("RGBA",c.size,(0,0,0,0)); sh.putalpha(c.split()[3].point(lambda v:int(v*0.5))); sh=sh.filter(ImageFilter.GaussianBlur(16))
         px=int(PX-c.width/2); py=int(PY+off-c.height/2)
         can.alpha_composite(sh,(px,py+14)); can.alpha_composite(c,(px,py))
+    fc=fark(t)
+    if fc is not None:
+        sh=Image.new("RGBA",fc.size,(0,0,0,0)); sh.putalpha(fc.split()[3].point(lambda v:int(v*0.5))); sh=sh.filter(ImageFilter.GaussianBlur(16))
+        px=int(FCX-fc.width/2); py=int(FCY-fc.height/2)
+        can.alpha_composite(sh,(px,py+14)); can.alpha_composite(fc,(px,py))
     for t0,e,x,y in ITEMS:
         a=t-t0
         if a<0 or a>HOLD+OUT: continue
