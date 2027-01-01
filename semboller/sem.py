@@ -3,7 +3,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 W,H=1080,1920; FPS=24; DUR=15.25
 # (başlangıç sn, emoji, x, y)
 ITEMS=[(0.40,"🌐",180,1010),(0.92,"📈",900,1010),(1.50,"🙂",200,420),(3.60,"🤖",540,430),
-       (6.66,"🧠",900,1010),(8.62,"🎉",200,420)]
+       (6.66,"🧠",900,1010),(8.62,"🎉",200,420),(14.56,"✅",905,545)]
 HOLD0=1.15; IN=0.42; OUT=0.25; D=190
 font=ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf",109)
 def emo(e):
@@ -14,6 +14,14 @@ def badge(e):
     d.ellipse((8,8,D+8,D+8),fill=(42,24,14,225),outline=(255,193,94,255),width=5)
     g=emo(e); c.alpha_composite(g,((c.width-g.width)//2,(c.height-g.height)//2)); return c
 B={e:badge(e) for _,e,_,_ in ITEMS}
+def tickbadge():
+    c=Image.new("RGBA",(D+16,D+16),(0,0,0,0)); d=ImageDraw.Draw(c)
+    d.ellipse((8,8,D+8,D+8),fill=(38,184,92,255),outline=(255,193,94,255),width=6)
+    cx=c.width/2; cy=c.height/2
+    d.line([(cx-40,cy+2),(cx-12,cy+32),(cx+42,cy-30)],fill=(255,255,255,255),width=22,joint="curve")
+    for p in ((cx-40,cy+2),(cx-12,cy+32),(cx+42,cy-30)): d.ellipse((p[0]-11,p[1]-11,p[0]+11,p[1]+11),fill=(255,255,255,255))
+    return c
+B["✅"]=tickbadge()
 def spring(x):
     if x<=0: return 0.0
     if x>=1: return 1.0
@@ -78,7 +86,7 @@ def frame(t):
         px=int(FCX-fc.width/2); py=int(FCY-fc.height/2)
         can.alpha_composite(sh,(px,py+14)); can.alpha_composite(fc,(px,py))
     for t0,e,x,y in ITEMS:
-        a=t-t0; HOLD=1.75 if e=="🤖" else HOLD0
+        a=t-t0; HOLD=1.75 if e=="🤖" else (3.0 if e=="✅" else HOLD0)
         if a<0 or a>HOLD+OUT: continue
         s=spring(a/IN); al=min(1,a/0.10)
         if a>HOLD: q=(a-HOLD)/OUT; s*=1-0.35*q; al*=1-q

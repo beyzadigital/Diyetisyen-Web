@@ -25,22 +25,22 @@ def glass(freq,vol,dur=0.7):
 # 🧠 (6.66): yumuşak iki notalı "düşünme" çanı, alçaktan yükselen
 for dt,fq,v in ((0,523,0.8),(0.16,784,0.9)):
     i=int((6.66+dt)*SR); g=glass(fq,v); out[i:i+len(g)]+=g
-# 🎉 (8.62): hafif parti düdüğü + konfeti çıtırtısı
-def horn(vol):
-    n=int(0.28*SR); t=np.arange(n)/SR; fr=600+500*np.minimum(1,t/0.12)
-    ph=2*np.pi*np.cumsum(fr)/SR
-    y=(np.sin(ph)+0.5*np.sin(2*ph)+0.25*np.sin(3*ph))*np.minimum(1,t/0.01)*np.exp(-t*7)
+# 🎉 (8.62): hafif "ta-da" — yumuşak yükselen çalgı notaları + ince parıltı
+def pluck(freq,vol,dur=0.55):
+    n=int(dur*SR); t=np.arange(n)/SR
+    y=(np.sin(2*np.pi*freq*t)+0.3*np.sin(2*np.pi*freq*2*t)+0.1*np.sin(2*np.pi*freq*4*t))*np.exp(-t*8)*np.minimum(1,t/0.003)
     return y/np.max(np.abs(y))*vol
-def confetti(vol):
-    n=int(0.9*SR); y=np.zeros(n)
-    for k in range(60):
-        p=int(rng.uniform(0,0.8)*SR*(rng.uniform(0,1)**0.7)); m=int(0.012*SR)
-        c=rng.standard_normal(m)*np.exp(-np.arange(m)/(0.003*SR))
-        if p+m<n: y[p:p+m]+=c*rng.uniform(0.3,1)
-    y*=np.exp(-np.arange(n)/SR*2.5)
+for dt,fq,v in ((0,523,0.7),(0.09,659,0.75),(0.18,784,0.8),(0.30,1047,1.0)):
+    i=int((8.62+dt)*SR); p=pluck(fq,v); out[i:i+len(p)]+=p
+i=int(8.92*SR); g=shimmer(0.45); out[i:i+len(g)]+=g
+# ✅ (14.56): "tik" + parlak başarı çanı
+def tick(vol):
+    n=int(0.03*SR); t=np.arange(n)/SR
+    y=np.sin(2*np.pi*2400*t)*np.exp(-t*160)+0.3*rng.standard_normal(n)*np.exp(-t*200)
     return y/np.max(np.abs(y))*vol
-i=int(8.62*SR); h=horn(0.9); out[i:i+len(h)]+=h
-i=int(8.72*SR); c=confetti(0.7); out[i:i+len(c)]+=c
+i=int(14.56*SR); k=tick(0.7); out[i:i+len(k)]+=k
+for dt,fq,v in ((0.05,988,0.8),(0.14,1319,1.0)):
+    i=int((14.56+dt)*SR); g=glass(fq,v,0.6); out[i:i+len(g)]+=g
 out=out/np.max(np.abs(out))*0.8*0.2
 with wave.open("sem_sfx.wav","wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out*32767).astype(np.int16).tobytes())
