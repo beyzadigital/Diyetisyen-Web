@@ -2,17 +2,16 @@ import math, sys
 from PIL import Image, ImageDraw, ImageFilter
 W,H=1080,1920; FPS=30
 T0=38.95; T1=45.85
-CX,CY=540,800
-RX,RY=255,75
-BASEW=460; MAXH=440; R=34; PAD=8
+CX,CY=540,790
+RX,RY=215,60
+BASEW=720; MAXH=700; R=34; PAD=8
 ROT_START=39.0; ROT_END=45.55
-CROPS={1:(20,100,933,890),2:(12,0,933,735),3:(30,18,934,705),4:(28,0,807,440)}
+CROPS={1:(18,20,935,1015),2:(10,0,935,845),3:(16,14,948,815),4:(14,10,821,560)}
 def card(k):
     im=Image.open(f"src/k{k}.jpg").convert("RGB").crop(CROPS[k])
-    w,h=im.size
-    cw=BASEW; ch=min(MAXH,round(cw*h/w))
-    s=max(cw/w,ch/h); im=im.resize((math.ceil(w*s),math.ceil(h*s)),Image.LANCZOS)
-    l=(im.width-cw)//2; t=0; im=im.crop((l,t,l+cw,t+ch))
+    w,h=im.size; asp=w/h
+    cw=min(BASEW,round(MAXH*asp)); ch=round(cw/asp)
+    im=im.resize((cw,ch),Image.LANCZOS)
     c=Image.new("RGBA",(cw+2*PAD,ch+2*PAD),(0,0,0,0))
     d=ImageDraw.Draw(c); d.rounded_rectangle((0,0,c.width-1,c.height-1),R+PAD,fill=(42,24,14,240),outline=(255,193,94,255),width=4)
     m=Image.new("L",(cw,ch),0); ImageDraw.Draw(m).rounded_rectangle((0,0,cw-1,ch-1),R,fill=255)
@@ -40,7 +39,7 @@ def frame(t):
         d=math.sin(phi)                           # 1 = önde
         x=CX+RX*math.cos(phi)*g; y=CY+RY*d*g+ (1-g)*0
         u=(d+1)/2
-        s=(0.62+0.38*u)*max(g,0.05)
+        s=(0.42+0.58*u**1.6)*max(g,0.05)
         items.append((d,k,x,y,s,u))
     items.sort()
     for d,k,x,y,s,u in items:
