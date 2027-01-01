@@ -34,9 +34,17 @@ def put(sig,t):
     i=int((t-T0)*SR)
     if i<0: i=0
     out[i:i+len(sig)]+=sig[:len(out)-i]
+def pop(vol=0.6):
+    n=int(0.16*SR); t=np.arange(n)/SR
+    ph=2*np.pi*(260*t+ (1100-260)/(2*0.16)*t**2)
+    y=np.sin(ph)*np.exp(-t*22)
+    return y/np.max(np.abs(y))*vol
 for k,(n,ts,te) in enumerate(r.sched):
-    put(whoosh(0.5,500,3800,vol=0.55),ts-0.02)          # uçarak geliş
-    put(tap(0.35),ts+0.26)                                # yerine oturma
+    if n in r.POP:
+        put(pop(0.7),ts); put(whoosh(0.3,1500,4500,vol=0.3),ts-0.03); put(tap(0.3),ts+0.16)
+    else:
+        put(whoosh(0.5,500,3800,vol=0.55),ts-0.02)          # uçarak geliş
+        put(tap(0.35),ts+0.26)                                # yerine oturma
     put(whoosh(0.4,2600,900,vol=0.22),te)                 # hafif çıkış
 out=out/np.max(np.abs(out))*0.8
 pcm=(out*32767).astype(np.int16)

@@ -8,9 +8,9 @@ CW,CH=950,434
 R=38
 CY=890            # kart merkezi: dudakların üstü (güvenli alan 280-1250)
 cards=[("master",15.52),("ilk_gorsel",16.72),("ilk_video",17.32),("animasyon",18.38),("ikiz",19.50),
-("sosyal",21.54),("meta",22.84),("one_cikan",23.86),("youtube",25.06),("musteri",26.18),("dijital",27.34),
+("sosyal",21.54),("meta",22.84),("yazilim",23.86),("youtube",25.06),("musteri",26.18),("dijital",27.34),
 ("marka",29.48),("film",30.78),("instagram",33.08),("satis",36.46)]
-IN=0.50; OUT=0.38; MAXHOLD=1.9
+IN=0.50; OUT=0.38; MAXHOLD=3.5
 def ease_spring(x):
     if x<=0: return 0.0
     if x>=1: return 1.0
@@ -37,8 +37,9 @@ for i,(n,t) in enumerate(cards):
     hold_end=t+MAXHOLD if nxt is None else min(t+MAXHOLD+IN, nxt-0.10)
     if nxt is not None and nxt-t<MAXHOLD+IN: hold_end=nxt-0.08
     out_start=max(t+IN+0.3,hold_end-0.0)
-    if nxt is None: out_start=t+IN+1.5
+    if nxt is None: out_start=T1+0.5
     sched.append((n,t,out_start))
+POP={'satis'}
 def dirvec(i):
     k=i%3
     return [(1,0),(-1,0),(0,1)][k]
@@ -50,7 +51,10 @@ def frame(t):
         if t<ts or t>te+OUT: continue
         card=base[n]
         dx,dy=dirvec(i)
-        if t<ts+IN:
+        if n in POP and t<ts+IN:
+            p=ease_spring((t-ts)/IN); alpha=min(1,(t-ts)/0.10)
+            ox=oy=0; sc=0.45+0.55*p; rot=-8*(1-p)+1.2*p
+        elif t<ts+IN:
             p=ease_spring((t-ts)/IN); a=min(1,(t-ts)/0.12)
             off=1-p
             ox=dx*1150*off; oy=dy*900*off
