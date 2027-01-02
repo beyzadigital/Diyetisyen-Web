@@ -15,7 +15,7 @@ AI Power Academy'de sıfırdan, adım adım şunları öğreniyorsun:
 
 Eğitime katılan arkadaşlarımızdan bazıları markalarla çalışmaya, bazıları da ek gelir elde etmeye başladı ✨
 
-Sen de başlamak istersen yorumlara "BİLGİ" yaz, sana her şeyi anlatayım 💌
+Eğitimi merak ediyorsan profilimdeki linke tıkla ve "BİLGİ" yaz, sana her şeyi anlatayım 💌
 
 #yapayzeka #yapayzekaileicerik #aicerikuretimi #yapayzekaegitimi #aipoweracademy
 
