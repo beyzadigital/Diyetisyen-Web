@@ -93,6 +93,25 @@ def search(t):
         d.ellipse((bx-rr,by-rr,bx+rr,by+rr),outline=GOLD+(aa,),width=5)
     c.putalpha(c.split()[3].point(lambda v:v)) 
     return c,g,al
+def plain(txt,col):
+    d=ImageDraw.Draw(Image.new("L",(5,5))); w=int(d.textlength(txt,font=F58))
+    im=Image.new("RGBA",(w+40,110),(0,0,0,0)); dd=ImageDraw.Draw(im)
+    dd.text((20,55),txt,font=F58,fill=col+(255,),anchor="lm",stroke_width=7,stroke_fill=(28,14,6,255))
+    return im,w
+def subs(chunks):
+    out=[]
+    for c0,c1,ws in chunks:
+        ims=[(plain(w,col),tw) for w,col,tw in ws]; sp=22
+        tot=sum(i[0][1] for i in ims)+sp*(len(ims)-1); x=540-tot/2; lst=[]
+        for (im,w),tw in ims:
+            lst.append((im,x+w/2,1180,tw)); x+=w+sp
+        out.append((c0,c1,lst))
+    return out
+SUBS=subs([(8.36,9.0,[("ilk",WHITE,8.36),("gelirimi",GOLD,8.62)]),
+ (9.04,10.3,[("bu",WHITE,9.04),("yolla",WHITE,9.28),("elde",WHITE,9.56),("ettim",WHITE,9.82)]),
+ (42.84,44.12,[("markalarla",GOLD,42.84),("çalışmaya",WHITE,43.44)]),
+ (44.16,45.74,[("ek",WHITE,44.16),("gelir",GOLD,44.38),("elde",WHITE,44.60),("etmeye",WHITE,44.84),("başladı",WHITE,45.08)])])
+FACE=Image.new("RGBA",(230,230),(0,0,0,0)); FACE.alpha_composite(emoji('👩',190),(20,20))
 def frame(t):
     can=Image.new("RGBA",(W,H),(0,0,0,0)); any_=False
     # 1) HOOK 0–2.95 (üstte, büyük)
@@ -100,13 +119,30 @@ def frame(t):
         a=t; s=spring(a/0.45); al=min(1,a/0.12); off=0
         if a>2.9: q=(a-2.9)/0.35; al*=1-q; off=-70*q
         put(can,HOOK,540,395+off+(1-min(1,a/0.45))*-80,al,max(0.3,s)); any_=True
-    # 2) ALTYAZI parçaları (göğüs hizası)
-    for a0,b0,c in CAPB:
-        a=t-a0
-        if a<0 or t>b0+0.3: continue
-        s=spring(a/0.30); al=min(1,a/0.10); oy=(1-min(1,a/0.30))*60
-        if t>b0: q=(t-b0)/0.3; al*=1-q; oy=-50*q
-        put(can,c,540,1180+oy,al,max(0.4,s)); any_=True
+    # 2) ALTYAZI (kutusuz, kelime kelime)
+    for c0,c1,words in SUBS:
+        if t<c0-0.01 or t>c1+0.3: continue
+        fo=1.0
+        if t>c1: fo=max(0,1-(t-c1)/0.3)
+        for wimg,wx,wy,tw in words:
+            a=t-tw
+            if a<0: continue
+            sc=max(0.5,spring(a/0.22)); al=min(1,a/0.08)*fo; oy=(1-min(1,a/0.22))*26
+            w2=wimg.resize((max(2,int(wimg.width*sc)),max(2,int(wimg.height*sc))),Image.LANCZOS)
+            w2=w2.copy(); w2.putalpha(w2.split()[3].point(lambda v:int(v*al)))
+            can.alpha_composite(w2,(int(wx-w2.width/2),int(wy+oy-w2.height/2))); any_=True
+    # yüz emojisi + kırmızı çarpı (1.55–3.7)
+    if 1.55<=t<=3.95:
+        a=t-1.55; g=spring(a/0.4); al=min(1,a/0.1)
+        if t>3.6: al*=max(0,1-(t-3.6)/0.35)
+        im=FACE.copy()
+        if t>=3.05:
+            k=t-3.05; xs=spring(k/0.25); dx=ImageDraw.Draw(im); R=62*max(0.05,xs)
+            cx,cy=im.width/2,im.height/2
+            for sg in (1,-1):
+                dx.line((cx-R,cy-sg*R,cx+R,cy+sg*R),fill=(235,30,30,255),width=22)
+                for px,py in ((cx-R,cy-sg*R),(cx+R,cy+sg*R)): dx.ellipse((px-11,py-11,px+11,py+11),fill=(235,30,30,255))
+        put(can,im,540,1130,al,max(0.2,g)); any_=True
     # 3) CTA (son sahne, üstte) + fare imleci tıklaması
     if t>=47.02:
         a=t-47.02; s=spring(a/0.45); al=min(1,a/0.12)

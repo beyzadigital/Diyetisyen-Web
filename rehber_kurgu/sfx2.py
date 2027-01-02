@@ -49,6 +49,15 @@ for tt,p in zip((48.36,48.45,48.53,48.60,48.67),(1.0,1.12,0.92,1.05,0.97)): key(
 press(48.84,1.0)
 mclick(48.00)
 tick(47.64,0.5)
+n=int(0.09*SR); t=np.arange(n)/SR
+pp=np.sin(2*np.pi*(500+2500*t)*t)*np.exp(-t*45); i0=int(1.55*SR); out[i0:i0+n]+=pp/np.max(np.abs(pp))*0.7
+def buzz(t0):
+    for dt,fq,ln in ((0,190,0.16),(0.17,140,0.30)):
+        n=int(ln*SR); t=np.arange(n)/SR
+        y=np.sign(np.sin(2*np.pi*fq*t))*0.6+np.sin(2*np.pi*fq*0.5*t)*0.5
+        y=y*np.exp(-t*5)*np.minimum(1,t/0.006); y=y/np.max(np.abs(y))*1.0
+        i=int((t0+dt)*SR); out[i:i+n]+=y
+buzz(3.05)
 import json
 k=0
 for ln in ["YÜZÜNÜ GÖSTERMEDEN","İÇERİK ÜRET"]:
