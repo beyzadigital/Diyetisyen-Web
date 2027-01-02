@@ -4,7 +4,7 @@ W,H=1080,1920; FPS=30
 T0=38.95; T1=45.75
 CX,CY=540,770
 RX,RY=290,50
-BASEW=520; MAXH=500; R=34; PAD=8
+BASEW=320; MAXH=300; R=34; PAD=8
 ROT_START=39.0; ROT_END=45.55
 CROPS={1:(18,20,935,1015),2:(10,0,935,845),3:(16,14,948,815),4:(14,10,821,560),5:(34,38,930,452),6:(24,44,928,1212),7:(14,14,898,848),8:(14,0,915,1230),9:(20,30,870,1430),10:(15,15,880,1100)}
 ORDER=[1,8,7,3,9,5,2,10,6,4]
@@ -13,9 +13,9 @@ STEP=(ROT_END-ROT_START)/N
 def card(k):
     im=Image.open(f"src/k{k}.jpg").convert("RGB").crop(CROPS[k])
     w,h=im.size; asp=w/h
-    mh=600 if asp<0.9 else MAXH
+    mh=390 if asp<0.9 else MAXH
     cw=min(BASEW,round(mh*asp)); ch=round(cw/asp)
-    im=im.resize((cw,ch),Image.LANCZOS).filter(ImageFilter.GaussianBlur(5.5 if k==10 else 2.6))
+    im=im.resize((cw,ch),Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.6 if k==10 else 0.0))
     c=Image.new("RGBA",(cw+2*PAD,ch+2*PAD),(0,0,0,0))
     d=ImageDraw.Draw(c); d.rounded_rectangle((0,0,c.width-1,c.height-1),R+PAD,fill=(42,24,14,240),outline=(255,193,94,255),width=4)
     m=Image.new("L",(cw,ch),0); ImageDraw.Draw(m).rounded_rectangle((0,0,cw-1,ch-1),R,fill=255)

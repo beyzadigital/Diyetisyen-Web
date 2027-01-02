@@ -5,7 +5,7 @@ IX="/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
 W,H=1080,1920
 lines=["YÜZÜNÜ GÖSTERMEDEN","İÇERİK ÜRET"]
 sizes=[86,132]
-ys=[312,482]
+ys=[305,436]
 def fit(sz,t):
     f=ImageFont.truetype(IX,sz)
     while ImageDraw.Draw(Image.new("L",(5,5))).textlength(t,font=f)>960: sz-=4; f=ImageFont.truetype(IX,sz)
