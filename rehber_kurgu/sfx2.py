@@ -36,12 +36,18 @@ def key(t0,vol=1.0,pitch=1.0):
     n=int(0.07*SR); t=np.arange(n)/SR
     y=(rng.standard_normal(n)*np.exp(-t*220)*0.8+np.sin(2*np.pi*(1400*pitch)*t)*np.exp(-t*140)*0.6+np.sin(2*np.pi*(180*pitch)*t)*np.exp(-t*90)*0.7)
     y=y/np.max(np.abs(y))*vol; i=int(t0*SR); out[i:i+n]+=y
+def mclick(t0):
+    for dt,v,fq in ((0,1.0,1500),(0.085,0.7,1100)):
+        n=int(0.04*SR); t=np.arange(n)/SR
+        y=(rng.standard_normal(n)*np.exp(-t*260)*0.7+np.sin(2*np.pi*fq*t)*np.exp(-t*180)*0.8+np.sin(2*np.pi*240*t)*np.exp(-t*120)*0.5)
+        y=y/np.max(np.abs(y))*v; i=int((t0+dt)*SR); out[i:i+n]+=y
 def press(t0,vol=1.0):
     n=int(0.12*SR); t=np.arange(n)/SR
     y=np.sin(2*np.pi*(260-200*t)*t)*np.exp(-t*40)+0.4*rng.standard_normal(n)*np.exp(-t*160)
     y=y/np.max(np.abs(y))*vol; i=int(t0*SR); out[i:i+n]+=y
 for tt,p in zip((48.36,48.45,48.53,48.60,48.67),(1.0,1.12,0.92,1.05,0.97)): key(tt,0.95,p)
 press(48.84,1.0)
+mclick(48.00)
 tick(47.64,0.5)
 out=out/np.max(np.abs(out))*0.8*0.35
 with wave.open("sfx2.wav","wb") as w:

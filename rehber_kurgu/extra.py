@@ -45,7 +45,7 @@ CAPS=[(8.36,9.10,[[("ilk ",WHITE),("gelirimi",GOLD)]]),
       (44.16,44.66,[[("ek ",WHITE),("gelir",GOLD)]]),
       (44.60,45.74,[[("elde etmeye başladı",WHITE)]])]
 CAPB=[(a,b,box(l,F58)) for a,b,l in CAPS]
-CTA=box([[("@moneyymadam",GOLD)],[("Profilimdeki linke tıkla",WHITE)]],F58,pad=(50,30),lh=80)
+CTA=box([[("@moneyymadam",GOLD)],[("Profilimdeki",WHITE)],[("linke tıkla",WHITE)]],F58,pad=(34,22),lh=76,radius=34)
 def put(can,c,x,y,alpha=1.0,scale=1.0,rot=0.0):
     if scale<=0.02 or alpha<=0.01: return
     if scale!=1.0: c=c.resize((max(2,int(c.width*scale)),max(2,int(c.height*scale))),Image.LANCZOS)
@@ -106,10 +106,33 @@ def frame(t):
         s=spring(a/0.30); al=min(1,a/0.10); oy=(1-min(1,a/0.30))*60
         if t>b0: q=(t-b0)/0.3; al*=1-q; oy=-50*q
         put(can,c,540,1180+oy,al,max(0.4,s)); any_=True
-    # 3) CTA (son sahne, üstte)
+    # 3) CTA (son sahne, üstte) + fare imleci tıklaması
     if t>=47.02:
         a=t-47.02; s=spring(a/0.45); al=min(1,a/0.12)
-        put(can,CTA,540,440+(1-min(1,a/0.45))*-80,al,max(0.3,s),rot=0); any_=True
+        CK=48.00
+        k=t-CK; ps=1.0
+        if 0<=k<0.22: ps=1-0.06*math.sin(k/0.22*math.pi)
+        cc=CTA
+        if 0<=k<0.35:   # tıklanınca kenar parlar
+            cc=CTA.copy(); dd=ImageDraw.Draw(cc); dd.rounded_rectangle((0,0,cc.width-1,cc.height-1),34,outline=(255,236,180,255),width=7)
+        put(can,cc,540,430+(1-min(1,a/0.45))*-80,al,max(0.3,s)*ps); any_=True
+        # fare imleci
+        if 47.30<=t<=48.45:
+            p=ease((t-47.30)/0.66)
+            x0,y0=930,880; x1,y1=585,505
+            cx=x0+(x1-x0)*p+90*math.sin(p*math.pi); cy=y0+(y1-y0)*p
+            al2=min(1,(t-47.30)/0.12)*(1-ease((t-48.25)/0.2))
+            cs=1.0 if not (0<=k<0.16) else 1-0.18*math.sin(k/0.16*math.pi)
+            ptr=Image.new("RGBA",(90,110),(0,0,0,0)); dp=ImageDraw.Draw(ptr)
+            pts=[(6,6),(6,74),(24,57),(37,88),(51,82),(38,52),(63,52)]
+            dp.polygon(pts,fill=(255,255,255,255),outline=(20,12,8,255)); dp.line(pts+[pts[0]],fill=(20,12,8,255),width=4)
+            if cs!=1.0: ptr=ptr.resize((int(90*cs),int(110*cs)),Image.LANCZOS)
+            ptr.putalpha(ptr.split()[3].point(lambda v:int(v*al2)))
+            can.alpha_composite(ptr,(int(cx-6*cs),int(cy-6*cs)))
+            if 0<=k<0.4:
+                rr=int(14+50*ease(k/0.4)); aa=int(230*(1-ease(k/0.4)))
+                ov=Image.new("RGBA",(W,H),(0,0,0,0)); ImageDraw.Draw(ov).ellipse((cx-rr,cy-rr,cx+rr,cy+rr),outline=(255,193,94,aa),width=5)
+                can.alpha_composite(ov)
     sr=search(t)
     if sr:
         c,g,al=sr; a=t-ST0
