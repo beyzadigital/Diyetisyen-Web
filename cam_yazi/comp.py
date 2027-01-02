@@ -3,16 +3,16 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 IX="/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
 W,H=1080,1920
-lines=["YÜZÜNÜ","GÖSTERMEDEN","İÇERİK ÜRET"]
-sizes=[112,98,112]
-ys=[306,398,478]
+lines=["YÜZÜNÜ GÖSTERMEDEN","İÇERİK ÜRET"]
+sizes=[86,132]
+ys=[312,482]
 def fit(sz,t):
     f=ImageFont.truetype(IX,sz)
     while ImageDraw.Draw(Image.new("L",(5,5))).textlength(t,font=f)>960: sz-=4; f=ImageFont.truetype(IX,sz)
     return f
 fonts=[fit(s,t) for s,t in zip(sizes,lines)]
 # harf zamanları
-T0=0.10; STEP=0.055
+T0=0.10; STEP=0.07
 letters=[]; k=0
 for li,t in enumerate(lines):
     d=ImageDraw.Draw(Image.new("L",(5,5))); tw=d.textlength(t,font=fonts[li]); x=(W-tw)/2

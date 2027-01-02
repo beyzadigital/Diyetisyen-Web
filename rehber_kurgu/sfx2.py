@@ -49,6 +49,18 @@ for tt,p in zip((48.36,48.45,48.53,48.60,48.67),(1.0,1.12,0.92,1.05,0.97)): key(
 press(48.84,1.0)
 mclick(48.00)
 tick(47.64,0.5)
+import json
+k=0
+for ln in ["YÜZÜNÜ GÖSTERMEDEN","İÇERİK ÜRET"]:
+    for ch in ln:
+        if ch!=" ":
+            tick(0.10+k*0.07+0.01,0.32); k+=1
+    k+=1
+# başparmak: pop + parlak iki nota
+hit(36.76,0.0)
+n=int(0.09*SR); t=np.arange(n)/SR
+pp=np.sin(2*np.pi*(500+2500*t)*t)*np.exp(-t*45); pp=pp/np.max(np.abs(pp))*0.9; i0=int(36.76*SR); out[i0:i0+n]+=pp
+bell(36.84,[(0,1319),(0.08,1760)],0.8)
 out=out/np.max(np.abs(out))*0.8*0.35
 with wave.open("sfx2.wav","wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out*32767).astype(np.int16).tobytes())

@@ -54,6 +54,7 @@ def put(can,c,x,y,alpha=1.0,scale=1.0,rot=0.0):
     sh=Image.new("RGBA",c.size,(0,0,0,0)); sh.putalpha(c.split()[3].point(lambda v:int(v*0.45))); sh=sh.filter(ImageFilter.GaussianBlur(14))
     px=int(x-c.width/2); py=int(y-c.height/2)
     can.alpha_composite(sh,(px,py+12)); can.alpha_composite(c,(px,py))
+THUMB=emoji('👍🏻',170)
 SW,SH=880,116
 LETTERS=[("B",48.36),("İ",48.45),("L",48.53),("G",48.60),("İ",48.67)]
 ST0=47.64; PRESS=48.84
@@ -95,7 +96,7 @@ def search(t):
 def frame(t):
     can=Image.new("RGBA",(W,H),(0,0,0,0)); any_=False
     # 1) HOOK 0–2.95 (üstte, büyük)
-    if 0<=t<=3.25:
+    if False:
         a=t; s=spring(a/0.45); al=min(1,a/0.12); off=0
         if a>2.9: q=(a-2.9)/0.35; al*=1-q; off=-70*q
         put(can,HOOK,540,395+off+(1-min(1,a/0.45))*-80,al,max(0.3,s)); any_=True
@@ -133,6 +134,11 @@ def frame(t):
                 rr=int(14+50*ease(k/0.4)); aa=int(230*(1-ease(k/0.4)))
                 ov=Image.new("RGBA",(W,H),(0,0,0,0)); ImageDraw.Draw(ov).ellipse((cx-rr,cy-rr,cx+rr,cy+rr),outline=(255,193,94,aa),width=5)
                 can.alpha_composite(ov)
+    if 36.75<=t<=38.95:
+        a=t-36.75; g=spring(a/0.5); al=min(1,a/0.10)
+        if t>38.7: al*=max(0,1-(t-38.7)/0.25)
+        rot=-14*math.exp(-a*4)*math.cos(a*14)
+        put(can,THUMB,895,700+math.sin(a*3)*4,al,max(0.2,g),rot=rot); any_=True
     sr=search(t)
     if sr:
         c,g,al=sr; a=t-ST0
