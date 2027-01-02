@@ -45,7 +45,7 @@ CAPS=[(8.36,9.10,[[("ilk ",WHITE),("gelirimi",GOLD)]]),
       (44.16,44.66,[[("ek ",WHITE),("gelir",GOLD)]]),
       (44.60,45.74,[[("elde etmeye başladı",WHITE)]])]
 CAPB=[(a,b,box(l,F58)) for a,b,l in CAPS]
-CTA=box([[("@moneyymadam",GOLD)],[("Profilimdeki",WHITE)],[("linke tıkla",WHITE)]],F58,pad=(34,22),lh=76,radius=34)
+CTA=box([[("@moneyymadamm",GOLD)],[("Profilimdeki",WHITE)],[("linke tıkla",WHITE)]],F58,pad=(34,22),lh=76,radius=34)
 def put(can,c,x,y,alpha=1.0,scale=1.0,rot=0.0):
     if scale<=0.02 or alpha<=0.01: return
     if scale!=1.0: c=c.resize((max(2,int(c.width*scale)),max(2,int(c.height*scale))),Image.LANCZOS)
