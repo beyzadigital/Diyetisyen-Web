@@ -32,6 +32,17 @@ for t in (15.30,38.85,45.65): whoosh(t)
 hit(0.02,0.9)
 for t in (8.36,9.04,42.84,44.16,44.60): tick(t)
 bell(47.02,[(0,988),(0.09,1319),(0.18,1760)])
+def key(t0,vol=1.0,pitch=1.0):
+    n=int(0.07*SR); t=np.arange(n)/SR
+    y=(rng.standard_normal(n)*np.exp(-t*220)*0.8+np.sin(2*np.pi*(1400*pitch)*t)*np.exp(-t*140)*0.6+np.sin(2*np.pi*(180*pitch)*t)*np.exp(-t*90)*0.7)
+    y=y/np.max(np.abs(y))*vol; i=int(t0*SR); out[i:i+n]+=y
+def press(t0,vol=1.0):
+    n=int(0.12*SR); t=np.arange(n)/SR
+    y=np.sin(2*np.pi*(260-200*t)*t)*np.exp(-t*40)+0.4*rng.standard_normal(n)*np.exp(-t*160)
+    y=y/np.max(np.abs(y))*vol; i=int(t0*SR); out[i:i+n]+=y
+for tt,p in zip((48.36,48.45,48.53,48.60,48.67),(1.0,1.12,0.92,1.05,0.97)): key(tt,0.95,p)
+press(48.84,1.0)
+tick(47.64,0.5)
 out=out/np.max(np.abs(out))*0.8*0.35
 with wave.open("sfx2.wav","wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out*32767).astype(np.int16).tobytes())
