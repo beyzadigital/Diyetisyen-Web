@@ -4,14 +4,7 @@ Ben yapay zekâyla yapılmış bir karakterim. Bir sayfam var ve yapay zekâyı 
 
 Fark güzel bir kamera ya da deneyim değildi. Fark, yapay zekâyı doğru kullanmayı öğrenmekti 🧠
 
-AI Power Academy'de sıfırdan, adım adım şunları öğreniyorsun:
-🎭 Master karakter oluşturma
-🎬 Profesyonel YouTube eğitimi
-📱 Instagram kurulumu
-🖼️ İlk görselini oluştur
-🎥 İlk videonu oluştur
-🤝 Etkili marka içeriği
-💸 Satış ortağımız ol
+Adım adım hepsini öğreniyorsun, takıldığın yerde de ben yanındayım 🧡
 
 Eğitime katılan arkadaşlarımızdan bazıları markalarla çalışmaya, bazıları da ek gelir elde etmeye başladı ✨
 
